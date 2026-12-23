@@ -1,0 +1,1357 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Stay Notes 2.1 · 숙소 투어 편집실</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#183735;font:15px/1.52 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}button,input,select,textarea,a{font:inherit;color:inherit;max-width:100%}button,a,.upload,summary{cursor:pointer}button,a,.upload{display:inline-flex;justify-content:center;align-items:center;border:1px solid #cbd6d2;padding:9px 14px;min-height:42px;border-radius:10px;background:white;text-decoration:none;font-weight:550;line-height:1.24}button:hover,a:hover,.upload:hover{border-color:#287067}button:disabled{opacity:.45;cursor:default}button.main,a.main,.upload.main{background:#11594f;color:white;border-color:#11594f}input,select,textarea{display:block;border:1px solid #cbd6d2;border-radius:8px;background:#fff;width:100%;padding:10px;margin-top:5px;min-height:43px;font-weight:400}textarea{resize:vertical;line-height:1.6}input[type=checkbox]{display:inline;width:auto;margin:0 5px 0 0;min-height:0;accent-color:#16665c}input[type=range]{min-height:30px;accent-color:#247968;margin:0;padding:0}label{display:block;font-size:14px;font-weight:580;margin:12px 0}button:focus-visible,a:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #dda756;outline-offset:2px}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.8px;margin-bottom:6px}h3{font-size:16px;margin:14px 0 4px}p{font-size:14px;color:#526b67}small,.small{font-size:12px;line-height:1.5;color:#516762}header{border-bottom:1px solid #d8dfda;background:#fffefb}header>div,main{max-width:1400px;margin:auto;padding:16px 3vw}.row,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}h1{font:italic 28px Georgia,serif}h1 span{font:500 13px system-ui;letter-spacing:0;color:#5b716d;margin-left:10px}main{display:grid;grid-template-columns:minmax(370px, .93fr) minmax(400px,1.2fr);gap:26px;padding-block:24px}article,aside{min-width:0}aside{position:sticky;top:12px;align-self:start}nav{gap:0;background:#e4e9e5;border-radius:12px;padding:4px;margin-bottom:14px}nav button{flex:1 0 auto;background:none;border:none;color:#4a615b;font-size:14px;padding:10px 6px;font-weight:600}nav button.on,button.on{background:#fff;color:#0b5146;box-shadow:0 1px 5px #18373522}button.on{outline:2px solid #20685f;outline-offset:-2px}section,.sheet{padding:clamp(16px,2vw,27px);background:#fffefa;border-radius:17px;border:1px solid #dbe1da}hr{border:0;border-top:1px solid #dde2dc;margin:18px 0}summary{font-weight:600;padding:9px 0}details{border-bottom:1px solid #e1e5df;padding:3px 0}details:last-child{border:none}summary small{margin-left:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}.flex{flex:1;min-width:110px}.under{margin-top:12px}.meta{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;color:#42736b;margin:2px 0 8px}.warn{color:#954215}#toast{padding:9px 0;min-height:38px;font-size:14px}#drop{border:1.5px dashed #7daba3;border-radius:14px;background:#eef7f2;text-align:center;padding:18px 10px;margin:10px 0}#drop.drag{background:#dcece4;border-color:#105549}#drop label{margin:9px 0}#strip,#roomNav{display:flex;gap:8px;overflow:auto;overscroll-behavior-x:contain;padding:5px 2px}#strip button{position:relative;flex:0 0 88px;max-width:96px;height:78px;padding:0;overflow:hidden;border:0;background:#102e2e;color:white}#strip button.on{outline-offset:2px}#strip img{object-fit:cover;width:100%;height:100%}#strip span{position:absolute;left:3px;bottom:3px;background:#0a1c20dc;padding:2px 6px;border-radius:6px;font-size:11px}#roomNav button{flex:none;font-size:13px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;display:block}#viewer{display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;border-radius:16px;position:relative;background:#0c2426;color:#fdfbf1;aspect-ratio:1.45;max-height:65vh}#viewer.tall{aspect-ratio:auto;height:min(60vh,700px);background:#162f31}#viewer canvas{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}#viewer.tall canvas{width:auto;max-width:100%;aspect-ratio:9/16}#viewer.tall{aspect-ratio:auto!important}#viewer:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0}#viewer:fullscreen canvas{width:100%;height:100%;object-fit:contain}#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;padding:16px;background:radial-gradient(ellipse at 50% 115%,#2e615d,#112e32 75%)}#empty strong{font-size:20px}#empty p{color:#d1dfd9}#empty svg{margin:auto}#empty button{margin:auto}#hud{position:absolute;bottom:0;left:0;width:100%;padding:42px 20px 16px;background:linear-gradient(transparent,#081617d9);pointer-events:none}#hud b{display:block;font-size:clamp(16px,1.5vw,25px);overflow-wrap:anywhere}#hud span{font-size:13px;overflow-wrap:anywhere}#toolrow{margin:12px 0}#toolrow button{font-size:13px;padding:8px 12px}#rawNotes p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}#status,#assetMsg,#urlMsg,#foot{overflow-wrap:anywhere}.entries{display:flex;flex-wrap:wrap;gap:6px}.entries>*{flex:1}#clock{font-variant-numeric:tabular-nums;color:#3a635e;font-size:13px}#scrub{flex:1;min-width:100px}#compare{position:absolute;inset:0;pointer-events:none}#divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #0005}#divider:after{content:'↔';position:absolute;top:45%;background:#fff;color:#14403e;font-size:22px;border-radius:50%;width:40px;line-height:40px;left:-19px;text-align:center}#viewer.compare canvas{cursor:ew-resize}#compare span{position:absolute;top:12px;max-width:43%;padding:5px 9px;background:#091b21c7;font-size:13px;border-radius:8px}#compareA{left:10px}#compareB{right:10px}#publicLinks a{font-size:14px;min-height:36px}#result{display:block;max-height:50vh;width:100%;background:#101819;border-radius:12px}#output{min-height:300px}#status{font-size:13px;min-height:22px;margin:9px 0}#foot{margin-top:14px;font-size:12px;color:#58716a}.public article,.public .private{display:none!important}.public main{display:block;max-width:1060px}.public aside{position:static}.public #viewer{aspect-ratio:1.68;max-height:74vh}.public #hud b{font-size:23px}.public #foot{font-size:14px}dialog{border:1px solid #bbb;border-radius:15px;max-width:95vw}#busy{position:fixed;z-index:99;inset:0;display:grid;place-content:center;background:#031f23c2;color:#fff;gap:12px;text-align:center;padding:20px}#busy button{color:#133c39}progress{accent-color:#bde0ce;width:260px;max-width:100%}
+@media(max-width:865px){main{max-width:680px;display:flex;flex-direction:column;gap:15px}aside{position:static;width:100%}article{order:1}#viewer{max-height:46vh}#viewer.tall{height:47vh}#toolrow{margin:5px 0}.public #viewer{aspect-ratio:1.1}.public #hud b{font-size:18px}#hud{padding:38px 13px 12px}.public main{display:block}header>div,main{padding:12px}.private #status{margin:4px 0}}
+@media(max-width:480px){body{font-size:14px}h1{font-size:24px}header button{font-size:13px;padding:8px}section{padding:14px}h1 span{margin-left:5px}button,nav button{font-size:13px}#viewer{aspect-ratio:1.32}#empty svg{width:48px;height:42px}#toolrow button{padding:7px 9px}#empty strong{font-size:16px}#tip{font-size:12px}.two{grid-template-columns:1fr;gap:0}input,textarea,select{font-size:16px}#hud span{font-size:12px}}
+#welcome{max-width:840px;margin:clamp(24px,8vh,90px) auto;padding:0 20px}
+#welcome>h2{font-size:clamp(24px,4vw,34px);letter-spacing:-1.2px;margin-bottom:23px}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#routes button{text-align:left;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;background:#fffefa;border-radius:20px;padding:clamp(20px,3vw,32px);transition:background .16s,border-color .16s}
+#routes button:hover{background:#e6f2eb;border-color:#246556}
+#routes strong{font-size:20px}#routes span{font-size:14px;font-weight:400;color:#506861;line-height:1.6}
+#routes svg{width:32px;height:32px;margin-bottom:14px;color:#246556}#routes b{margin-top:auto;color:#086253;padding-top:14px}
+#welcome .row{margin-top:24px}#sourcePanel{background:#eef4f0;padding:15px;border-radius:12px;margin:15px 0}
+#sourcePanel input[type=url]{margin-top:6px}#sourcePanel .row{margin:9px 0}#sourcePanel a{font-size:14px}
+#browserGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;max-height:390px;overflow:auto;padding:3px}
+#browserGrid button{border-radius:8px;display:grid;gap:4px;font-size:12px;padding:5px;min-width:0}#browserGrid img{width:100%;height:80px;border-radius:5px;object-fit:cover}
+#browserGrid button.on{background:#e4f2eb}#browserGrid span{white-space:nowrap}
+#sourceText{margin:8px 0}#albumNotice,#pageNote{margin-top:7px;overflow-wrap:anywhere}
+#pageInput{font-size:15px}#modeChange{font-size:13px}#modeLine{color:#176252;font-weight:600;font-size:13px}
+@media(max-width:650px){#routes{grid-template-columns:1fr;gap:12px}#routes button{gap:7px}#routes svg{margin:0;width:25px;height:25px}#routes b{padding-top:4px}#welcome{margin:22px auto}}
+@media(max-width:865px){body.pick article{order:-1}body.pick aside{position:static}}
+#matchCard{border-block:1px solid #c2d6ce;margin:14px 0;padding:4px 0 13px}#fileCount,#bridgeTip{font-size:13px}#matchStatus{font-size:14px;color:#855520;overflow-wrap:anywhere}#browserGrid span{white-space:normal}#preflight{font-size:14px;font-weight:560;color:#24534b;margin:14px 0 7px}#strip button.over{outline:3px solid #d89e42;outline-offset:-3px}#strip button img{pointer-events:none}#restoreTools{padding-block:0 10px}#restoreTools button{min-height:33px;padding:6px 10px;font-size:13px}#savedMessage{flex:1 1 175px}#savedConfirm{background:#e5f4e9}#preflight{overflow-wrap:anywhere}</style></head><body>
+<header><div class="row spread"><h1>Stay Notes 2.1 <span id="headerLabel">숙소 투어 편집실</span></h1><div class="row private"><button hidden id="modeChange">시작 방식 변경</button><button id="fresh">빈 양식 저장</button><button id="openProject">불러오기</button><input hidden type="file" accept=".json,.html,.htm,application/json,text/html" id="projectFile"><button class="main" id="saveProject">프로젝트 저장</button></div></div><div id="restoreTools" class="row private" hidden><button id="savePortable">편집용 HTML 저장</button><button id="privateBackup">백업 ZIP 받기</button><button id="undo" disabled>↶ 실행 취소</button><button id="redo" disabled>↷ 다시 실행</button><button id="autoFile" hidden>자동 저장 연결</button><small id="savedMessage" role="status"></small><button id="savedConfirm" hidden>파일 확인 완료</button></div></header>
+<div id="welcome" hidden>
+<div class="meta">Stay Notes &nbsp; / &nbsp; Room tour</div>
+<h2>어떤 사진으로 영상을 만들까요?</h2>
+<div id="routes">
+<button id="routeOfficial"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="28" height="24" rx="4"/><path d="M2 11h28M6 7.5h2m2 0h2M5 25l7-7 4 4 5-6 6 7"/><circle cx="10" cy="15.5" r="1"/></svg>
+<strong>1. 공식 숙소 페이지로 만들기</strong><span>Agoda · Trip.com · Booking.com · Airbnb<br>숙소 주소를 등록하고 허가받은 사진을 고르세요.</span><b>숙소 링크 입력 →</b></button>
+<button id="routeOwn"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9h4l3-4h8l3 4h4a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z"/><circle cx="16" cy="17.5" r="6"/><path d="M24 13h3"/></svg>
+<strong>2. 내 사진으로 만들기</strong><span>직접 묵은 숙소의 사진을 한 번에 여러 장 고르세요. 예약 링크 없이 시작할 수 있어요.</span><b>내 사진 추가 →</b></button>
+</div>
+<div class="row"><button id="resumeEdit" hidden>편집으로 돌아가기</button><p id="resumeNote">상단의 불러오기에서 프로젝트 JSON이나 편집용 HTML을 여세요.</p></div>
+<p id="startError" role="alert"></p></div>
+<main id="workspace" hidden><article><nav><button data-tab="0" class="on">숙소</button><button data-tab="1">사진</button><button data-tab="2">숏츠</button><button data-tab="3">글·제휴</button></nav>
+<section id="p0"><div class="meta">01 &nbsp; / &nbsp; Stay</div><h2>어디를 소개할까요?</h2><p>숙소 하나당 프로젝트 하나로 관리하세요. 플랫폼은 여러 곳을 함께 등록할 수 있습니다.</p>
+<label>숙소 이름<input id="hotel" maxlength="120" placeholder="한글 또는 현지 숙소명"></label>
+<div class="two"><label>지역<input id="city" maxlength="90" placeholder="도시 · 동네"></label><label>투어 구성<select id="type"><option value="room">호텔 · 객실 타입별</option><option value="space">한 숙소 · 공간별</option></select></label></div>
+<label>글의 근거<select id="basis"><option value="review">공개 후기와 숙소 자료 종합</option><option value="visit">직접 숙박한 경험</option><option value="mix">직접 숙박 + 다른 후기</option><option value="info">숙소 안내 자료만 사용</option></select></label>
+<label id="dateLabel" hidden>투숙 시기 · 선택<input type="month" id="month"></label>
+<hr><h3>숙소 페이지 등록</h3><p>하나의 숙소인지 이름과 위치를 확인하세요. URL은 자료 정리와 예약 연결에 사용합니다. 사진 탭에서 저장한 숙소 페이지를 불러오거나 사진을 추가할 수 있습니다.</p>
+<label>숙소 링크 자동 분류<textarea rows="2" id="quickUrl" placeholder="한 줄에 주소 하나씩, 최대 네 플랫폼"></textarea></label><button id="detect">플랫폼에 등록</button><p id="urlMsg" role="status"></p><div id="networks"></div>
+<button id="toPics" class="main under">사진 추가하기 →</button></section>
+<section id="p1" hidden><div class="meta">02 &nbsp; / &nbsp; Gallery</div><div id="modeLine"></div><h2 id="picTitle">객실과 사진</h2>
+<div id="sourcePanel" hidden>
+<label>공식 숙소 페이지 주소<input type="url" id="pageInput" placeholder="https://…" autocomplete="off" maxlength="8192"></label>
+<p id="pageNote" role="status"></p>
+<div class="row"><button id="attachLink">링크 등록</button><a id="openSite" target="_blank" rel="noopener noreferrer" hidden>숙소 페이지 열기 ↗</a></div>
+<div id="matchCard">
+<label>사진을 찾을 곳<select id="finder"><option value="catalog">공식 사진 자료 · CSV, JSON, MHTML</option><option value="api">Booking.com Demand API · 승인 계정</option><option value="approved">공개 페이지 · 자동 수집 서면 승인 시</option></select></label>
+<div id="catalogControls"><button id="chooseData">사진 자료 연결</button><input type="file" id="feedFiles" multiple hidden accept=".json,.csv,.tsv,.mhtml,.mht"><p class="under" id="fileCount">Agoda Hotel Data File, Booking.com 상세 응답 또는 저장한 숙소 페이지 파일을 한 번에 선택하세요.</p></div>
+<label id="idEntry">숙소 ID · 필요한 경우<input id="lookupId" inputmode="numeric" maxlength="21" placeholder="해당 플랫폼의 숫자 숙소 ID"></label>
+<label id="allowWeb" hidden><input id="authorized" type="checkbox">해당 플랫폼에서 이 숙소의 공개 사진 정보를 자동으로 조회할 서면 허가를 받았습니다.</label>
+<p id="bridgeTip"></p><div class="row"><button class="main" id="findPhotos">공식 사진 찾기</button><button id="forgetFeed" hidden>자료 연결 해제</button></div>
+<p id="matchStatus" role="status"></p></div>
+<details><summary>사진을 찾지 못한 경우</summary><p>사진 갤러리를 열어 필요한 장면을 보고, 브라우저에서 Ctrl+S로 웹페이지 단일 파일(.mhtml)을 저장하세요. 아래에서 파일을 고르거나 사용 허가를 받은 사진을 직접 추가하세요.</p>
+<div class="row"><button id="archiveButton">저장한 페이지에서 사진 고르기</button><input type="file" hidden id="archiveFile" accept=".mhtml,.mht,message/rfc822,multipart/related"></div>
+</details><p id="albumNotice" role="status"></p>
+<div id="archivePicker" hidden><label id="roomFilterLabel">사진 분류<select id="filterRoom"></select></label><div class="row"><button id="markPage">보이는 사진 선택</button><button id="unmarkPage">선택 해제</button></div><label id="splitRow" hidden><input type="checkbox" id="splitByRoom" checked>객실명에 맞춰 나눠 넣기</label>
+<p id="splitHint" hidden>필터를 바꿔도 선택이 유지됩니다. 같은 이름의 묶음에 추가하고, 객실명이 없는 사진은 따로 담습니다.</p>
+<div id="browserGrid"></div><p id="roomBreakdown" role="status"></p><p>이 숙소가 제공한 사진을 사용할 순서대로 선택하세요. 다른 숙소나 투숙객의 사진이 섞여 있을 수 있습니다.</p>
+<label><input type="checkbox" id="archiveOk">선택한 사진의 영상 편집과 상업적 이용 허가를 확인했습니다</label>
+<div class="row"><button class="main" id="takeSelected">선택 사진 추가</button><button id="closeAlbum">닫기</button></div></div>
+</div>
+<label>숙소 이름<input id="photoHotel" placeholder="영상에 표시할 이름" maxlength="120"></label><p>한 묶음에는 같은 객실이나 공간의 사진을 넣으세요. 여러 장을 한 번에 넣은 후 사진을 선택해 다른 묶음으로 옮겨도 됩니다.</p>
+<div class="row under"><select class="flex" id="group" aria-label="현재 묶음"></select><button id="addGroup">＋ 추가</button></div>
+<label>객실 또는 공간 이름<input id="gname" maxlength="75" placeholder="디럭스 더블, 거실, 침실 등"></label>
+<label>특징 · 선택<input id="ginfo" maxlength="150" placeholder="면적, 침대, 전망 또는 공간의 쓰임"></label>
+<div class="row"><button id="gleft">앞으로</button><button id="gright">뒤로</button><button id="gdelete">묶음 삭제</button></div>
+<div class="under"><p id="routeHelp"></p></div><label>추가할 사진의 출처<select id="origin"><option disabled value="">출처를 먼저 고르세요</option><option value="mine">직접 촬영</option><option value="hotel">숙소 제공</option><option value="Trip.com">Trip.com</option><option value="Agoda">Agoda</option><option value="Booking.com">Booking.com</option><option value="Airbnb">Airbnb</option><option value="other">기타 제공</option></select></label>
+<div id="provider" hidden><label>사진 출처 표기<input id="credit" maxlength="100" placeholder="숙소명 또는 지정된 표기"></label><label><input type="checkbox" id="cleared">영상 편집과 상업적 이용 허가를 확인했습니다</label></div>
+<div id="drop"><b id="uploadPrompt">여기에 사진을 끌어 놓으세요</b><br><label class="upload main" tabindex="0" id="uploadLabel"><span id="fileText">기기에서 사진 추가</span><input type="file" id="files" multiple hidden accept="image/*"></label><p>JPG · PNG · WebP 권장. 회전 방향을 적용하고 긴 변 최대 2400px의 사본으로 저장합니다.</p></div>
+<div id="strip"></div><button id="toVideo" class="main under" hidden>숏츠 미리보기 →</button><p id="assetMsg" role="status"></p><div id="shotEditor" hidden>
+<label>카메라 이동<select id="movement"><option value="auto">자동 · 천천히 이동</option><option value="in">중앙으로 접근</option><option value="out">뒤로 물러나기</option><option value="right">왼쪽에서 오른쪽</option><option value="left">오른쪽에서 왼쪽</option><option value="fit">전체 구도 유지</option><option value="still">정지</option></select></label><label>사진 설명 · 숏츠 자막<input id="caption" maxlength="120" placeholder="이 사진에서 꼭 보여주고 싶은 한 가지"></label>
+<div class="row"><button id="left">← 순서</button><button id="right">순서 →</button><button id="delete">사진 삭제</button></div>
+<div class="row under" id="moveRow" hidden><select class="flex" aria-label="이동할 객실이나 공간" id="destination"></select><button id="transfer">사진 옮기기</button></div>
+<details><summary>이 사진의 출처와 권한 수정</summary><label>출처<select id="photoOrigin"></select></label><label>표기<input id="photoCredit" maxlength="100"></label><label><input type="checkbox" id="photoOk">사용 범위 확인</label></details>
+<h3>시선 이동</h3><p>미리보기에서 드래그하고 확대해 두 지점을 저장하세요. 재생하면 그 사이를 이동합니다.</p><div class="row under"><button id="from">시작 저장</button><button id="to">끝 저장</button><button id="reset">자동 구도</button></div></div>
+</section>
+<section hidden id="p2"><div class="meta">03 &nbsp; / &nbsp; Film</div><h2>투어와 세로 영상</h2>
+<label>내보낼 범위<select id="scope"></select></label>
+<div class="two"><label>길이<select id="seconds"><option value="0">자동 · 장당 4초, 최대 60초</option><option>15</option><option>30</option><option>45</option><option>60</option></select></label>
+<label>자막 위치<select id="placement"><option value="low">화면 하단</option><option value="top">화면 상단</option></select></label></div>
+<div class="row"><label><input type="checkbox" id="music">배경음악</label><label><input type="checkbox" id="subs">사진 설명</label><label><input type="checkbox" id="guides">여백 가이드</label></div>
+<p>가이드는 예상 여백이며 영상에 포함되지 않아요. 제휴 표시는 글·제휴 탭에서 설정하세요.</p>
+<div id="preflight" role="status"></div><button id="goMissing" hidden>미확인 사진으로 이동</button><div class="row under"><button id="render" class="main">세로 영상 만들기</button><button id="tourExport">감상용 투어 저장</button></div><p id="exportInfo" class="under"></p>
+<video id="result" hidden controls playsinline></video><div class="row under"><a class="main" id="videoLink" hidden>영상 저장</a><button id="srt">자막 SRT</button><button id="poster">표지 JPG</button></div>
+<details id="batchPanel" class="under"><summary>객실별 숏츠 한 번에 저장</summary>
+<p>아래에서 고른 묶음마다 세로 영상과 첫 장면 표지, SRT 자막을 따로 만듭니다. 설정한 길이는 영상 한 편에 적용됩니다. 공용 공간과 미분류 사진은 목록에서 점검하세요.</p>
+<div class="row"><button id="batchAll">모두 선택</button><button id="batchNone">선택 해제</button></div>
+<div id="batchList" class="under"></div>
+<p id="batchEstimate" role="status"></p>
+<div class="row"><button id="batchRun" class="main">선택한 영상 만들기</button><a id="batchGet" class="main" hidden>ZIP 저장</a></div>
+<p id="batchInfo" role="status"></p></details>
+<hr><p>감상용 투어에는 선택한 묶음의 사진, 표기, 공개용 예약 링크가 들어갑니다. 비공개 메모와 다른 객실은 제외됩니다. 원본 사진의 얼굴·예약번호·현관 비밀번호 노출을 확인하세요.</p>
+</section>
+<section id="p3" hidden><div class="meta">04 &nbsp; / &nbsp; Story</div><h2>후기와 예약 안내</h2>
+<label>제휴와 지원<select id="ad"><option value="none">제휴·지원 없음</option><option value="affiliate">예약 수수료</option><option value="sponsor">숙박 지원</option><option value="both">수수료와 숙박 지원</option></select></label>
+<label>제공 업체와 지원 내용 · 선택<input id="sponsor" maxlength="120" placeholder="예시 · 숙소에서 1박 제공"></label>
+<label>첫 문단<input id="lead" maxlength="400" placeholder="어떤 여행에서 이 숙소를 고를지"></label>
+<label id="myLabel">직접 경험한 내용<textarea id="myNote" rows="3" placeholder="내가 본 장면, 좋았던 점, 실제 불편했던 점"></textarea></label>
+<div id="reviewLabel"><details><summary>플랫폼별 자료 메모 · 비공개</summary><p>숙소 탭의 각 플랫폼에 적은 메모입니다. 여러 곳에서 반복된 점을 확인한 뒤 아래에 직접 요약하세요.</p><div id="rawNotes"></div></details><label>후기에서 반복된 내용<textarea id="reviews" rows="3" placeholder="이름과 원문을 제외하고 내 말로 요약"></textarea></label></div>
+<label>예약 전 참고할 점<textarea id="tip" rows="2"></textarea></label><label>비공개 메모 · 글과 감상용 파일에서 제외<textarea id="privateNote" rows="2" placeholder="확인 날짜, 출처, 이용 허가 범위 등"></textarea></label>
+<label>게시 형식<select id="channel"><option>네이버 블로그</option><option>Instagram 릴스</option><option>Threads</option><option>YouTube Shorts</option><option>네이버 클립</option><option>TikTok</option></select></label>
+<div class="row"><button id="generate" class="main">초안 만들기</button><button id="copyText">복사</button><button id="exportText">TXT 저장</button></div><label>채널별 편집 원고<textarea id="output"></textarea></label><div class="row spread"><small id="length"></small><button id="copyLinks">공개 링크만 복사</button></div><p id="writing" role="status"></p></section>
+<div id="toast" role="status">파일은 기기 안에서 처리됩니다. 닫기 전에 사진을 포함한 프로젝트를 저장하세요.</div></article>
+<aside><div class="row spread" id="modes"><div class="row"><button id="wide" class="on">둘러보기</button><button id="vertical">9:16</button><button id="pair">사진 비교</button></div><button id="full">전체 화면</button></div>
+<div id="viewer" class="under"><canvas id="canvas" width="1440" height="992" tabindex="0" aria-label="사진을 드래그하거나 휠로 확대할 수 있는 투어"></canvas>
+<div id="hud" hidden><b id="hudTitle"></b><span id="hudNote"></span></div>
+<div id="compare" hidden><span id="compareA"></span><span id="compareB" style="right:10px"></span><i id="divider"></i></div>
+<div id="empty"><svg viewBox="0 0 100 70" width="80" height="56" fill="none" stroke="#d6c9a5" stroke-width="2"><path d="M15 62V12h70v50M6 62h88M50 12v50M14 22h72M14 46l17-10 29 11 14-6 11 4M10 8h80"/><circle cx="66" cy="32" r="5"/></svg><strong>첫 사진으로 투어를 시작하세요</strong><p>숙소 링크는 나중에 추가해도 됩니다.</p><button id="start" class="private">사진 탭으로 이동</button></div></div>
+<div id="pairs" class="under" hidden><div class="two"><select id="first" aria-label="왼쪽 사진"></select><select id="second" aria-label="오른쪽 사진"></select></div><input id="cut" type="range" min="0" max="100" value="50" aria-label="좌우 사진 경계"></div>
+<div id="toolrow" class="row"><button class="main" id="play">▶ 재생</button><button id="rewind" aria-label="처음부터 재생">처음부터</button><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button><button id="zoomOut" aria-label="축소">−</button><button id="zoomIn" aria-label="확대">＋</button><button id="fit">사진 전체</button></div>
+<div class="row"><input id="scrub" type="range" value="0" min="0" max="30" step=".0333333" aria-label="재생 위치"><span id="clock">0 / 0초</span></div>
+<div id="roomNav"></div><div id="status" role="status"></div><div id="publicLinks" class="row"></div><p id="foot">사진을 끌거나 두 손가락으로 확대하세요. 사진 범위에서 움직이는 가상 투어입니다.</p>
+</aside></main>
+<div id="busy" hidden><b id="batchProgress"></b><strong id="busyLabel"></strong><progress id="progress" max="1"></progress><button id="cancel">취소</button></div>
+<script>
+'use strict';
+const snapshot=/*PROJECT*/null;
+const original='<!doctype html>'+document.documentElement.outerHTML;
+
+const $=id=>document.getElementById(id),platforms=['Trip.com','Agoda','Booking.com','Airbnb'],origins=['mine','hotel',...platforms,'other'],hosts=[['trip.com'],['agoda.com','agoda.cn'],['booking.com','bstatic.com'],['airbnb.com','airbnb.co.kr','airbnb.co.uk','airbnb.co.jp','airbnb.ca','airbnb.com.au','airbnb.fr','airbnb.de','airbnb.es','airbnb.it','airbnb.com.tw','airbnb.co.nz','airbnb.mx','airbnb.com.br','airbnb.com.sg','airbnb.com.hk','abnb.me']];
+const W=1080,H=1920,C=$('canvas'),X=C.getContext('2d',{alpha:false}),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=v=>(v=clamp(v),v*v*v*(10+v*(6*v-15)));
+const titleFields=['hotel','city','type','basis','month','ad','sponsor','lead','myNote','reviews','tip','privateNote','seconds','placement','music','subs','channel'];
+const blankRoom=()=>({name:'',info:'',photos:[]});
+function blank(){return {schema:'stay-notes-1',route:'',platform:-1,hotel:'',city:'',type:'room',basis:'review',month:'',ad:'none',sponsor:'',lead:'',myNote:'',reviews:'',tip:'',privateNote:'',seconds:'0',placement:'low',music:false,subs:true,channel:'네이버 블로그',groups:[blankRoom()],links:platforms.map(()=>({url:'',partner:'',note:'',share:false})),drafts:{}}}
+function parseUrl(t){try{if(!/^https?:\/\/[^\\/]/i.test(t)||t.includes('\\'))return null;const u=new URL(t);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&u.hostname&&!/[\u0000-\u0020]/.test(t)?u:null}catch{return null}}
+function detect(t){let u=parseUrl(t);if(!u)return -1;const h=u.hostname.toLowerCase().replace(/\.$/,'');return hosts.findIndex(d=>d.some(v=>h===v||h.endsWith('.'+v)))}
+function isSafe(t){return !!parseUrl(t)&&parseUrl(t).protocol==='https:'}
+function shortText(x,max=30000){return typeof x==='string'?x.slice(0,max):''}
+function vec(v){return v&&['x','y','z'].every(k=>Number.isFinite(v[k]))?{x:clamp(v.x),y:clamp(v.y),z:clamp(v.z,1,3.8)}:null}
+function normalize(input){
+ if(!input||input.schema!=='stay-notes-1'||!Array.isArray(input.groups)||!input.groups.length)throw Error('Stay Notes 프로젝트 파일을 선택하세요.');
+ const m=blank();m.exportGroup=input.exportGroup===-2?-2:Number.isInteger(input.exportGroup)&&input.exportGroup>=0?(input.exportGroup<input.groups.length?input.exportGroup:-2):-1;for(const k of titleFields){if(typeof input[k]===typeof m[k])m[k]=typeof m[k]==='string'?shortText(input[k]):input[k]}
+ for(let k of ['seconds','type','ad','basis','channel','placement'])if(![...$(k).options].some(o=>o.value===m[k]))m[k]=blank()[k];
+ m.links=m.links.map((p,i)=>{let r=input.links?.[i];return {url:shortText(r?.url,8192),partner:shortText(r?.partner,8192),note:shortText(r?.note),share:r?.share===true}});
+ m.route=['official','own'].includes(input.route)?input.route:(['visit','mix'].includes(m.basis)?'own':'official');
+ m.platform=Number.isInteger(input.platform)&&platforms[input.platform]&&detect(m.links[input.platform].url)===input.platform?input.platform:m.links.findIndex((q,i)=>detect(q.url)===i);
+ m.groups=input.groups.map(g=>({name:shortText(g.name,75),info:shortText(g.info,150),photos:g.photos.map(p=>{
+ if(typeof p.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(p.data))throw Error('사진 데이터가 올바르지 않아요.');
+ return {motion:['in','out','left','right','fit','still'].includes(p.motion)?p.motion:'auto',data:p.data,caption:shortText(p.caption,120),origin:origins.includes(p.origin)?p.origin:'other',credit:shortText(p.credit,100),ok:p.ok===true,from:vec(p.from),to:vec(p.to)}
+ })}));
+ for(let c of $('channel').options)if(typeof input.drafts?.[c.value]==='string')m.drafts[c.value]=shortText(input.drafts[c.value],200000);
+ return m
+}
+let exportRoom=null;
+function roomPosition(){return !exportRoom?-1:M.groups.includes(exportRoom)?M.groups.indexOf(exportRoom):-2}
+let pub=snapshot?.viewer===true,M=snapshot?normalize(snapshot):blank(),gi=0,pi=0,tab=0,scope=-1,view='wide',dirty=false,locked=false,cancelled=false,seq=[],T=0,step=4,t=0,playing=false,epoch=0,raf,manual=null,whole=false,cued=true,filmURL='',score,ac,voice,live,images=new WeakMap(),pointers=new Map(),recording=false;
+const group=()=>M.groups[gi],shot=()=>group()?.photos[pi],label=g=>M.groups[g]?.name.trim()||((M.type==='space'?'공간 ':'객실 ')+(g+1)),say=s=>$('toast').textContent=s,err=e=>{let text=e.message||'처리하지 못했습니다.';say(text);$('startError').textContent=text};
+function el(tag,txt){let a=document.createElement(tag);a.textContent=txt;return a}
+function options(dom,arr,n){dom.replaceChildren(...arr.map(([key,s])=>{let o=el('option',s);o.value=key;return o}));dom.value=String(n)}
+function fileName(){return (M.hotel||'StayNotes').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,60)}
+function download(data,type,name){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function packageHTML(data){
+ const s=JSON.stringify(data).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+ return original.replace(/^const bridge=[^\n]*;/m,()=> 'const bridge="";').replace(/^const snapshot=[^\n]*;/m,()=> 'const snapshot='+s+';')
+}
+function isVisit(){return ['visit','mix'].includes(M.basis)}
+function useReviews(){return ['review','mix'].includes(M.basis)}
+function affiliation(){return ['affiliate','both'].includes(M.ad)}
+function notice(){
+ return {none:'',affiliate:'광고 · 제휴 링크로 예약하면 수수료를 받습니다.',sponsor:'광고 · 숙박 지원을 받았습니다.',both:'광고 · 숙박 지원 및 제휴 예약 수수료를 받습니다.'}[M.ad]||''
+}
+function refs(){return M.links.flatMap((l,i)=>{
+ if(!l.share)return [];
+ let url=affiliation()&&l.partner?l.partner:l.url;
+ if(url===l.url&&detect(url)>=0&&detect(url)!==i)return [];
+ return isSafe(url)?[{url,brand:platforms[i],paid:affiliation()&&!!l.partner}]:[]
+})}
+function creds(p){return p.credit.trim()||(p.origin==='mine'?'직접 촬영':p.origin==='hotel'?'숙소 제공':p.origin==='other'?'제공 사진':p.origin)}
+function auth(){return seq.some(s=>!s.p.ok)}
+function selected(){if(scope===-2)return [];return M.groups.map((g,i)=>({g,i})).filter(({i})=>scope<0||i===scope)}
+function publicModel(){
+ const r=blank();for(let k of ['hotel','city','type','seconds','ad','placement','subs'])r[k]=M[k];
+ r.groups=selected().filter(({g})=>g.photos.length).map(({g,i})=>({...g,name:label(i)}));r.viewer=true;
+ for(let q of refs()){let l=r.links[platforms.indexOf(q.brand)];l.share=true;l[q.paid?'partner':'url']=q.url}return r
+}
+function markDirty(){
+ if(pub)return;
+ editTrail();dirty=true;invalidate();$('saveProject').textContent='프로젝트 저장 •';
+ if(Object.keys(M.drafts).length)$('writing').textContent='기존 원고는 유지됩니다. 사진·제휴 조건이 바뀌면 원고를 확인하세요.'
+}
+function invalidate(){resetBatch();if(filmURL){$('result').pause();$('result').removeAttribute('src');$('result').load();URL.revokeObjectURL(filmURL);filmURL=''}$('videoLink').hidden=$('result').hidden=true}
+function checkPublish(){if(!M.hotel.trim())throw Error('숙소 이름을 입력하세요.');if(!seq.length)throw Error('사진을 먼저 추가하세요.');if(auth())throw Error('선택한 사진 중 사용 허가가 미확인인 사진이 있습니다. 사진 탭에서 확인하세요.');}
+function toggleBusy(msg){locked=!!msg;if(!locked)roomChecklist();cancelled=false;$('busy').hidden=!locked;$('busyLabel').textContent=msg||'';$('progress').value=0;document.querySelector('main').inert=locked;document.querySelector('header').inert=locked}
+async function job(msg,fn){if(locked)return;stop();toggleBusy(msg);try{await fn()}catch(e){err(e);$('exportInfo').textContent=e.message}finally{toggleBusy('')}}
+function verify(){if(cancelled)throw Error('작업을 취소했습니다.')}
+function showNotes(){
+ const box=$('rawNotes');box.replaceChildren();M.links.forEach((l,i)=>{if(l.note?.trim()){box.append(el('strong',platforms[i]),el('p',l.note))}});
+ if(!box.children.length)box.append(el('p','아직 메모가 없습니다. 숙소 탭에서 플랫폼 이름을 눌러 작성하세요.'))
+}
+function sameStay(a,b){return a===b||!!pageKey(a)&&pageKey(a)===pageKey(b)}
+function resetSource(i,prev,value){
+ if(M.platform!==i||M.route!=='official')return;
+ $('pageInput').value=value;
+ if(!sameStay(prev,value)){clearArchive();$('matchStatus').textContent='';$('lookupId').value='';$('authorized').checked=false;$('credit').value='';$('cleared').checked=false}
+ linkStatus()
+}
+function linkFields(){
+ showNotes();
+ $('networks').replaceChildren();M.links.forEach((l,i)=>{
+ const section=el('details',''),sm=el('summary',platforms[i]),badge=el('small','');sm.append(badge);section.append(sm);section.id='net'+i;
+ const note=el('p','');function sync(){
+ badge.textContent=l.share?'공개 선택':l.url||l.partner?'비공개 보관':'';
+ note.textContent=l.url&&!isSafe(l.url)?'공개용은 HTTPS 주소만 사용됩니다.':l.url&&detect(l.url)>=0&&detect(l.url)!==i?'다른 플랫폼의 주소라 일반 링크 공개에서 제외됩니다.':l.url&&detect(l.url)===-1?'자동 분류되지 않은 도메인입니다. 공개 전에 목적지를 확인하세요.':l.partner&&!isSafe(l.partner)?'제휴 주소는 HTTPS를 사용하세요.':l.partner&&!affiliation()?'제휴 표시를 켜야 제휴 주소가 사용됩니다.':'단축 링크의 도착지와 예약 조건을 확인하세요.'
+ }
+ for(let [k,txt] of [['url','일반 숙소 주소'],['partner','승인된 제휴 링크 · 선택'],['share','글과 감상용 투어에 공개']]){
+ let lb=el('label',k==='share'?'':txt),a=el('input','');a.type=k==='share'?'checkbox':'url';a.id='n'+i+k;
+ if(k==='share')a.checked=l.share;else{a.value=l[k];a.placeholder='https://…'}
+ if(k==='url'){a.onchange=()=>{
+ const value=a.value.trim(),prev=l.url;if(prev===value)return;
+ if(prev&&!sameStay(prev,value)){
+ if((l.partner||l.note||l.share)&&!confirm('다른 숙소 주소로 교체하면 이 플랫폼의 기존 제휴 링크·메모·공개 설정이 해제됩니다. 계속할까요?')){a.value=prev;return}
+ l.partner='';l.note='';l.share=false;$('n'+i+'partner').value='';$('n'+i+'share').checked=false;memo.value='';showNotes()
+ }
+ l.url=value;resetSource(i,prev,value);markDirty();sync();publicLinks()
+ }}else a.onchange=a.oninput=()=>{l[k]=k==='share'?a.checked:a.value.trim();markDirty();sync();publicLinks()};
+ lb.append(a);if(k==='share')lb.append(txt);section.append(lb)}
+ const opt=el('label','자료 메모 · 원고와 감상용 파일에서 제외'),memo=el('textarea','');memo.rows=3;memo.placeholder='확인 날짜, 객실명, 반복된 장단점, 총액과 취소 조건 등';memo.value=l.note||'';
+ memo.oninput=()=>{l.note=memo.value;markDirty();showNotes()};opt.append(memo);section.append(note,opt);$('networks').append(section);sync()
+ })}
+function publicLinks(){
+ let root=$('publicLinks');root.replaceChildren();for(let q of refs()){
+ let a=el('a',q.brand+(q.paid?' · 제휴 링크':' · 숙소 보기'));a.href=q.url;a.rel='noopener noreferrer sponsored';a.target='_blank';root.append(a)
+ }
+ $('foot').textContent=(notice()?notice()+' ':'')+'사진 기반 가상 투어 · 화면을 끌거나 두 손가락으로 확대하세요.'
+}
+$('detect').onclick=()=>{
+ const input=$('quickUrl').value.trim().split(/[\n\r]+/).map(v=>v.trim()).filter(Boolean),jobs=new Map(),bad=[];
+ for(let url of input){let i=detect(url);if(i<0||jobs.has(i)&&jobs.get(i)!==url){bad.push(url);continue}jobs.set(i,url)}
+ if(!jobs.size){$('urlMsg').textContent='인식되는 숙소 주소가 없습니다. 플랫폼 이름을 눌러 직접 등록할 수 있습니다.';return}
+ let replacing=[...jobs].filter(([i,u])=>M.links[i].url&&!sameStay(M.links[i].url,u));
+ if(replacing.length&&!confirm(replacing.map(([i])=>platforms[i]).join(', ')+'의 기존 숙소 주소를 교체할까요? 기존 제휴 링크와 메모를 비우고 공개를 해제합니다.'))return;
+ for(let [i,url] of jobs){let l=M.links[i],old=l.url;if(old&&!sameStay(old,url)){l.partner='';l.share=false;l.note=''}l.url=url;resetSource(i,old,url)}
+ markDirty();linkFields();if(jobs.size===1)$('net'+[...jobs.keys()][0]).open=true;
+ $('quickUrl').value=bad.join('\n');$('urlMsg').textContent=[...jobs.keys()].map(i=>platforms[i]).join(', ')+' 등록 완료. '+(bad.length?'중복되거나 인식되지 않은 주소 '+bad.length+'개를 입력창에 남겼습니다.':'일반 주소는 제휴 링크로 변환되지 않습니다.');publicLinks()
+};
+let galleryCandidates=[],chosen=[],archiveOrigin='',lastStart=false;
+function panel(mode){
+ if(pub)return;
+ let official=mode==='official';
+ $('modeLine').textContent=official?'공식 숙소 페이지로 만들기':'내 사진으로 만들기';
+ $('sourcePanel').hidden=!official;
+ $('fileText').textContent=official?'제공받은 사진 추가':'내 사진 여러 장 선택';
+ $('uploadPrompt').textContent='사진 파일을 끌어 놓거나 복사한 이미지를 붙여 넣으세요.';
+ $('photoHotel').value=M.hotel;
+ $('modeChange').hidden=false;
+ $('lookupId').value='';$('authorized').checked=false;$('matchStatus').textContent='';$('pageInput').value=official&&M.platform>=0?M.links[M.platform]?.url||'':'';
+ $('origin').value=official?(platforms[M.platform]||'hotel'):'mine';
+ $('origin').onchange();linkStatus();
+}
+function reveal(){
+ $('welcome').hidden=true;$('workspace').hidden=false;$('saveProject').hidden=false;$('fresh').hidden=false;
+ $('modeChange').hidden=pub;lastStart=true;displayTrail();
+}
+function startScreen(){
+ if(locked||pub)return;stop();$('startError').textContent='';$('welcome').hidden=false;$('workspace').hidden=true;
+ $('modeChange').hidden=$('saveProject').hidden=$('fresh').hidden=$('restoreTools').hidden=true;
+ $('resumeEdit').hidden=!lastStart;
+ $('resumeNote').textContent=lastStart?'사진, 원고와 기존 편집은 유지됩니다. 새로 추가하는 사진의 기본 출처만 바뀝니다.':'불러오기에서 이전 프로젝트 JSON이나 편집용 HTML을 선택하세요.';
+ $('welcome').scrollIntoView({block:'start'});$('routeOfficial').focus({preventScroll:true})
+}
+function route(mode,focus=true){
+ if(pub||locked)return;
+ const empty=!M.groups.some(g=>g.photos.length)&&!M.myNote&&!M.reviews&&!Object.keys(M.drafts).length;
+ const next=mode==='official'?'official':'own';
+ let switched=M.route!==next;if(switched){if(empty){M.basis=next==='own'?'visit':'info';$('basis').value=M.basis}M.route=next}
+ if(M.route==='official'&&M.platform<0)M.platform=M.links.findIndex((l,i)=>detect(l.url)===i);
+ let returning=lastStart;clearArchive();reveal();panel(next);currentFields();tabTo(1);if(returning&&switched)markDirty();else if(!returning)beginTrail();
+ if(focus){if(next==='own')$('uploadLabel').focus();else $('pageInput').focus()}
+}
+function linkStatus(){
+ let url=$('pageInput').value.trim(),i=detect(url),ok=i>=0&&isSafe(url),match=ok&&M.links[i].url===url&&M.platform===i;
+ $('openSite').hidden=!ok;$('attachLink').disabled=!ok||match;
+ $('openSite').href=ok?url:'';
+ $('openSite').textContent=ok?platforms[i]+' 페이지 열기 ↗':'숙소 페이지 열기 ↗';
+ $('pageNote').textContent=!url?'Agoda · Trip.com · Booking.com · Airbnb':!ok?'네 플랫폼의 HTTPS 숙소 주소를 입력하세요. 단축 주소가 인식되지 않으면 열린 페이지의 주소를 복사하세요.':platforms[i]+(match?' · 등록 완료. 공개는 숙소 탭에서 별도로 선택하세요.':' · 링크 등록을 누르면 사진 출처에 반영됩니다.');
+ return ok?i:-1
+}
+function useLink(){
+ const i=linkStatus();if(i<0)return false;
+ const url=$('pageInput').value.trim();
+ if(M.links[i].url!==url){
+ $('quickUrl').value=url;$('detect').onclick();if(M.links[i].url!==url)return false
+ }
+ if(M.platform!==i){clearArchive();M.platform=i;markDirty()}
+ if($('origin').value!==platforms[i]){$('origin').value=platforms[i];$('origin').onchange()}linkStatus();return true
+}
+function clearArchive(){
+ galleryCandidates=[];chosen=[];archiveOrigin='';
+ $('browserGrid').replaceChildren();$('archivePicker').hidden=true;$('archiveOk').checked=false;$('albumNotice').textContent=''
+}
+function parseArchive(src){
+ const raw=src.replace(/\r\n?/g,'\n'),cut=raw.indexOf('\n\n'),head=raw.slice(0,cut).replace(/\n[ \t]+/g,' '),b=/\bboundary\s*=\s*(?:"([^"]+)"|([^\s;]+))/i.exec(head);
+ if(cut<0||!b)throw Error('웹페이지 단일 파일(.mhtml 또는 .mht)을 선택하세요.');
+ const divider='\n--'+(b[1]||b[2]),out=[],seen=new Set();
+ for(let chunk of raw.slice(cut).split(divider).slice(1)){
+ const n=chunk.indexOf('\n\n');if(n<0)continue;
+ const fields=chunk.slice(0,n).replace(/\n[ \t]+/g,' ');
+ let mime=/^content-type:\s*image\/(jpeg|jpg|webp|png|avif)\b/im.exec(fields);
+ if(!mime||!/^content-transfer-encoding:\s*base64\s*$/im.test(fields))continue;
+ const payload=chunk.slice(n+2).replace(/\s/g,'');
+ if(!payload||!/^[a-zA-Z0-9+/]+={0,2}$/.test(payload)||seen.has(payload))continue;
+ seen.add(payload);let type=mime[1].toLowerCase();out.push('data:image/'+(type==='jpg'?'jpeg':type)+';base64,'+payload)
+ }
+ const meta=/^snapshot-content-location:[ \t]*(https?:\/\/\S+)/im.exec(head);
+ return {out,platform:meta?detect(meta[1]):-1,url:meta?.[1]||''}
+}
+function roomTitle(value){
+ return String(value||'').normalize('NFC').replace(/\s+/g,' ').trim()
+}
+function planRooms(names){
+ // Allocate off-model so cancelled or unreadable batches never create empty rooms.
+ const used=new Set(M.groups.map(g=>roomTitle(g.name))),destinations=new Map();
+ const current=group(),empty=!current.photos.length&&!current.info&&!current.name;
+ const blankName='미분류 · 확인 필요';
+ for(const name of new Set(names.map(roomTitle))){
+ const match=name&&name.length<=75?M.groups.filter(g=>roomTitle(g.name)===name):[];
+ let base=(name||blankName).slice(0,75),display=base,number=2;
+ const reuse=match.length===1?match[0]:null;
+ if(!reuse)while(used.has(display)){let suffix=' ('+(number++)+')';display=base.slice(0,75-suffix.length)+suffix}
+ used.add(display);
+ destinations.set(name,{label:display,group:reuse,photos:[],seen:new Set(reuse?.photos.map(p=>p.data)||[])})
+ }
+ return {targets:names.map(n=>destinations.get(roomTitle(n))),apply(){
+ let first=null,count=0,spare=empty?current:null;
+ for(let row of destinations.values()){
+ if(!row.photos.length)continue;
+ let g=row.group;
+ if(!g){g=spare||blankRoom();spare=null;g.name=row.label;if(!M.groups.includes(g))M.groups.push(g)}
+ if(!first)first=[M.groups.indexOf(g),g.photos.length];
+ g.photos.push(...row.photos);count++
+ }
+ if(first)[gi,pi]=first;
+ return count
+ }}
+}
+function groupMode(){return !$('splitRow').hidden&&$('splitByRoom').checked}
+function selectionSummary(){
+ let counts=new Map(),hidden=0;
+ for(let i of chosen){const o=galleryCandidates[i];if(!o)continue;
+ const room=roomTitle(o.room)||'미분류 · 확인 필요';
+ counts.set(room,(counts.get(room)||0)+1);if(o.b.hidden)hidden++}
+ $('roomBreakdown').textContent=chosen.length?[...counts].map(([name,n])=>name+' '+n+'장').join(' / ')+(hidden?' · 다른 필터에 선택한 사진 '+hidden+'장 포함':''):'';
+ return counts.size
+}
+function updateSelected(){
+ const total=chosen.length,split=groupMode(),groups=selectionSummary();
+ $('splitHint').hidden=!split;
+ $('takeSelected').textContent=total?total+'장 추가 · '+(split?groups+'개 묶음':label(gi)):'사진을 골라주세요';
+ $('takeSelected').disabled=!total;
+ galleryCandidates.forEach(({b,txt,size},i)=>{let order=chosen.indexOf(i);txt.textContent=order<0?size:(order+1)+'번째 ✓';b.classList.toggle('on',order>=0);b.setAttribute('aria-pressed',String(order>=0))})
+}
+async function showArchive(file,ready){
+ clearArchive();try{
+ const parsed=ready||parseArchive(await file.text());verify();
+ if(!ready&&(!pageKey(parsed.url)||pageKey(parsed.url).startsWith('short:')||!pageKey($('pageInput').value)))throw Error('저장 파일의 숙소 주소를 확인할 수 없습니다. 상세 주소에서 다시 저장하거나 허가받은 사진만 파일로 추가하세요.');
+ if(parsed.url&&pageKey(parsed.url)!==pageKey($('pageInput').value))throw Error('저장한 파일과 등록된 숙소의 주소가 다릅니다. 같은 숙소의 파일을 선택하세요.');
+ if(parsed.platform>=0&&parsed.platform!==M.platform)throw Error('저장한 파일의 플랫폼이 '+platforms[parsed.platform]+'입니다. 같은 플랫폼의 숙소 주소를 등록하세요.');
+ const list=[];
+ for(let [i,data] of parsed.out.entries()){
+ verify();$('busyLabel').textContent='사진 확인 중 · '+(i+1)+' / '+parsed.out.length;$('progress').value=(i+1)/parsed.out.length;
+ try{const im=await imageFor(data),w=im.naturalWidth,h=im.naturalHeight;if(Math.max(w,h)<480||Math.min(w,h)<240)continue;
+ const c=document.createElement('canvas'),scale=240/Math.max(w,h);c.width=Math.round(w*scale);c.height=Math.round(h*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const thumb=el('img','');thumb.alt='사진 '+(list.length+1);thumb.src=c.toDataURL('image/jpeg',.82);c.width=c.height=1;
+ let room=roomTitle(parsed.rooms?.[i]),b=el('button',''),size=(room?room+' · ':'')+w+' × '+h,txt=el('span',size);b.append(thumb,txt);
+ list.push({data,b,size,txt,room})
+ }catch{}
+ }
+ verify();if(!list.length)throw Error('사용할 수 있는 큰 사진을 찾지 못했습니다. 가로·세로 중 긴 변이 480px, 짧은 변이 240px 이상인 원본으로 시도하세요.');
+ const named=new Set(list.filter(o=>o.room).map(o=>o.data));
+ for(let k=list.length-1;k>=0;k--)if(!list[k].room&&named.has(list[k].data))list.splice(k,1);
+ galleryCandidates=list;bindCandidates();$('splitByRoom').checked=true;archiveOrigin=platforms[M.platform];
+ $('albumNotice').textContent=archiveOrigin+' · 사진 후보 '+galleryCandidates.length+'장';
+ $('browserGrid').replaceChildren(...list.map(o=>o.b));$('archivePicker').hidden=false;filterList();updateSelected()
+ }catch(e){$('albumNotice').textContent=e.message;throw e}
+}
+function bindCandidates(){
+ for(const [i,o] of galleryCandidates.entries())o.b.onclick=()=>{let j=chosen.indexOf(i);if(j<0)chosen.push(i);else chosen.splice(j,1);$('archiveOk').checked=false;updateSelected()}
+}
+async function takePhotos(){
+ if(!chosen.length||!archiveOrigin||archiveOrigin!==platforms[M.platform])return;
+ const split=groupMode();chosen=chosen.filter(i=>galleryCandidates[i]&&(split||!galleryCandidates[i].b.hidden));
+ if(!chosen.length)return;
+ let types=[...new Set(chosen.map(i=>galleryCandidates[i].room||''))];
+ if(!split&&types.length>1&&!confirm('서로 다른 객실 또는 공용 사진을 선택했습니다. 모두 '+label(gi)+' 묶음에 넣을까요?'))return;
+ if(!split&&types.length===1&&types[0]&&group().name&&group().name!==types[0]&&!confirm(types[0]+' 사진을 '+label(gi)+' 묶음에 넣을까요?'))return;
+ const list=chosen.map(i=>galleryCandidates[i]);
+ let files=chosen.map((idx,i)=>{
+ let data=galleryCandidates[idx].data,[mime,payload]=data.split(','),content=atob(payload),bytes=new Uint8Array(content.length);
+ for(let j=0;j<bytes.length;j++)bytes[j]=content.charCodeAt(j);
+ return new File([bytes],'photo-'+(i+1),{type:mime.slice(5,-7)})
+ });
+ let origin=archiveOrigin,approved=$('archiveOk').checked;
+ let imported=[];
+ if($('origin').value!==origin){$('origin').value=origin;$('origin').onchange()}
+ $('cleared').checked=approved;
+ try{imported=await importPhotos(files,types.length===1?types[0]:'',split?list.map(o=>o.room):null)||[]}finally{$('cleared').checked=false;$('archiveOk').checked=false}
+ let picked=new Set(imported.map(i=>list[i]));galleryCandidates=galleryCandidates.filter(it=>!picked.has(it));
+ if(!galleryCandidates.length){clearArchive();$('matchStatus').textContent=$('assetMsg').textContent;return}
+ chosen=[];bindCandidates();
+ $('browserGrid').replaceChildren(...galleryCandidates.map(o=>o.b));$('albumNotice').textContent='남은 사진 후보 '+galleryCandidates.length+'장 · 다른 묶음에도 추가할 수 있습니다.';filterList();updateSelected()
+}
+function startEvents(){
+ startConnect();
+ $('modeChange').onclick=startScreen;$('resumeEdit').onclick=()=>reveal();
+ $('routeOfficial').onclick=()=>route('official');$('routeOwn').onclick=()=>route('own');
+ $('photoHotel').oninput=()=>{$('hotel').value=$('photoHotel').value;$('hotel').oninput()};
+ $('pageInput').oninput=()=>{clearArchive();$('matchStatus').textContent='';$('lookupId').value='';$('authorized').checked=false;linkStatus();$('credit').value='';$('cleared').checked=false};
+ $('pageInput').onkeydown=e=>{if(e.key==='Enter')findNow()};
+ $('attachLink').onclick=()=>{if(useLink()&&filesBank.length&&$('finder').value==='catalog')findNow()};
+ $('openSite').onclick=e=>{if(!useLink())e.preventDefault()};
+ $('archiveButton').onclick=()=>{if(!useLink()){$('pageInput').focus();$('albumNotice').textContent='먼저 숙소 페이지의 HTTPS 주소를 등록하세요.';return}$('archiveFile').click()};
+ $('archiveFile').onchange=()=>{let f=$('archiveFile').files[0];$('archiveFile').value='';if(f)job('저장한 페이지 읽는 중',()=>showArchive(f))};
+ $('closeAlbum').onclick=clearArchive;$('takeSelected').onclick=()=>job('사진 추가 중',takePhotos);
+ $('toVideo').onclick=()=>{tabTo(2);$('viewer').scrollIntoView({block:'nearest'})};
+ document.onpaste=e=>{if(pub||locked||tab!==1||!$('welcome').hidden)return;let files=Array.from(e.clipboardData?.files||[]).filter(f=>f.type.startsWith('image/'));if(!files.length)return;e.preventDefault();job('복사한 사진 추가 중',()=>importPhotos(files))}
+}
+
+function pageKey(raw){
+ const s=String(raw||'').trim().replace(/^http:\/\//i,'https://'),i=detect(s);
+ if(i<0)return '';
+ const u=parseUrl(s);if(!u||u.port)return '';
+ let p=(u.pathname||'/').replace(/\/+$/,'').replace(/\/+/g,'/'),q=u.searchParams;
+ const id=(...names)=>names.map(n=>q?.get(n)).find(n=>/^\d{1,22}$/.test(n||''))||'';
+ let a;
+ if(i===2){
+ a=/^\/(?:hotel|property)\/([a-z]{2})\/([^/]+?)(?:\.[A-Za-z]{2}(?:-[A-Za-z]{2,4})?)?\.html?$/i.exec(p);
+ if(a)return 'b:'+a[1].toLowerCase()+'/'+a[2].toLowerCase();
+ if(id('hotel_id','hotelId'))return 'bid:'+id('hotel_id','hotelId')
+ }
+ if(i===1){
+ a=/^\/(?:[a-z]{2}-[a-z]{2}\/)?([^/]+)\/hotel\/([^/]+)\.html?$/i.exec(p);
+ if(a)return 'a:'+a[1].toLowerCase()+'/'+a[2].toLowerCase();
+ if(id('hid','hotel_id','hotelId'))return 'aid:'+id('hid','hotel_id','hotelId')
+ }
+ if(i===0){a=/-hotel-detail-(\d+)/i.exec(p);let h=a?.[1]||id('hotelId','hotelid');if(h)return 't:'+h}
+ if(i===3){a=/^\/rooms\/(\d+)(?:\/|$)/.exec(p);if(a)return 'r:'+a[1]}
+ if((/^(?:\/share-|\/sl\/|\/slink\/|\/l\/|\/t\/)/i.test(p)||u.hostname==='abnb.me')&&p.length>3)return 'short:'+i+':'+u.hostname+p;
+ return ''
+}
+function sitePhoto(raw,platform){
+ if(typeof raw!=='string'||raw.length>8192||!Number.isInteger(platform))return '';
+ let url=raw.trim().replace(/^http:\/\//i,'https://').replace(/^\/\//,'https://').replace(/&amp;/g,'&');
+ const u=parseUrl(url);
+ if(!u||u.protocol!=='https:'||u.port||!u.pathname||u.pathname==='/')return '';
+ const bases=[['tripcdn.com','ctrip.com','trip.com'],['agoda.net','agoda.com','agodausercontent.com'],['bstatic.com'],['muscache.com','airbnb.com']][platform];
+ if(!bases?.some(b=>u.hostname===b||u.hostname.endsWith('.'+b)))return '';
+ if(!/\.(jpg|jpeg|png|webp|avif)(?:$|\/)/i.test(u.pathname)&&!/(?:\/hotelimages\/|\/xdata\/images\/hotel\/|\/images\/|\/im\/pictures\/|\/pictures\/)/i.test(u.pathname))return '';
+ return u.href
+}
+function unpackData(row,i){
+ const nameOf=x=>typeof x==='string'?x:x?.ko||x?.['ko-kr']||x?.['en-gb']||x?.fallback||'';
+ let hotel=nameOf(row.hotel_name||row.hotelName||row.hotelname||row.name||row.property_name),url=row.property_url||row.hotel_url||row.hotelUrl||row.landingURL||row.url?.web||row.url||'',id=String(row.hotel_id||row.hotelId||row.hotelid||row.id||'');
+ const parentRoom=nameOf(row.room_type||row.roomName||row.room_name)||'';
+ let shots=[],seen=new Set();
+ function add(item,room=parentRoom){
+ if(!item)return;
+ let raw=item.url||item,src=typeof raw==='string'?raw:raw.large||raw.standard||raw.original||raw.thumbnail_large||raw.src||raw.imageURL;
+ src=sitePhoto(src,i);if(!src||seen.has(room+'\n'+src))return;
+ seen.add(room+'\n'+src);shots.push({src,room:String(room||'').slice(0,100)})
+ }
+ for(let room of Array.isArray(row.rooms)?row.rooms:[]){
+ const n=nameOf(room?.name||room?.room_name)||parentRoom;
+ for(let p of Array.isArray(room?.photos)?room.photos:[])add(p,n)
+ }
+ for(let p of Array.isArray(row.photos)?row.photos:[])add(p,nameOf(p?.room_type||p?.room||p?.room_name)||parentRoom);
+ for(let k of Object.keys(row))if(/^(?:photo_?\d+|image_?url|photo_url|image_?\d+|photourl)$/i.test(k))add(row[k],parentRoom);
+ if(typeof row.photos==='string')for(let s of row.photos.split('|'))add(s);
+ return {id,url,hotel,shots}
+}
+function csvRecords(raw,fn){
+ raw=raw.replace(/^\uFEFF/,'');let first=raw.split(/\r?\n/,1)[0],delim=[',','\t',';','|'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ let quote=false,val='',row=[],keys=null;
+ for(let j=0;j<=raw.length;j++){
+ let c=raw[j]??'\n';
+ if(c==='"'){if(quote&&raw[j+1]==='"'){val+='"';j++}else quote=!quote;continue}
+ if(!quote&&(c===delim||c==='\n'||c==='\r')){
+ row.push(val.trim());val='';if(c===delim)continue;if(c==='\r'&&raw[j+1]==='\n')j++;
+ if(!keys&&row.some(Boolean))keys=row.map(s=>s.trim().toLowerCase().replace(/[\s-]+/g,'_'));
+ else if(keys&&row.some(Boolean))fn(Object.fromEntries(keys.map((k,n)=>[k,row[n]||''])));
+ row=[];continue
+ }
+ val+=c
+ }
+ if(quote)throw Error('CSV 따옴표가 닫히지 않았습니다.')
+}
+function locateRows(raw,link,manual=''){
+ let key=pageKey(link),i=detect(link),items=[],providerID=String(manual||'').trim();
+ if(!key||i<0)throw Error('단축 링크 대신 숙소 상세 페이지의 전체 주소를 사용하세요.');
+ function add(row){
+ if(!row||typeof row!=='object')return;
+ const id=String(row.hotel_id||row.hotelId||row.hotelid||row.id||''),actual=row.property_url||row.hotel_url||row.hotelUrl||row.hotelurl||row.landingURL||row.landingurl||row.url?.web||(typeof row.url==='string'?row.url:'');
+ let other=pageKey(actual),known=String(actual||'').trim();
+ if(known&&detect(known)!==i)return;
+ let explicit=!!providerID&&providerID===id;
+ if(!known&&!explicit&&!key.match(/^(?:aid|bid|t|r):\d+$/))return;
+ if(id&&/^(?:aid|bid|t|r):\d+$/.test(key)&&key.split(':')[1]!==id)return;
+ if(id&&/^(?:aid|bid|t|r):\d+$/.test(other)&&other.split(':')[1]!==id)return;
+ if(other!==key&&(!id||![i===1?'aid:'+id:i===2?'bid:'+id:i===0?'t:'+id:'r:'+id].includes(key))&&!(explicit&&(!other||/^(?:aid|bid):/.test(other))))return;
+ if(known&&other&&other!==key&&!/^(?:aid|bid):/.test(other)&&!/^(?:aid|bid):/.test(key))return;
+ if(providerID&&id&&providerID!==id)return;
+ let normalized=unpackData(row,i);if(normalized.shots.length)items.push(normalized)
+ }
+ if(typeof raw==='string'&&!/^[\s\uFEFF]*[\[{]/.test(raw))csvRecords(raw,add);
+ else{let d=typeof raw==='string'?JSON.parse(raw.replace(/^\uFEFF/,'')):raw;let arr=d?.data||d?.results||d?.hotels||d?.properties||d;for(let row of Array.isArray(arr)?arr:[arr])add(row)}
+ let ids=new Set(items.map(x=>x.id).filter(Boolean));if(ids.size>1)throw Error('여러 숙소 ID가 일치합니다. 숙소 ID를 확인하세요.');
+ const links=new Set();let shots=items.flatMap(x=>x.shots).filter(x=>{let k=x.room+'|'+x.src;if(links.has(k))return false;links.add(k);return true});
+ return {hotel:items[0]?.hotel||'',id:items[0]?.id||'',shots}
+}
+const bridge=/*LOCAL_BRIDGE*/"";
+let filesBank=[];
+function filterList(){
+ let rooms=[...new Set(galleryCandidates.map(g=>g.room||''))];
+ options($('filterRoom'),[['*','전체 사진'],...rooms.map((n,i)=>[i,n||'숙소 공용 · 미분류'])],'*');
+ $('splitRow').hidden=$('roomFilterLabel').hidden=!rooms.some(Boolean);
+ $('splitByRoom').onchange=()=>{$('archiveOk').checked=false;$('filterRoom').onchange()};galleryCandidates.forEach(o=>o.b.hidden=false);
+ $('filterRoom').onchange=()=>{let k=$('filterRoom').value;galleryCandidates.forEach(o=>o.b.hidden=k!=='*'&&(o.room||'')!==rooms[+k]);let old=chosen.length;if(!groupMode())chosen=chosen.filter(i=>!galleryCandidates[i].b.hidden);if(chosen.length!==old){$('archiveOk').checked=false;$('albumNotice').textContent='필터 밖의 사진 '+(old-chosen.length)+'장은 선택에서 제외했습니다.'}updateSelected()}
+}
+function connectView(){
+ let m=$('finder').value||'catalog',f=m==='catalog';
+ $('catalogControls').hidden=!f;$('idEntry').hidden=m==='approved';$('allowWeb').hidden=m!=='approved';
+ $('bridgeTip').textContent=f?(bridge?'이 창에서 연결한 파일을 계속 검색합니다. 주소와 일치한 사진만 조회합니다.':'같은 창에서 자료를 한 번 연결하면 다음 숙소부터 주소로 찾습니다. 사진 서버에서 브라우저 읽기를 제한하면 연결 도우미를 사용하세요.'):!bridge?'이 기능은 연결 도우미에서 사용할 수 있습니다. 시작 페이지에서 Stay-Connect.mjs를 받으세요.':m==='api'?'Booking.com 제휴 ID와 API 키는 실행 환경에서만 읽습니다. 숫자 숙소 ID가 없는 링크에는 위 칸에 ID를 입력하세요.':'자동 수집이 허가된 공개 페이지에서 구조화된 숙소 사진 정보와 대표 사진만 조회합니다. 로그인이나 보안 확인이 필요한 페이지는 처리하지 않습니다.';
+ $('forgetFeed').hidden=!filesBank.length;
+}
+async function postLocal(path,model){
+ if(!bridge||!window.location?.origin.startsWith('http://127.0.0.1:'))throw Error('연결 도우미가 필요합니다. 시작 페이지에서 Stay-Connect.mjs를 받으세요.');
+ let res=await fetch(path,{method:'POST',headers:{'X-Stay':bridge,'Content-Type':'application/json'},body:JSON.stringify(model),redirect:'error',credentials:'omit',signal:AbortSignal.timeout(25000)});
+ if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'연결 도우미 응답을 확인하세요.');
+ return res
+}
+async function catalogMatch(link,id){
+ let found=[],ids=new Set(),hotel='',failed=0;const key=pageKey(link),platform=detect(link);
+ if(!key)throw Error('숙소 상세 페이지의 전체 주소를 붙여 넣으세요.');
+ for(const [n,file] of filesBank.entries()){
+ verify();$('busyLabel').textContent='자료에서 숙소 찾는 중 · '+(n+1)+' / '+filesBank.length;
+ if(/\.(mht|mhtml)$/i.test(file.name)){
+ const head=await file.slice(0,64000).text(),url=/^snapshot-content-location:[ \t]*(https?:\/\/\S+)/im.exec(head)?.[1];
+ if(!url||pageKey(url)!==key||key.startsWith('short:'))continue;
+ try{let res=parseArchive(await file.text());if(res.platform===platform)found.push(...res.out.map(data=>({data,room:''})))}catch{failed++}
+ }else{
+ let result;
+ try{
+ if(/\.(?:csv|tsv)$/i.test(file.name)&&file.size>6000000)result=await streamFind(file,link,id);
+ else result=locateRows(await file.text(),link,id)
+ }catch(e){if(/ID/.test(e.message))throw e;failed++;continue}
+ if(result.id)ids.add(result.id);if(!hotel&&result.hotel)hotel=result.hotel;
+ found.push(...result.shots)
+ }
+ }
+ if(ids.size>1)throw Error('파일마다 숙소 ID가 다릅니다. 자료와 링크를 확인하세요.');
+ if(!found.length)throw Error('일치하는 사진이 없습니다. 일반 숙소 상세 주소, 자료의 URL 또는 숫자 숙소 ID를 확인하세요.'+(failed?' 읽지 못한 자료 '+failed+'개.':''));
+ return {hotel,shots:found,failed}
+}
+async function streamFind(file,link,id){
+ const reader=file.stream().getReader(),decoder=new TextDecoder(),rows=[],ids=new Set();
+ let header='',buffer='',pos=0,quoted=false,bytes=0,done=false,hotel='';
+ try{
+ while(!done){
+ verify();let part=await reader.read();done=part.done;bytes+=part.value?.length||0;$('progress').value=bytes/file.size;
+ buffer+=decoder.decode(part.value,{stream:!done});let last=-1;
+ for(;pos<buffer.length;pos++){
+ let c=buffer[pos];if(c==='"')quoted=!quoted;if(c==='\n'&&!quoted)last=pos
+ }
+ if(done)last=buffer.length;
+ if(last===-1)continue;
+ let chunk=buffer.slice(0,last+1);buffer=buffer.slice(last+1);pos=buffer.length;
+ if(!header){let n=chunk.indexOf('\n');if(n===-1)continue;header=chunk.slice(0,n+1);chunk=chunk.slice(n+1)}
+ if(chunk.trim()){const r=locateRows(header+chunk,link,id);if(r.id)ids.add(r.id);if(r.hotel)hotel=r.hotel;rows.push(...r.shots)}
+ }
+ }finally{await reader.cancel().catch(()=>{});reader.releaseLock()}
+ if(ids.size>1)throw Error('숙소 ID가 여러 개입니다. 숫자 ID를 지정하세요.');
+ return {hotel,id:[...ids][0],shots:rows}
+}
+async function readPhoto(src,i){
+ src=sitePhoto(src,i);if(!src)throw Error('공식 사진 도메인이 아닙니다.');
+ const res=bridge?await postLocal('/photo',{src,platform:i}):await fetch(src,{mode:'cors',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)});
+ if(!res.ok)throw Error('사진 제공 서버가 요청을 허용하지 않았습니다.');
+ const b=await res.blob();if(!/^image\/(png|jpeg|avif|webp)$/i.test(b.type)||b.size>18000000)throw Error('사진 형식 또는 용량을 확인하세요.');
+ return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error('사진 변환 실패'));r.readAsDataURL(b)})
+}
+async function matchPhotos(){
+ const method=$('finder').value||'catalog',link=$('pageInput').value.trim(),id=$('lookupId').value.trim(),i=detect(link);
+ const tell=s=>$('matchStatus').textContent=s;
+ try{
+ clearArchive();tell('해당 숙소의 공식 사진을 확인하고 있습니다.');
+ if(method==='approved'&&!$('authorized').checked)throw Error('서면 승인이 없다면 공식 사진 자료를 선택하세요.');
+ const result=method==='catalog'?await catalogMatch(link,id):await (await postLocal('/lookup',{method,link,id,written:$('authorized').checked})).json();
+ verify();const seen=new Set(),items=(result.shots||[]).filter(o=>{let key=(o.src||o.data)+'|'+o.room;if(seen.has(key))return false;seen.add(key);return true});
+ if(!items.length)throw Error('숙소 자료에 사진이 없습니다. 링크와 숙소 ID를 확인하세요.');
+ let queue=0,finished=0,failed=0,imgs=new Map(),rows=[];
+ async function run(){
+ while(queue<items.length){verify();let j=queue++,o=items[j];try{
+ let data=o.data;if(!data){if(!imgs.has(o.src))imgs.set(o.src,readPhoto(o.src,i));data=await imgs.get(o.src)}
+ rows[j]={data,room:o.room||''}
+ }catch{failed++}
+ finished++;$('busyLabel').textContent='공식 사진 읽는 중 · '+finished+' / '+items.length;$('progress').value=finished/items.length
+ }}
+ await Promise.allSettled([run(),run(),run()]);verify();
+ let good=rows.filter(Boolean);
+ if(!good.length)throw Error('사진 주소 '+items.length+'개를 찾았지만 파일을 읽지 못했습니다. '+(bridge?'공급처에서 원본을 받아 추가하세요.':'연결 도우미로 열거나 공급처에서 받은 파일을 추가하세요.'));
+ await showArchive(null,{out:good.map(x=>x.data),rooms:good.map(x=>x.room),platform:i});
+ if(!M.hotel.trim()&&result.hotel){$('photoHotel').value=String(result.hotel).slice(0,120);$('photoHotel').oninput()}
+ tell([result.hotel,'사진 후보 '+galleryCandidates.length+'장',failed?'사진 '+failed+'장 로딩 실패':'',result.failed?'자료 '+result.failed+'개 확인 필요':'','숙소와 객실 유형을 확인하고 사용할 사진을 선택하세요.'].filter(Boolean).join(' · '))
+ }catch(e){tell(e.message||'사진 조회에 실패했습니다.');throw e}
+}
+function findNow(){
+ if(locked||pub)return;
+ if(!useLink()){$('matchStatus').textContent='숙소 상세 주소를 확인하세요.';return}
+ if(($('finder').value||'catalog')==='catalog'&&!filesBank.length){$('matchStatus').textContent='최초 한 번만 공식 사진 자료를 연결하세요.';$('feedFiles').click();return}
+ return job('숙소와 사진을 대조하는 중',matchPhotos)
+}
+function startConnect(){
+ $('finder').onchange=()=>{clearArchive();$('matchStatus').textContent='';$('authorized').checked=false;connectView()};
+ $('chooseData').onclick=()=>$('feedFiles').click();
+ $('feedFiles').onchange=()=>{let f=Array.from($('feedFiles').files);$('feedFiles').value='';if(!f.length)return;filesBank=f;
+ $('fileCount').textContent=filesBank.length+'개 자료 연결됨 · 이 창에서만 유지됩니다.';clearArchive();connectView();if(linkStatus()>=0)return findNow()};
+ $('forgetFeed').onclick=()=>{filesBank=[];clearArchive();$('fileCount').textContent='자료 연결을 해제했습니다.';$('matchStatus').textContent='';connectView()};
+ $('findPhotos').onclick=findNow;
+ $('markPage').onclick=()=>{galleryCandidates.forEach((o,i)=>{if(!o.b.hidden&&!chosen.includes(i))chosen.push(i)});$('archiveOk').checked=false;updateSelected()};
+ $('unmarkPage').onclick=()=>{chosen=[];$('archiveOk').checked=false;updateSelected()};
+ connectView()
+}
+
+function decodeStayFile(text){
+ let s=text.replace(/^\uFEFF/,'').trim(),html=s.startsWith('<'),source;
+ if(html){
+ const lead=/^[ \t]*const[ \t]+snapshot[ \t]*=[ \t]*/m.exec(s);
+ if(!lead)throw Error('기존 Stay Notes 편집용 HTML 또는 프로젝트 JSON을 선택하세요.');
+ const from=lead.index+lead[0].length,stop=s.indexOf('\n',from);
+ s=s.slice(from,stop<0?s.length:stop).trim().replace(/;$/,'').trim().replace(/^\/\*PROJECT\*\//,'');
+ if(!s||s==='null')throw Error('빈 편집기에는 작업 내용이 없습니다. 이전에 저장한 프로젝트 JSON이나 사진이 담긴 HTML을 선택하세요.')
+ }
+ try{source=JSON.parse(s)}catch{throw Error('저장된 프로젝트를 읽지 못했습니다. 원본 JSON 또는 편집기 HTML을 확인하세요.')}
+ if(!source||source.schema!=='stay-notes-1'||!Array.isArray(source.groups)||!source.groups.length||source.groups.some(g=>!g||!Array.isArray(g.photos)||g.photos.some(p=>!p||typeof p.data!=='string')))throw Error('이 버전은 Stay Notes 프로젝트 JSON과 사진이 포함된 Stay Notes HTML을 지원합니다.');
+ const partial=source.viewer===true,model=normalize(source);
+ let trimmed=false;
+ function check(prev,next){
+ if(typeof next==='string'&&typeof prev==='string'&&prev.length>next.length&&prev.startsWith(next)){trimmed=true;return}
+ if(next&&prev&&typeof next==='object'&&typeof prev==='object')for(const k of Object.keys(next))check(prev[k],next[k])
+ }
+ check(source,model);
+ if(trimmed)throw Error('기존 데이터의 일부가 잘릴 수 있어 변환을 멈췄습니다. 원본을 보관하고 긴 문구나 링크의 길이를 확인하세요.');
+ if(partial){
+ model.links.forEach(l=>l.share=false);model.basis='info';model.ad='none';
+ model.groups.forEach(g=>g.photos.forEach(p=>{p.ok=false}));
+ }
+ const count=model.groups.reduce((n,g)=>n+g.photos.length,0),captions=model.groups.reduce((n,g)=>n+g.photos.filter(p=>p.caption).length,0),drafts=Object.values(model.drafts).filter(Boolean).length;
+ const info=[model.hotel||'숙소명 미입력','묶음 '+model.groups.length+'개','사진 '+count+'장','자막 '+captions+'개','원고 '+drafts+'개'].join(' · ');
+ const note=partial?'감상용 파일에 남아 있는 자료만 복원합니다. 비공개 원고와 메모는 복원할 수 없으며 사진의 사용 범위와 링크 공개 설정을 다시 확인해야 합니다.':html?'이 HTML에 저장된 시점의 내용입니다. 이후 변경 사항은 마지막으로 저장한 JSON을 선택하세요.':'저장된 프로젝트를 읽었습니다.';
+ return {model,partial,html,count,info,note}
+}
+function imageFor(src){return new Promise((ok,no)=>{let a=new Image();a.onload=()=>a.naturalWidth&&a.naturalHeight?ok(a):no(Error('빈 사진'));a.onerror=()=>no(Error('읽을 수 없는 사진'));a.src=src})}
+async function prepare(m){
+ let fresh=new WeakMap(),items=m.groups.flatMap(g=>g.photos);for(let [i,p] of items.entries()){
+ verify();let im=await imageFor(p.data);fresh.set(p,im);$('progress').value=(i+1)/items.length
+ }return fresh
+}
+async function importPhotos(files,roomName='',roomNames=null){
+ if(!files.length)return;
+ if(M.route==='official'&&$('pageInput').value.trim()&&$('pageInput').value.trim()!==M.links[M.platform]?.url){
+ if(!useLink()){$('assetMsg').textContent='숙소 주소를 확인하거나 링크 입력란을 비우고 제공받은 사진을 추가하세요.';return}
+ }
+ if(!origins.includes($('origin').value)){$('assetMsg').textContent='사진을 추가하려면 먼저 출처를 선택해 주세요.';return}
+ let bucket=group(),src=$('origin').value,added=[],success=[],skipped=[],rights=$('cleared').checked;
+ $('cleared').checked=false;
+ const plan=roomNames?planRooms(roomNames):null,known=new Set(bucket.photos.map(p=>p.data));
+ for(let [i,f] of files.entries()){
+ verify();$('busyLabel').textContent='사진 처리 중 · '+(i+1)+' / '+files.length;
+ const url=URL.createObjectURL(f);
+ try{
+ if(!/^image\/(jpeg|jpg|png|webp|avif|heic|heif)$/i.test(f.type)&&!/\.(jpe?g|png|webp|avif|heic|heif)$/i.test(f.name))throw Error();
+ const im=await imageFor(url),scale=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),a=document.createElement('canvas');a.width=Math.max(1,Math.round(im.naturalWidth*scale));a.height=Math.max(1,Math.round(im.naturalHeight*scale));
+ let x=a.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,a.width,a.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,a.width,a.height);const data=a.toDataURL('image/jpeg',.928);a.width=1;a.height=1;
+ if(!data.startsWith('data:image/jpeg;base64,'))throw Error();
+ const target=plan?.targets[i],existing=target?.seen||known;
+ if(existing.has(data)){skipped.push(f.name+' (중복)');continue}
+ let p={data,caption:'',origin:src,credit:src==='mine'?'':$('credit').value.trim(),ok:src==='mine'||rights,from:null,to:null};
+ images.set(p,await imageFor(data));added.push(p);target?.photos.push(p);success.push(i);existing.add(data)
+ }catch{skipped.push(f.name+' (JPG 또는 PNG로 변환 필요)')}finally{URL.revokeObjectURL(url);$('progress').value=(i+1)/files.length}
+ }
+ verify();
+ let count=0;
+ if(added.length){if(plan)count=plan.apply();else{if(roomName&&!bucket.name&&!bucket.photos.length)bucket.name=roomName.slice(0,75);pi=bucket.photos.length;bucket.photos.push(...added)}scope=-1;manual=null;whole=false;typing=null;markDirty();refresh();selectPic(gi,pi)}
+ $('assetMsg').textContent=added.length+'장 추가'+(count?' · '+count+'개 묶음':'')+(skipped.length?' · 제외 '+skipped.join(', '):'');$('cleared').checked=false;return success
+}
+function reload(){
+ for(let k of titleFields){let a=$(k);if(a.type==='checkbox')a.checked=M[k];else a.value=M[k]}
+ $('output').value=M.drafts[M.channel]||'';wordCount();$('urlMsg').textContent='';$('headerLabel').textContent=pub?M.hotel:'숙소 투어 편집실';
+ $('quickUrl').value='';$('cleared').checked=false;$('credit').value='';$('origin').value=isVisit()?'mine':'hotel';$('provider').hidden=isVisit();$('assetMsg').textContent='';$('writing').textContent='';$('saveProject').textContent='프로젝트 저장';document.body.classList.toggle('public',pub);linkFields();publicLinks();refresh()
+}
+function currentFields(){
+ $('dateLabel').hidden=$('myLabel').hidden=!isVisit();$('reviewLabel').hidden=!useReviews();
+ if(galleryCandidates.length)updateSelected();
+ $('routeHelp').textContent=M.type==='room'?'추천 순서 · 문 앞에서 본 전경 → 침대 옆 → 창가 → 욕실 → 전망':'추천 순서 · 현관 → 거실 → 주방 → 침실 → 욕실 → 테라스';
+ $('picTitle').textContent=M.type==='room'?'객실별 사진':'공간별 사진';
+ const arr=M.groups.map((g,i)=>[i,label(i)+' · '+g.photos.length+'장']);
+ options($('group'),arr,gi);options($('scope'),[...(scope===-2?[[-2,'범위를 다시 선택하세요']]:[]),[-1,'전체'],...arr],scope);
+ $('gname').value=group().name;$('ginfo').value=group().info;
+ $('gleft').disabled=gi===0;$('gright').disabled=gi===M.groups.length-1;
+ $('gdelete').disabled=M.groups.length<=1;
+ $('roomNav').replaceChildren();for(const [k,name] of arr){
+ if(!M.groups[k].photos.length||scope>=0&&k!==scope)continue;
+ let b=el('button',name);b.onclick=()=>selectPic(k,0);b.classList.toggle('on',k===gi);$('roomNav').append(b)
+ }
+}
+function gallery(){
+ let g=group(),s=shot();$('strip').replaceChildren();
+ g.photos.forEach((p,i)=>{let b=el('button',''),im=el('img','');im.src=p.data;im.alt=label(gi)+' '+(i+1);b.append(im,el('span',(i+1)+(p.ok?'':' · 확인')));b.classList.toggle('on',i===pi);b.onclick=()=>selectPic(gi,i);b.draggable=true;im.draggable=false;
+ b.ondragstart=e=>{e.dataTransfer.setData('application/x-stay-photo',String(i));e.dataTransfer.effectAllowed='move'};
+ b.ondragover=e=>{if(!Array.from(e.dataTransfer.types).includes('application/x-stay-photo'))return;e.preventDefault();b.classList.add('over')};
+ b.ondragleave=()=>b.classList.remove('over');
+ b.ondrop=e=>{e.preventDefault();b.classList.remove('over');let v=e.dataTransfer.getData('application/x-stay-photo');if(!/^\d+$/.test(v)||!g.photos[+v]||+v===i)return;let p=g.photos.splice(+v,1)[0];g.photos.splice(i,0,p);pi=i;update()};
+ $('strip').append(b)});
+ $('shotEditor').hidden=!s;if(!s)return;
+ $('moveRow').hidden=M.groups.length<2;
+ let dest=M.groups.map((g,i)=>[i,label(i)]).filter(([i])=>i!==gi);
+ options($('destination'),dest,dest[0]?.[0]??'');
+ $('movement').value=s.motion||'auto';$('caption').value=s.caption;$('photoOrigin').value=s.origin;$('photoCredit').value=s.credit;$('photoOk').checked=s.ok;
+ $('left').disabled=pi===0;$('right').disabled=pi===g.photos.length-1;
+ $('from').textContent=s.from?'시작 교체 ✓':'시작 저장';$('to').textContent=s.to?'끝 교체 ✓':'끝 저장'
+}
+function checkReady(){
+ if(pub)return;
+ const missing=seq.filter(s=>!s.p.ok),empty=seq.filter(s=>!s.p.caption&&!sInfo(s));
+ $('preflight').textContent=[scope===-2?'내보낼 객실이 삭제되었습니다. 범위를 다시 고르세요.':scope>=0?'내보낼 범위 · '+label(scope):'내보낼 범위 · 전체',M.hotel.trim()?'':'숙소 이름 입력 필요',!seq.length?'사진 추가 필요':missing.length?'사용 범위 미확인 '+missing.length+'장':'사진 사용 확인 완료',empty.length?'설명 없는 사진 '+empty.length+'장 · 자막 선택 사항':''].filter(Boolean).join(' · ');
+ $('goMissing').hidden=!missing.length
+}
+function syncScope(){
+ if(!locked)roomChecklist();
+ seq=selected().flatMap(({g,i})=>g.photos.map((p,n)=>({g:i,n,p})));T=seq.length?(Number(M.seconds)||Math.min(60,seq.length*4)):0;step=T/Math.max(1,seq.length);
+ checkReady();$('toVideo').hidden=!seq.length;$('scrub').max=T;$('empty').hidden=!!seq.length;
+ for(let id of ['play','rewind','prev','next','zoomIn','zoomOut','fit','scrub','poster','srt','tourExport','render'])$(id).disabled=!seq.length;
+ $('pair').disabled=seq.length<2;
+ if(seq.length<2&&view==='compare')view='wide';
+ let names=seq.map((s,i)=>[i,label(s.g)+' · '+(s.n+1)]);
+ let first=Math.max(0,seq.findIndex(s=>s.p===shot())),second=seq.findIndex(s=>s.g!==seq[first]?.g);
+ options($('first'),names,first);options($('second'),names,second>=0?second:(first+1)%Math.max(1,seq.length));
+ $('exportInfo').textContent=seq.length?seq.length+'장 · '+T+'초 · 1080 × 1920'+(auth()?' · 사용 범위 미확인 사진 있음':'')+(step<1?' · 사진 수를 줄이거나 묶음별로 저장해 보세요.':''):'사진을 추가하세요.'
+}
+function refresh(){
+ stop();currentFields();gallery();syncScope();setView(view);align()
+}
+function align(){cued=true;$('fit').textContent='사진 전체';let i=seq.findIndex(s=>s.p===shot());t=i>=0?(i+.5)*step:0;manual=null;whole=false;draw()}
+function selectPic(g,n){stop();gi=g;pi=n;if(view==='compare')setView('wide');currentFields();gallery();align()}
+function tabTo(n){
+ stop();tab=n;document.body.classList.toggle('pick',!pub&&(n===1||n===0));
+ if(n===1&&!pub){$('photoHotel').value=M.hotel;
+ if(M.route==='official'&&M.platform<0){let first=M.links.findIndex((l,i)=>detect(l.url)===i);if(first>=0){M.platform=first;panel('official')}}
+ }document.querySelectorAll('[data-tab]').forEach((b,i)=>{b.classList.toggle('on',i===n);$('p'+i).hidden=i!==n});
+ if(n!==2&&scope!==-1){scope=-1;invalidate();refresh()}
+ if(n===2){roomChecklist();let position=roomPosition();if(position!==scope){scope=position;if(scope>=0){gi=scope;pi=0}refresh()}setView('tall');jump(0);checkReady()}
+ if(n===1&&view==='compare')setView('wide');
+ if(n===1&&shot())align()
+}
+function update(){markDirty();refresh()}
+function swap(a,i,j){if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+function bind(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tabTo(+b.dataset.tab));
+ $('photoOrigin').innerHTML=$('origin').innerHTML;
+ $('start').onclick=$('toPics').onclick=()=>{tabTo(1);$('drop').scrollIntoView({block:'nearest'})};
+ $('files').onchange=()=>{let a=Array.from($('files').files);$('files').value='';job('사진 준비 중',()=>importPhotos(a))};
+ $('uploadLabel').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}};
+ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');
+ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');let a=Array.from(e.dataTransfer.files);job('사진 준비 중',()=>importPhotos(a))};
+ $('origin').onchange=()=>{$('provider').hidden=$('origin').value==='mine';$('cleared').checked=false;$('credit').value=''};
+ $('group').onchange=()=>selectPic(+$('group').value,0);
+ $('addGroup').onclick=()=>{gi=M.groups.push(blankRoom())-1;pi=0;update();$('gname').focus()};
+ $('gdelete').onclick=()=>{if(M.groups.length>1&&confirm(label(gi)+' 묶음과 사진을 프로젝트에서 삭제할까요?')){M.groups.splice(gi,1);gi=Math.max(0,gi-1);pi=0;update()}};
+ for(let [id,d] of [['gleft',-1],['gright',1]])$(id).onclick=()=>{swap(M.groups,gi,gi+d);gi+=d;update()};
+ for(let [id,d] of [['left',-1],['right',1]])$(id).onclick=()=>{swap(group().photos,pi,pi+d);pi+=d;update()};
+ $('transfer').onclick=()=>{
+ let q=+$('destination').value,target=M.groups[q],selectedPhoto=shot();if(!selectedPhoto||!target||q===gi)return;
+ if(target.photos.some(p=>p.data===selectedPhoto.data))return say('그 묶음에 같은 사진이 있습니다.');
+ group().photos.splice(pi,1);pi=target.photos.push(selectedPhoto)-1;gi=q;scope=-1;update();say(label(q)+' 묶음으로 옮겼습니다. 자막과 구도도 유지됩니다.')
+ };
+ $('delete').onclick=()=>{if(shot()&&confirm('선택한 사진을 프로젝트에서 뺄까요?')){group().photos.splice(pi,1);pi=Math.max(0,pi-1);update()}};
+ for(let [id,key] of [['gname','name'],['ginfo','info']])$(id).oninput=()=>{group()[key]=$(id).value;markDirty();currentFields();draw()};
+ $('movement').onchange=()=>{if(shot()){shot().motion=$('movement').value;shot().from=shot().to=null;update()}};
+ $('goMissing').onclick=()=>{let s=seq.find(q=>!q.p.ok);if(s){tabTo(1);selectPic(s.g,s.n);let d=$('photoOk').closest('details');if(d)d.open=true;$('photoOk').focus()}};
+ $('caption').oninput=()=>{shot().caption=$('caption').value;markDirty();draw()};
+ $('photoOrigin').onchange=()=>{let p=shot();p.origin=$('photoOrigin').value;p.ok=p.origin==='mine';p.credit='';update()};
+ $('photoCredit').oninput=()=>{shot().credit=$('photoCredit').value;markDirty();draw()};
+ $('photoOk').onchange=()=>{shot().ok=$('photoOk').checked;update()};
+ for(let k of titleFields)$(k).oninput=()=>{
+ let e=$(k);M[k]=e.type==='checkbox'?e.checked:e.value;
+ if(k==='hotel')estimateBatch();if(k==='channel'){$('output').value=M.drafts[M.channel]||'';wordCount();$('writing').textContent='';return}
+ markDirty();if(k==='basis'&&!M.groups.some(g=>g.photos.length)){$('origin').value=M.route==='own'?'mine':platforms[M.platform]||'hotel';$('origin').onchange()}if(k==='ad')linkFields();if(k==='basis'||k==='type')currentFields();if(k==='seconds'||k==='music'){score=null;refresh()}publicLinks();draw()
+ };
+ $('scope').onchange=()=>{scope=+$('scope').value;if(scope===-2)return;exportRoom=scope>=0?M.groups[scope]:null;markDirty();gi=scope>=0?scope:Math.max(0,M.groups.findIndex(g=>g.photos.length));pi=0;invalidate();refresh();jump(0)};
+ $('fresh').onclick=()=>download(packageHTML(null),'text/html;charset=utf-8','Stay-Notes-Blank.html');
+ saveEvents();
+ $('openProject').onclick=()=>$('projectFile').click();
+ $('projectFile').onchange=()=>{
+ let f=$('projectFile').files[0];$('projectFile').value='';if(!f)return;
+ return job('이전 작업 확인 중',async()=>{
+ let read=decodeStayFile(await f.text());verify();const m=read.model,imgs=await prepare(m);verify();
+ if((dirty||read.partial)&&!confirm(read.info+'\n'+read.note+(dirty?'\n현재 저장하지 않은 편집 내용은 닫힙니다.':'')+'\n이 프로젝트를 여시겠어요?'))return;
+ invalidate();M=m;images=imgs;gi=Math.max(0,M.groups.findIndex(g=>g.photos.length));pi=0;scope=-1;dirty=false;score=null;exportRoom=m.exportGroup===-2?{}:m.groups[m.exportGroup]||null;
+ clearArchive();reveal();reload();panel(M.route);tabTo(read.count?1:0);beginTrail();
+ if(read.partial)markDirty();say(read.info+' · '+read.note);$('savedMessage').textContent=read.partial?read.note:read.info
+ })
+ };
+ $('tourExport').onclick=()=>{try{checkPublish();download(packageHTML(publicModel()),'text/html;charset=utf-8',fileName()+'-tour.html')}catch(e){$('exportInfo').textContent=e.message}};
+ $('cancel').onclick=()=>{cancelled=true};
+ window.addEventListener('beforeunload',e=>{if(dirty&&!pub){e.preventDefault();e.returnValue=''}})
+}
+
+const matte=new WeakMap();function idx(at){return clamp(Math.floor(at/step),0,Math.max(0,seq.length-1))}
+function current(at){return seq[idx(at)]}
+const anchors=new WeakMap();
+function visualAnchor(p,im){
+ if(anchors.has(p))return anchors.get(p);
+ let x=.5,y=.5;
+ try{
+ const c=document.createElement('canvas');c.width=48;c.height=32;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,48,32);
+ const a=ctx.getImageData(0,0,48,32).data;
+ const luma=i=>.299*a[i]+.587*a[i+1]+.114*a[i+2];
+ let sx=0,sy=0,total=0;
+ for(let v=2;v<30;v++)for(let u=2;u<46;u++){
+ const i=4*(v*48+u),px=(u+.5)/48,py=(v+.5)/32;
+ const grad=Math.abs(luma(i+4)-luma(i-4))+Math.abs(luma(i+192)-luma(i-192));
+ const weight=(2+Math.min(100,grad))*Math.sin(Math.PI*px)*Math.sin(Math.PI*py);
+ sx+=px*weight;sy+=py*weight;total+=weight
+ }
+ if(total>0){x=clamp(sx/total,.32,.68);y=clamp(sy/total,.36,.64)}
+ }catch{}
+ const point={x,y};anchors.set(p,point);return point
+}
+function smoothVisit(i,u){
+ const {p,g}=seq[i],im=images.get(p);
+ if(!im)return {x:.5,y:.5,z:1};
+ const f=visualAnchor(p,im),aspect=im.naturalWidth/im.naturalHeight/(C.width/C.height);
+ const first=!i||g!==seq[i-1].g,last=i===seq.length-1||g!==seq[i+1].g;
+ const flow=u*u*(3-2*u),speed=clamp(step/4,.12,1.22);
+ const z=1+.014+speed*(first?.11*flow:last?.085*(1-flow):.04+.045*flow);
+ const cropX=1-Math.min(1,1/(aspect*z)),cropY=1-Math.min(1,aspect/z);
+ const focus=(v,c)=>.5+(v-.5)/Math.max(.4,c);
+ const dist=(c,scale)=>Math.min(.38,speed*scale*(1-c)/Math.max(.08,c));
+ const dx=aspect>1?dist(cropX,first?.33:.46):0,dy=aspect<=1?dist(cropY,.17):0;
+ return {x:clamp(focus(f.x,cropX)+dx*(flow-.5),.03,.97),y:clamp(focus(f.y,cropY)+dy*(.5-flow),.03,.97),z}
+}
+function pose(i,at){
+ let p=seq[i].p,u=clamp((at-i*step)/step),drift=ease((u-.09)/.84),walk=ease(u/.66),phase=at*Math.PI*3.12;
+ if(!p.from&&!p.to){
+ switch(p.motion){
+ case 'in':return {x:.5,y:.5,z:1+drift*.21};
+ case 'out':return {x:.5,y:.5,z:1.21-drift*.21};
+ case 'left':return {x:.79-.58*drift,y:.5,z:1.04};
+ case 'right':return {x:.21+.58*drift,y:.5,z:1.04};
+ case 'fit':case 'still':return {x:.5,y:.5,z:1}
+ default:return smoothVisit(i,u)
+ }}
+ let a=p.from||{x:.33,y:.51,z:1.018},b=p.to||{x:.64,y:.44,z:[1.17,1.105,1.14][i%3]};
+ let wobble=(p.from||p.to)?0:Math.sin(Math.PI*u)**2;
+ return {x:clamp(a.x+(b.x-a.x)*drift+wobble*.002*Math.sin(phase*.5)),y:clamp(a.y+(b.y-a.y)*drift+wobble*.006*Math.sin(phase)),z:a.z+(b.z-a.z)*((p.from||p.to)?drift:walk)}
+}
+function layer(i,at,alpha,hand){
+ const s=seq[i],im=images.get(s.p);if(!im)return;
+ const w=im.naturalWidth,h=im.naturalHeight,vw=C.width,vh=C.height,m=hand||pose(i,at);
+ let k=Math.max(vw/w,vh/h)*m.z;
+ X.save();X.globalAlpha=alpha;
+ if(!hand&&s.p.motion==='fit'&&!s.p.from&&!s.p.to){
+ const vwRatio=vw/vh,ratio=w/h;
+ const rw=ratio>vwRatio?vw:vh*ratio,rh=rw/ratio;
+ let bg=matte.get(s.p);if(!bg||bg.r!==vwRatio){
+ const pad=document.createElement('canvas');pad.width=126;pad.height=Math.round(126/vwRatio);
+ let z=pad.getContext('2d'),k=Math.max(pad.width/w,pad.height/h)*1.2;z.filter='blur(7px) brightness(0.47)';z.drawImage(im,(pad.width-k*w)/2,(pad.height-k*h)/2,k*w,k*h);
+ bg={r:vwRatio,pad};matte.set(s.p,bg)
+ }
+ X.drawImage(bg.pad,0,0,vw,vh);X.drawImage(im,(vw-rw)/2,(vh-rh)/2,rw,rh)
+ }else if(whole&&hand){
+ let v=Math.min(vw/w,vh/h);X.drawImage(im,(vw-v*w)/2,(vh-v*h)/2,w*v,h*v)
+ }else{
+ let sw=Math.min(w,vw/k),sh=Math.min(h,vh/k);
+ X.drawImage(im,(w-sw)*m.x,(h-sh)*m.y,sw,sh,0,0,vw,vh)
+ }X.restore()
+}
+function shade(y,h,top){
+ let g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(top?0:1,'#06121ac9');g.addColorStop(top?1:0,'#06121a00');X.fillStyle=g;X.fillRect(0,y,W,h)
+}
+function textLine(s,y,size,bold=false,cap=850){
+ if(!s)return;X.fillStyle='#fffdf5';X.font=(bold?'700 ':'500 ')+size+'px system-ui,"Malgun Gothic",sans-serif';
+ let a=String(s).replace(/\s+/g,' ');if(X.measureText(a).width>cap*1.25){let b='';for(let c of a){if(X.measureText(b+c+'…').width>cap*1.22)break;b+=c}a=b+'…'}
+ X.fillText(a,82,y,cap)
+}
+function twoLines(s,y){
+ X.font='700 61px system-ui,"Malgun Gothic",sans-serif';let a='',b='',end=false;
+ for(let c of String(s)){if(!end&&X.measureText(a+c).width<827)a+=c;else{end=true;b+=c}}
+ textLine(a,y,61,true);textLine(b.trimStart(),y+77,59,true)
+}
+function videoTitles(i,at){
+ let s=seq[i],p=s.p,base=M.placement==='top'?550:1320;
+ shade(0,base===550?900:490,true);shade(base>550?980:1340,base>550?940:580,false);
+ textLine(M.hotel||'숙소 투어',177,48,true);textLine(M.groups[s.g]?.name.trim()||(M.groups.length>1?label(s.g):''),243,40);
+ if(notice()){X.fillStyle='#0c2029d9';X.fillRect(64,280,865,72);textLine(notice(),328,36,true,825)}
+ if(M.subs){
+ let sec=at-step*i,Xfade=Math.min(.31,step*.22);
+ X.save();X.globalAlpha=ease(sec/Xfade)*ease((step-sec)/Xfade);
+ twoLines(p.caption||sInfo(s),base);X.restore()
+ }
+ textLine('사진  '+creds(p)+'   ·   가상 투어',1550,31,false,827)
+}
+function sInfo(s){return M.groups[s.g].info||M.city||''}
+function render(at,preview=false){
+ const w=C.width,h=C.height;X.fillStyle='#102d30';X.fillRect(0,0,w,h);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';
+ if(!seq.length)return;
+ if(preview&&view==='compare'){
+ const a=+$('first').value,b=+$('second').value,cut=+$('cut').value/100;
+ layer(b,(b+.5)*step,1,{x:.5,y:.5,z:1});X.save();X.beginPath();X.rect(0,0,w*cut,h);X.clip();layer(a,(a+.5)*step,1,{x:.5,y:.5,z:1});X.restore();$('divider').style.left=cut*100+'%';$('compareA').textContent=label(seq[a].g);$('compareB').textContent=label(seq[b].g);return
+ }
+ const i=idx(at),s=seq[i],j=Math.round(at/step),half=Math.min(.25,step*.14),d=at-step*j;
+ if(preview&&manual)layer(i,at,1,manual);
+ else if(j>0&&j<seq.length&&Math.abs(d)<half){if(seq[j-1].g!==seq[j].g){layer(i,at,ease(Math.abs(d)/half))}else{layer(j-1,at,1);layer(j,at,ease((d+half)/(2*half)))}}
+ else layer(i,at,1);
+ if(!preview||view==='tall'){
+ videoTitles(i,at);
+ if(preview&&$('guides').checked){X.save();X.strokeStyle='#ffe4b0ab';X.lineWidth=3;X.setLineDash([16,13]);X.strokeRect(70,129,872,1455);X.restore()}
+ }else{
+ $('hudTitle').textContent=label(s.g);$('hudNote').textContent=[s.p.caption||sInfo(s),'사진 '+creds(s.p)].filter(Boolean).join(' · ')}
+}
+function draw(){render(t,true);$('scrub').value=t;$('clock').textContent=t.toFixed(1)+' / '+T+'초';const s=current(t);$('status').textContent=s?[M.hotel||'숙소명 입력 전',M.city,label(s.g),(idx(t)+1)+' / '+seq.length,auth()&&!pub?'사용 범위 확인 필요':''].filter(Boolean).join('  ·  '):'선택한 묶음에 사진이 없습니다.'}
+function setView(v){
+ stop();manual=null;whole=false;view=v==='compare'&&seq.length<2?'wide':v;
+ C.width=view==='tall'?W:1440;C.height=view==='tall'?H:992;
+ $('viewer').classList.toggle('tall',view==='tall');$('viewer').classList.toggle('compare',view==='compare');
+ $('wide').classList.toggle('on',view==='wide');$('vertical').classList.toggle('on',view==='tall');$('pair').classList.toggle('on',view==='compare');
+ $('compare').hidden=$('pairs').hidden=view!=='compare';$('hud').hidden=view!=='wide'||!seq.length;$('toolrow').hidden=view==='compare';$('fit').textContent='사진 전체';draw()
+}
+function follow(){let s=current(t);if(!s||s.p===shot())return;gi=s.g;pi=s.n;currentFields();gallery()}
+function stop(){if(recording)return;playing=false;cancelAnimationFrame(raf);hush();$('play').textContent='▶ 재생'}
+function frame(){
+ if(!playing)return;t=Math.min(T,(performance.now()-epoch)/1000);follow();draw();
+ if(t>=T){stop();return}raf=requestAnimationFrame(frame)
+}
+function play(){
+ if(playing){stop();return}if(!seq.length||view==='compare'||locked)return;
+ if(t>=T-.02||!t)t=0;
+ else if(manual||cued)t=idx(t)*step;
+ cued=false;
+ manual=null;whole=false;$('fit').textContent='사진 전체';playing=true;$('play').textContent='일시정지';try{sound()}catch{}epoch=performance.now()-t*1000;frame()
+}
+function move(n){let pos=(idx(t)+n+seq.length)%seq.length;if(!seq[pos])return;selectPic(seq[pos].g,seq[pos].n)}
+function jump(z){stop();cued=false;$('fit').textContent='사진 전체';manual=null;whole=false;t=clamp(z,0,T);follow();draw()}
+function hand(){
+ if(!seq.length||locked||view==='compare')return null;stop();follow();
+ if(!manual)manual=pose(idx(t),t);return manual
+}
+function zoom(amount){let m=hand();if(!m)return;whole=false;$('fit').textContent='사진 전체';m.z=clamp(m.z*Math.exp(amount),1,3.8);draw()}
+function pan(dx,dy){let m=hand();if(!m)return;whole=false;$('fit').textContent='사진 전체';let im=images.get(current(t).p),w=im.naturalWidth,h=im.naturalHeight,k=Math.max(C.width/w,C.height/h)*m.z;
+ m.x=clamp(m.x-dx/Math.max(.12,w*k/C.width-1));m.y=clamp(m.y-dy/Math.max(.12,h*k/C.height-1));draw()}
+function pointer(){let [a,b]=[...pointers.values()];return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:{...a,r:0}}
+function compareDrag(e){let b=C.getBoundingClientRect();$('cut').value=Math.round(clamp((e.clientX-b.left)/b.width)*100);draw()}
+function controls(){
+ $('wide').onclick=()=>setView('wide');$('vertical').onclick=()=>setView('tall');$('pair').onclick=()=>setView('compare');
+ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewer').requestFullscreen()}catch{$('status').textContent='전체 화면이 지원되지 않습니다.'}};
+ $('fit').onclick=()=>{if(!hand())return;whole=!whole;$('fit').textContent=whole?'돌아가기':'사진 전체';draw()};
+ $('first').onchange=$('second').onchange=$('cut').oninput=$('guides').onchange=draw;
+ $('play').onclick=play;$('rewind').onclick=()=>{jump(0);play()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+ $('zoomIn').onclick=()=>zoom(.24);$('zoomOut').onclick=()=>zoom(-.24);
+ $('scrub').oninput=()=>jump(+$('scrub').value);
+ C.onpointerdown=e=>{if(!seq.length||locked)return;C.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(view==='compare')compareDrag(e);else hand()};
+ C.onpointermove=e=>{if(!pointers.has(e.pointerId))return;if(view==='compare')return compareDrag(e);let a=pointer();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let b=pointer();if(a.r&&b.r)zoom(Math.log(b.r/a.r));pan((b.x-a.x)/C.clientWidth,(b.y-a.y)/C.clientHeight)};
+ C.onpointerup=C.onpointercancel=C.onlostpointercapture=e=>pointers.delete(e.pointerId);
+ C.addEventListener('wheel',e=>{if(!seq.length||view==='compare')return;e.preventDefault();zoom(clamp(-e.deltaY*.0015,-.25,.25))},{passive:false});C.ondblclick=()=>zoom(manual?.z>1.45?-1.2:.52);
+ window.onkeydown=e=>{if(locked||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName))return;
+ let f={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),w:()=>zoom(.12),s:()=>zoom(-.12),a:()=>pan(.04,0),d:()=>pan(-.04,0),' ':play};if(Object.hasOwn(f,e.key)){e.preventDefault();f[e.key]()}};
+ for(const k of ['from','to'])$(k).onclick=()=>{if(!shot()||view==='compare')return say('먼저 둘러보기나 9:16을 선택하세요.');let m=hand();if(!m)return;shot().motion='auto';shot()[k]={...m};markDirty();gallery();say(k==='from'?'시작 구도를 저장했습니다. 시선을 옮겨 끝 구도를 저장하세요.':'두 구도 사이를 재생해 확인하세요.')};
+ $('reset').onclick=()=>{if(shot()){shot().motion='auto';shot().from=shot().to=null;update()}};
+ document.onvisibilitychange=()=>{if(document.hidden){if(playing)stop();if(recording)cancelled=true}}
+}
+
+function compose(){
+const sr=48000,z=new Float32Array(T*sr),pi=Math.PI*2;
+const chords=[[38,57,61,64,69],[45,56,61,64,71],[42,57,61,64,68],[40,56,59,62,66],[38,54,57,61,64],[40,56,59,64,71],[37,57,61,64,69],[42,57,61,64,73],[35,54,57,62,69],[40,56,59,62,68],[38,57,61,64,66],[33,52,57,61,64]];
+function key(start,n,g,len){let k=Math.floor(start*sr),end=Math.min(z.length-k,Math.floor(len*sr)),f=440*Math.pow(2,(n-69)/12)*pi/sr;for(let j=0;j<end;j++){let u=j/sr,p=j*f,env=(1-Math.exp(-u*53))*Math.exp(-u*1.32)*Math.min(1,(end-j)/900);z[k+j]+=g*env*(Math.sin(p)+.22*Math.sin(2.003*p)+.055*Math.cos(3.007*p))}}
+Array.from({length:Math.ceil(T/2.5)},(_,i)=>chords[i%chords.length]).forEach((notes,i)=>{let t=2.5*i;key(t,notes[0],.132,3.6);for(let j=1;j<4;j++)key(t+.045*j,notes[j],.071,3.1);key(t+.625,notes[4],.065,2.8);if(i%3!==2)key(t+1.5625,notes[3],.06,2.35);if(i%2===0)key(t+1.875,notes[2]+12,.046,1.85)});
+let seed=810,low=0,lp=0;for(let i=0;i<z.length;i++){let t=i/sr;seed=(Math.imul(seed,1664525)+1013904223)>>>0;low+=.07*(seed/2147483648-1-low);lp+=.005*(low-lp);let wash=(low-lp)*(.014+.015*Math.cos(2*pi*t/5));z[i]=(z[i]+wash)*Math.min(1,t*4,(T-t)/1.5)}return z}
+function sound(){if(!$('music').checked)return;ac=ac||new AudioContext({sampleRate:48000});ac.resume();if(score?.length!==T*48000)score=compose();let buf=ac.createBuffer(1,score.length,48000);buf.copyToChannel(score,0);voice=ac.createBufferSource();voice.buffer=buf;voice.connect(ac.destination);if(live)voice.connect(live);voice.start(0,t)}
+function hush(){if(voice){try{voice.stop()}catch{}voice.disconnect();voice=null}}
+
+function mp4(video,config,audio,asc){
+const arr=(...a)=>Uint8Array.from(a),zeros=n=>new Uint8Array(n),u16=n=>arr(n>>8,n),u32=n=>arr(n>>>24,n>>>16,n>>>8,n),str=s=>arr(...[...s].map(c=>c.charCodeAt(0))),len=parts=>parts.reduce((v,a)=>v+a.length,0);
+function join(...p){let r=zeros(len(p)),n=0;for(let a of p){r.set(a,n);n+=a.length}return r}
+const box=(type,...p)=>join(u32(len(p)+8),str(type),...p),full=(name,flags,...parts)=>box(name,u32(flags),...parts),mat=join(u32(65536),zeros(12),u32(65536),zeros(12),u32(1073741824)),ft=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'));
+const head=full('mvhd',0,zeros(8),u32(1000),u32(T*1000),u32(65536),u16(256),zeros(10),mat,zeros(24),u32(3));
+function track(samples,sound,offset){
+let rate=sound?48000:90000,step=sound?1024:3000,n=samples.length,tk=full('tkhd',7,zeros(8),u32(sound?2:1),zeros(4),u32(T*1000),zeros(12),u16(sound?256:0),zeros(2),mat,u32(sound?0:W*65536),u32(sound?0:H*65536));
+let md=full('mdhd',0,zeros(8),u32(rate),u32(step*n),u16(0x55c4),zeros(2)),hd=full('hdlr',0,zeros(4),str(sound?'soun':'vide'),zeros(12),str(sound?'Audio':'Video'),arr(0));
+let data=box('dinf',full('dref',0,u32(1),full('url ',1))),entry;
+if(sound){let desc=(id,...data)=>join(arr(id,len(data)),...data);
+let es=full('esds',0,desc(3,u16(2),arr(0),desc(4,arr(64,21,0,8,0),u32(128000),u32(96000),desc(5,asc)),desc(6,arr(2))));
+entry=box('mp4a',zeros(6),u16(1),zeros(8),u16(1),u16(16),zeros(4),u32(48000*65536),es)}
+else entry=box('avc1',zeros(6),u16(1),zeros(16),u16(W),u16(H),u32(72*65536),u32(72*65536),zeros(4),u16(1),zeros(32),u16(24),u16(65535),box('avcC',config));
+let keys=samples.flatMap((a,i)=>a.key?[u32(i+1)]:[]);
+let st=box('stbl',full('stsd',0,u32(1),entry),full('stts',0,u32(1),u32(n),u32(step)),full('stsc',0,u32(1),u32(1),u32(n),u32(1)),full('stsz',0,u32(0),u32(n),...samples.map(a=>u32(a.bytes.length))),full('stco',0,u32(1),u32(offset)),...(sound?[]:[full('stss',0,u32(keys.length),...keys)]));
+return box('trak',tk,box('mdia',md,hd,box('minf',sound?full('smhd',0,zeros(4)):full('vmhd',1,zeros(8)),data,st)))}
+const v=video.map(s=>s.bytes),a=audio.map(s=>s.bytes),nv=len(v),na=len(a),offset=ft.length+8;
+const movie=box('moov',head,track(video,false,offset),...(a.length?[track(audio,true,offset+nv)]:[]));
+return new Blob([ft,u32(nv+na+8),str('mdat'),...v,...a,movie],{type:'video/mp4'})}
+async function encode(){
+let cfg={codec:'avc1.420028',width:W,height:H,framerate:30,bitrate:9000000,latencyMode:'realtime',avc:{format:'avc'}};
+let af={codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:1,bitrate:96000};
+if(!window.VideoEncoder||!(await VideoEncoder.isConfigSupported(cfg)).supported)throw Error('avc');
+if($('music').checked&&(!window.AudioEncoder||!(await AudioEncoder.isConfigSupported(af)).supported))throw Error('aac');
+let v=[],a=[],avc,asc,err,enc,ae;
+function output(list){return (chunk,meta)=>{let bytes=new Uint8Array(chunk.byteLength);chunk.copyTo(bytes);list.push({key:chunk.type==='key',bytes,t:chunk.timestamp});let cfg=meta?.decoderConfig?.description;if(cfg){if(list===v)avc=new Uint8Array(cfg);else asc=new Uint8Array(cfg)}}}
+try{
+if($('music').checked){if(score?.length!==T*48000)score=compose();ae=new AudioEncoder({output:output(a),error:e=>err=e});ae.configure(af);
+for(let j=0;j<score.length;j+=16384){let d=score.subarray(j,j+16384),frame=new AudioData({format:'f32',sampleRate:48000,numberOfFrames:d.length,numberOfChannels:1,timestamp:Math.round(j*1e6/48000),data:d});ae.encode(frame);frame.close()}
+await ae.flush();if(err||!a.length)throw Error('audio');asc=asc||new Uint8Array([17,136])}
+enc=new VideoEncoder({output:output(v),error:e=>err=e});enc.configure(cfg);
+for(let j=0;j<T*30;j++){
+verify();if(err)throw err;
+render(j/30);let frame=new VideoFrame(C,{timestamp:Math.round(j*1e6/30),duration:Math.round((j+1)*1e6/30)-Math.round(j*1e6/30)});
+enc.encode(frame,{keyFrame:j%60===0||j%150===0});frame.close();
+if(j%10===0){$('progress').value=j/(T*30);$('busyLabel').textContent='MP4 만드는 중 · '+Math.floor(j/(T*.3))+'%';await new Promise(r=>setTimeout(r,1))}
+for(let n=0;!err&&enc.encodeQueueSize>9;n++){verify();if(n>650)throw Error('codec');await new Promise(r=>setTimeout(r,9))}
+}
+await enc.flush();if(err||v.length!==T*30||!avc||v.some((f,i)=>i&&f.t<=v[i-1].t))throw Error('frames');
+return mp4(v,avc,a,asc)
+}finally{if(enc&&enc.state!=='closed')enc.close();if(ae&&ae.state!=='closed')ae.close()}}
+
+function offlineBackup(project,editor){
+ const entries=[['Stay-Notes-2.1.html',editor],['Stay-Notes-Project.json',project],['README-KO.txt','Stay Notes 2.1  |  개인용 백업\r\n\r\n1. 압축을 풀고 Stay-Notes-2.1.html을 Chrome 또는 Edge로 여세요. 저장한 시점의 사진과 원고가 들어 있습니다.\r\n2. 다른 버전으로 옮기려면 새 편집기의 불러오기에서 Stay-Notes-Project.json을 선택하세요.\r\n3. 작업을 마치면 새 백업을 내려받으세요. 기존 압축 파일은 자동으로 바뀌지 않습니다.\r\n\r\n이 파일에는 공개하지 않은 원고, 메모, 링크와 사진 사본이 들어갈 수 있습니다. 외부에는 완성한 영상이나 감상용 파일만 전달하세요. 원본 사진과 사용 허가 자료는 별도로 보관하세요.\r\n']];
+ return archiveFiles(entries)
+}
+const crcTable=new Uint32Array(256);
+ for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);crcTable[n]=c}
+ function extendCRC(z,bytes){for(let x of bytes)z=(z>>>8)^crcTable[(z^x)&255];return z}
+function archiveFiles(entries){
+ const enc=new TextEncoder();
+ if(entries.length>65535)throw Error('파일 수가 너무 많습니다. 객실을 나눠 저장하세요.');
+ const word=n=>Uint8Array.of(n,n>>>8),num=n=>Uint8Array.of(n,n>>>8,n>>>16,n>>>24);
+ const now=new Date(),time=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1)),date=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate());
+ const segments=[],directory=[];let pos=0,dirSize=0;
+ for(let [path,text,checksum] of entries){
+ const name=enc.encode(path),data=typeof text==='string'?enc.encode(text):text,n=data.size??data.length;
+ if(pos+n+dirSize+2*name.length+98>0xffffffff)throw Error('ZIP이 너무 큽니다. 객실별로 나누거나 프로젝트 JSON을 저장하세요.');
+ const desc=[word(20),word(0x0800),word(0),word(time),word(date),num(checksum??((extendCRC(0xffffffff,data)^0xffffffff)>>>0)),num(n),num(n),word(name.length),word(0)];
+ segments.push(num(0x04034b50),...desc,name,data);
+ directory.push(num(0x02014b50),word(20),...desc,word(0),word(0),word(0),num(0),num(pos),name);
+ pos+=30+name.length+n;dirSize+=46+name.length
+ }
+ return new Blob([...segments,...directory,num(0x06054b50),word(0),word(0),word(entries.length),word(entries.length),num(dirSize),num(pos),word(0)],{type:'application/zip'})
+}
+let historySteps=[],cursor=-1,typing=null,typedAt=0,revision=0,connected=null,saveTimer=null,saveQueue=Promise.resolve(),saveFlag=0;
+function duplicateState(obj){
+ const m={...obj,links:obj.links.map(l=>({...l})),drafts:{...obj.drafts},groups:obj.groups.map(g=>({...g,photos:g.photos.map(p=>{
+ const c={...p,from:p.from?{...p.from}:null,to:p.to?{...p.to}:null};let im=images.get(p);if(im)images.set(c,im);return c
+ })}))};
+ return m
+}
+function snapshotNow(){return {model:duplicateState(M),room:roomPosition(),gi,pi}}
+function displayTrail(){
+ $('undo').disabled=cursor<1;$('redo').disabled=cursor<0||cursor>=historySteps.length-1;
+ $('autoFile').textContent=connected?'자동 저장 끄기':'자동 저장 연결';
+ $('autoFile').hidden=!window.showSaveFilePicker;
+ $('restoreTools').hidden=pub||!lastStart
+}
+function beginTrail(){
+ disconnectSave(false);revision++;if(pub)return;cursor=0;typing=null;historySteps=[snapshotNow()];displayTrail();$('savedMessage').textContent='';$('savedConfirm').hidden=true
+}
+function editTrail(){
+ if(pub)return;
+ revision++;$('savedConfirm').hidden=true;
+ const focus=document.activeElement,canMerge=focus&&/INPUT|TEXTAREA/.test(focus.tagName)&&!['file','checkbox','button'].includes(focus.type);
+ const now=Date.now();if(cursor>=0){
+ historySteps.splice(cursor+1);
+ if(canMerge&&cursor>0&&focus===typing&&now-typedAt<900)historySteps[cursor]=snapshotNow();
+ else{historySteps.push(snapshotNow());if(historySteps.length>16)historySteps.shift();cursor=historySteps.length-1}
+ }
+ typing=canMerge?focus:null;typedAt=now;displayTrail();scheduleSave()
+}
+function restoreStep(amount){
+ if(locked||pub||!historySteps[cursor+amount])return;
+ stop();invalidate();const r=historySteps[cursor+=amount];M=duplicateState(r.model);gi=clamp(r.gi,0,M.groups.length-1);pi=clamp(r.pi,0,Math.max(0,group().photos.length-1));
+ exportRoom=r.room===-2?{}:M.groups[r.room]||null;scope=tab===2?roomPosition():-1;typing=null;score=null;clearArchive();reload();panel(M.route);tabTo(tab);
+ dirty=true;revision++;$('savedConfirm').hidden=true;$('saveProject').textContent='프로젝트 저장 •';displayTrail();scheduleSave();say(amount<0?'이전 편집으로 돌아갔습니다.':'편집을 다시 적용했습니다.')
+}
+function saveData(){return JSON.stringify({...M,exportGroup:roomPosition()})}
+function savedAt(rev,msg){
+ if(rev!==revision)return;
+ dirty=false;$('saveProject').textContent='프로젝트 저장';$('savedConfirm').hidden=true;$('savedMessage').textContent=msg
+}
+function disconnectSave(display=true){
+ saveFlag++;clearTimeout(saveTimer);connected=null;
+ if(display){displayTrail();$('savedMessage').textContent='자동 저장 연결을 해제했습니다.'}
+}
+function writeCurrent(){
+ if(!connected||pub)return;
+ const handle=connected,flag=saveFlag,rev=revision;
+ const execute=async()=>{
+ if(flag!==saveFlag||rev!==revision)return;
+ let stream;
+ try{
+ const json=saveData();stream=await handle.createWritable();await stream.write(json);await stream.close();
+ if(saveFlag===flag)savedAt(rev,'저장 완료 · '+new Date().toLocaleTimeString('ko-KR'))
+ }catch{try{await stream?.abort()}catch{}if(flag===saveFlag){disconnectSave(false);displayTrail();$('savedMessage').textContent='파일을 저장하지 못했습니다. 프로젝트 저장 버튼으로 사본을 받으세요.'}}
+ };
+ saveQueue=saveQueue.then(execute,execute);return saveQueue
+}
+function scheduleSave(){
+ clearTimeout(saveTimer);
+ if(!connected){$('savedMessage').textContent='저장하지 않은 변경 사항';return}
+ $('savedMessage').textContent='자동 저장 대기 중';saveTimer=setTimeout(writeCurrent,1200)
+}
+function saveEvents(){
+ $('privateBackup').onclick=()=>{
+ if(pub||locked)return;
+ try{
+ const data={...M,exportGroup:roomPosition()};
+ const zip=offlineBackup(JSON.stringify(data),packageHTML(data));
+ download(zip,'application/zip',fileName()+'-Stay-Notes-2.1-backup.zip');
+ const rev=revision;$('savedMessage').textContent='개인용 백업 ZIP · 다운로드 폴더를 확인하세요.';$('savedConfirm').hidden=false;
+ $('savedConfirm').onclick=()=>savedAt(rev,'백업 ZIP 다운로드 확인 완료')
+ }catch(e){$('savedMessage').textContent=e.message||'백업을 만들지 못했습니다. JSON으로 저장하세요.'}
+ };
+ $('savePortable').onclick=()=>{
+ if(pub||locked)return;
+ try{
+ const data={...M,exportGroup:roomPosition()};
+ download(packageHTML(data),'text/html;charset=utf-8',fileName()+'-Stay-Notes-2.1.html');
+ const rev=revision;$('savedMessage').textContent='개인용 HTML 저장 요청 · 사진과 비공개 원고가 포함됩니다.';$('savedConfirm').hidden=false;
+ $('savedConfirm').onclick=()=>savedAt(rev,'편집용 HTML 다운로드 확인 완료')
+ }catch{$('savedMessage').textContent='편집용 HTML을 만들지 못했습니다. 프로젝트 저장을 이용하세요.'}
+ };
+ $('undo').onclick=()=>restoreStep(-1);$('redo').onclick=()=>restoreStep(1);
+ $('autoFile').onclick=async()=>{
+ if(connected){disconnectSave();return}
+ if(!window.showSaveFilePicker||pub||locked)return;
+ try{
+ const selected=await window.showSaveFilePicker({suggestedName:fileName()+'-autosave.json',types:[{description:'개인용 숙소 프로젝트',accept:{'application/json':['.json']}}]});
+ if(!selected)return;connected=selected;saveFlag++;displayTrail();$('savedMessage').textContent='선택한 개인 파일에 저장 중';await writeCurrent()
+ }catch(e){if(e.name!=='AbortError')$('savedMessage').textContent='자동 저장을 지원하지 않는 환경입니다. 프로젝트 저장을 사용하세요.'}
+ };
+ $('saveProject').onclick=()=>{
+ try{
+ download(saveData(),'application/json',fileName()+'-project.json');
+ const rev=revision;
+ $('savedConfirm').hidden=false;$('savedMessage').textContent='다운로드 폴더에서 JSON 파일을 확인하세요.';
+ $('savedConfirm').onclick=()=>savedAt(rev,'다운로드 확인 완료')
+ }catch{$('savedMessage').textContent='파일이 너무 큽니다. 사진 수를 줄여 보세요.'}
+ };
+ window.addEventListener('keydown',e=>{
+ if(pub||locked||!lastStart||!$('welcome').hidden||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();if(connected)writeCurrent();else $('saveProject').onclick();return}
+ if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+ if(k==='z'||k==='y'){e.preventDefault();restoreStep(k==='y'||e.shiftKey?1:-1)}
+ });
+ window.addEventListener('pagehide',()=>{if(connected&&dirty)writeCurrent()})
+}
+function realtime(){
+ return new Promise((resolve,reject)=>{
+ const type=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(s=>MediaRecorder.isTypeSupported(s));
+ if(!type||!C.captureStream)throw Error('영상 생성 미지원 · Chrome 또는 Edge를 사용하세요.');
+ const stream=C.captureStream(30);let parts=[],r,fin=false,watch;
+ function finish(error){if(fin)return;fin=true;clearTimeout(watch);cancelAnimationFrame(raf);hush();live=null;stream.getTracks().forEach(track=>track.stop());recording=false;
+ if(error||cancelled||!parts.length)reject(Error(cancelled?'변환이 중단됐습니다. 창을 열어 두고 다시 시도하세요.':'브라우저 녹화 실패 · 음악을 끄고 다시 시도하세요.'));
+ else resolve(new Blob(parts,{type:type.split(';')[0]}))}
+ try{
+ if(M.music){ac=ac||new AudioContext({sampleRate:48000});live=ac.createMediaStreamDestination();stream.addTrack(live.stream.getAudioTracks()[0])}
+ r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8500000});
+ r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};r.onerror=()=>finish(true);r.onstop=()=>finish(false);
+ recording=true;t=0;render(0);sound();r.start();let begin=performance.now();$('busyLabel').textContent='녹화 중 · 이 탭을 열어 두세요';
+ watch=setTimeout(()=>finish(true),(T+8)*1000);
+ function tick(){if(fin)return;let sec=Math.min(T,(performance.now()-begin)/1000);$('progress').value=sec/T;render(sec);if(sec>=T||cancelled){if(r.state==='recording')r.stop();return}raf=requestAnimationFrame(tick)}
+ tick()
+ }catch{finish(true)}
+ })
+}
+function checkMovie(url){
+ return new Promise(ok=>{let v=$('result'),done=false,timer=setTimeout(()=>finish(false),8000);
+ function finish(value){if(done)return;done=true;clearTimeout(timer);v.onerror=v.onloadedmetadata=v.onloadeddata=v.onseeked=null;ok(value)}
+ v.onerror=()=>finish(false);v.onloadedmetadata=()=>{if(Number.isFinite(v.duration))v.currentTime=Math.min(T/2,v.duration*.5)};
+ v.onseeked=()=>finish(v.videoWidth===W&&v.videoHeight===H&&Number.isFinite(v.duration)&&Math.abs(v.duration-T)<.6);
+ v.onloadeddata=()=>{if(!Number.isFinite(v.duration))finish(false)};
+ v.hidden=false;v.src=url;v.load()})
+}
+async function renderVideo(){
+ try{return await encode()}catch(e){verify();if(!window.MediaRecorder)throw Error('이 브라우저는 영상 저장을 지원하지 않습니다.');return realtime()}
+}
+async function movie(){
+ checkPublish();invalidate();setView('tall');manual=null;whole=false;
+ if(M.music&&window.AudioContext){ac=ac||new AudioContext({sampleRate:48000});ac.resume()}
+ let blob;try{blob=await renderVideo();
+ verify();if(!blob.size)throw Error('영상이 비어 있습니다.');filmURL=URL.createObjectURL(blob);$('busyLabel').textContent='영상 재생 확인 중';let passed=await checkMovie(filmURL);verify();
+ let link=$('videoLink'),ext=blob.type.startsWith('video/mp4')?'mp4':'webm';link.href=filmURL;link.download=fileName()+'-'+T+'s.'+ext;link.textContent=ext.toUpperCase()+' 저장 · '+(blob.size/1e6).toFixed(1)+' MB';link.hidden=false;
+ $('exportInfo').textContent=passed?'영상 크기와 길이, 중간 프레임 재생을 확인했습니다.':'파일을 만들었습니다. 브라우저에서 검증하지 못했으니 길이와 재생을 확인하세요.'
+ }finally{recording=false;hush();t=0;manual=null;whole=false;follow();draw()}
+}
+function stamp(s){let q=Math.round(s*1000);return [Math.floor(q/3600000),Math.floor(q/60000)%60,Math.floor(q/1000)%60].map(a=>String(a).padStart(2,'0')).join(':')+','+String(q%1000).padStart(3,'0')}
+function subtitles(){return seq.map((s,i)=>[i+1,stamp(step*i)+' --> '+stamp(step*(i+1)),[notice(),label(s.g),s.p.caption||sInfo(s)].filter(Boolean).join('\n')].join('\n')).join('\n\n')}
+function draftCheck(){
+ if(!$('output').value.trim())return say('먼저 초안을 작성하세요.'),false;
+ if(notice()&&!$('output').value.includes(notice()))return confirm('현재 제휴·지원 표시와 원고의 표시가 다릅니다. 직접 표기를 확인하셨나요?');
+ return true
+}
+function publicAddresses(){return refs().map(q=>q.brand+(q.paid?' 제휴 예약':' 숙소 정보')+'  '+q.url).join('\n')}
+function wordCount(){
+ const text=$('output').value,n=[...text].length;
+ $('length').textContent=M.channel+' · '+n.toLocaleString('ko-KR')+'자'+(M.channel==='Threads'&&n>500?' · 짧게 다듬어 보세요.':'')
+}
+function story(){
+ const channel=M.channel;
+ const attr={visit:'직접 숙박',mix:'직접 숙박한 내용과 공개 후기 종합',review:'공개 후기와 숙소 자료 종합',info:'숙소 제공 자료로 구성'}[M.basis];
+ const intro=[M.city,M.hotel].filter(Boolean).join(' ');
+ const rooms=M.groups.flatMap((g,i)=>g.photos.length||g.info?[{head:label(i),info:g.info,details:g.photos.map(p=>p.caption.trim()).filter(Boolean)}]:[]);
+ const mine=isVisit()?M.myNote.trim():'',reviews=useReviews()?M.reviews.trim():'';
+ const book=publicAddresses();
+ const credits=[...new Set(M.groups.flatMap(g=>g.photos.map(creds)))];
+ const first=[notice(),M.ad!=='none'?M.sponsor:''].filter(Boolean).join(' ');
+ const sign=[attr,isVisit()?M.month:''].filter(Boolean).join(' · ');
+ const credit=credits.length?'사진 · '+credits.join(', '):'';
+ const concat=(...a)=>[...new Set(a.map(x=>x?.trim()).filter(Boolean))].join('\n\n');
+ const route=rooms.map(r=>r.head).join(' → ');
+ const tour=intro+' | '+(M.type==='room'?'객실':'공간')+' 투어';
+ const frequent=reviews?'공개 후기에서 자주 나온 이야기\n'+reviews:'';
+ const point=mine||frequent||rooms[0]?.details[0]||rooms[0]?.info;
+ const tag=x=>x?'#'+x.replace(/[^\p{L}\p{N}]/gu,''):'';
+ const tags=[tag(M.hotel),tag(M.city),M.type==='room'?'#룸투어':'#숙소투어'].filter(k=>k.length>1).join(' ');
+ const details=rooms.map(r=>[r.head,r.info,...r.details].filter(Boolean).join('\n'));
+ const tip=M.tip?'예약 전에 알아둘 점\n'+M.tip:'';
+ const stamp=[sign,credit].filter(Boolean).join('\n');
+ switch(channel){
+ case '네이버 블로그':return concat(first,intro,sign,M.lead,mine,...details,frequent,tip,credit,book);
+ case 'Threads':return concat(first,M.lead||intro,M.lead?intro:'',point,M.tip,stamp,book);
+ case 'Instagram 릴스':return concat(first,M.lead||tour,M.lead?intro:'',route,point,M.tip,stamp,tags);
+ case 'YouTube Shorts':return concat(first,tour,M.lead,route,point,tip,stamp,book,tags);
+ case '네이버 클립':return concat(first,intro,M.lead,rooms.map(r=>[r.head,r.info].filter(Boolean).join(' · ')).join('\n'),point,M.tip,stamp,tags);
+ case 'TikTok':return concat(first,M.lead||tour,M.lead?intro:'',point,stamp,tags)
+ }
+ return ''
+}
+const excludedRooms=new WeakMap();
+let batchURL='',batchList=[];
+function resetBatch(){
+ if(batchURL)URL.revokeObjectURL(batchURL);
+ batchURL='';$('batchGet').hidden=true;$('batchGet').removeAttribute('href');$('batchInfo').textContent=''
+}
+function batchSeconds(g){return Number(M.seconds)||Math.min(60,g.photos.length*4)}
+function batchChoices(){return batchList.filter(o=>o.box.checked)}
+function estimateBatch(){
+ let choices=batchChoices(),missing=0,seconds=0;
+ for(const {g} of choices){missing+=g.photos.filter(p=>!p.ok).length;seconds+=batchSeconds(g)}
+ const approx=Math.ceil(seconds*1.15);
+ $('batchEstimate').textContent=[choices.length+'편',seconds+'초',approx+' MB 예상',!M.hotel.trim()?'숙소 이름 입력 필요':'',missing?'사용 허가 미확인 사진 '+missing+'장':'',approx>260?'여러 번 나눠 받으면 메모리를 줄일 수 있습니다.':''].filter(Boolean).join(' · ');
+ $('batchRun').disabled=!choices.length||!!missing||!M.hotel.trim()
+}
+function roomChecklist(){
+ if(pub)return;
+ batchList=[];$('batchList').replaceChildren();
+ M.groups.forEach((g,i)=>{
+ if(!g.photos.length)return;
+ const box=el('input','');box.type='checkbox';
+ box.checked=!(excludedRooms.get(g)??(g.name.startsWith('미분류 · 확인 필요')||g.photos.some(p=>!p.ok)));
+ const item=el('label','');
+ item.append(box,el('span',label(i)+' · '+g.photos.length+'장 · '+batchSeconds(g)+'초'+(g.photos.some(p=>!p.ok)?' · 허가 확인 필요':'')));
+ box.onchange=()=>{excludedRooms.set(g,!box.checked);resetBatch();estimateBatch()};
+ $('batchList').append(item);batchList.push({box,g,i})
+ });
+ estimateBatch()
+}
+function roomFileName(i){
+ const clean=Array.from(label(i).normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,'_')).slice(0,44).join('').replace(/^[.\s]+|[.\s]+$/g,'')||'Room';
+ return String(i+1).padStart(2,'0')+'-'+clean
+}
+function coverBlob(){
+ return new Promise((ok,no)=>C.toBlob(b=>b&&b.size?ok(b):no(Error('표지를 만들 수 없습니다.')),'image/jpeg',.94))
+}
+async function makeBatch(){
+ const chosen=batchChoices();
+ if(!chosen.length||chosen.some(({i,g})=>M.groups[i]!==g||!g.photos.length||g.photos.some(p=>!p.ok))||!M.hotel.trim())throw Error('숙소와 선택한 사진의 사용 허가를 확인하세요.');
+ const prev={scope,gi,pi,t,view,manual,whole,cued,first:$('first').value,second:$('second').value};
+ let entries=[],unverified=[],done=false;
+ invalidate();$('batchInfo').textContent='영상 제작 중에는 탭을 열어 두세요.';
+ try{
+ if(M.music&&window.AudioContext){ac=ac||new AudioContext({sampleRate:48000});await ac.resume()}
+ for(const [n,{g,i}] of chosen.entries()){
+ verify();scope=gi=i;pi=0;t=0;score=null;syncScope();setView('tall');checkPublish();
+ const prefix=roomFileName(i),base=prefix+'/'+prefix;
+ $('batchProgress').textContent=(n+1)+' / '+chosen.length+' · '+label(i);
+ $('busyLabel').textContent='첫 장면 표지 만드는 중';
+ render(step*.5);const cover=await coverBlob();verify();
+ const video=await renderVideo();verify();
+ if(!video.size)throw Error('영상이 비어 있습니다.');
+ const url=URL.createObjectURL(video);
+ try{$('busyLabel').textContent='영상 재생 확인 중';if(!await checkMovie(url))unverified.push(label(i))}
+ finally{$('result').pause();$('result').removeAttribute('src');$('result').load();$('result').hidden=true;URL.revokeObjectURL(url)}
+ verify();
+ const ext=video.type.startsWith('video/mp4')?'.mp4':'.webm';
+ entries.push([base+ext,video],[base+'-cover.jpg',cover],[base+'.srt','\ufeff'+subtitles()]);
+ recording=false;hush()
+ }
+ $('batchProgress').textContent='';$('busyLabel').textContent='객실별 파일 정리 중';
+ const archive=await packMedia(entries);verify();
+ const a=$('batchGet');batchURL=URL.createObjectURL(archive);a.href=batchURL;a.download=fileName()+'-room-tours.zip';
+ a.textContent='ZIP 저장 · '+(archive.size/1e6).toFixed(1)+' MB';a.hidden=false;
+ $('batchInfo').textContent=chosen.length+'편과 표지·자막을 묶었습니다. '+(unverified.length?'저장 후 재생 확인 필요 · '+unverified.join(', '):'각 영상의 크기와 길이, 중간 프레임을 확인했습니다.');
+ done=true
+ }catch(e){$('batchInfo').textContent=e.message;throw e}
+ finally{
+ $('batchProgress').textContent='';recording=false;hush();score=null;
+ scope=prev.scope;gi=prev.gi;pi=prev.pi;t=prev.t;syncScope();currentFields();gallery();
+ $('first').value=prev.first;$('second').value=prev.second;setView(prev.view);manual=prev.manual;whole=prev.whole;cued=prev.cued;draw();
+ if(!done)$('batchGet').hidden=true
+ }
+}
+async function packMedia(entries){
+ const records=[];let total=entries.reduce((n,[_,e])=>n+(typeof e==='string'?0:e.size),0),read=0;
+ for(const [path,content] of entries){
+ verify();
+ if(typeof content==='string'){records.push([path,content]);continue}
+ let crc=0xffffffff;
+ for(let offset=0;offset<content.size;offset+=1048576){
+ verify();const bytes=new Uint8Array(await content.slice(offset,offset+1048576).arrayBuffer());
+ crc=extendCRC(crc,bytes);read+=bytes.length;$('progress').value=read/Math.max(total,1)
+ }
+ records.push([path,content,(crc^0xffffffff)>>>0])
+ }
+ return archiveFiles(records)
+}
+
+function output(){
+ for(const id of ['batchAll','batchNone'])$(id).onclick=()=>{for(const {box,g} of batchList){box.checked=id==='batchAll';excludedRooms.set(g,!box.checked)}resetBatch();estimateBatch()};
+ $('batchRun').onclick=()=>job('객실별 영상 준비 중',makeBatch);
+ $('render').onclick=()=>{try{checkPublish();job('영상 준비 중',movie)}catch(e){$('exportInfo').textContent=e.message}};
+ $('srt').onclick=()=>{try{checkPublish();download('\ufeff'+subtitles(),'text/plain;charset=utf-8',fileName()+'.srt')}catch(e){$('exportInfo').textContent=e.message}};
+ $('poster').onclick=()=>{try{checkPublish();stop();let src=current(t),angle=manual;setView('tall');manual=angle;render((seq.indexOf(src)+.5)*step,true);let g=$('guides');let before=g.checked;g.checked=false;render((seq.indexOf(src)+.5)*step,true);C.toBlob(b=>{if(b)download(b,'image/jpeg',fileName()+'-cover.jpg')},'image/jpeg',.95);g.checked=before;draw()}catch(e){$('exportInfo').textContent=e.message}};
+ $('copyLinks').onclick=async()=>{
+ const links=publicAddresses();if(!links)return say('숙소 탭에서 링크 공개를 선택하세요.');
+ let text=[notice(),links].filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(text);say('예약 안내와 링크를 복사했습니다.')}catch{download('\ufeff'+text,'text/plain;charset=utf-8',fileName()+'-links.txt')}
+ };
+ $('generate').onclick=()=>{
+ if(!M.hotel.trim())return say('숙소 이름을 먼저 입력하세요.');
+ if($('output').value&&!confirm('이 채널의 편집 원고를 새 초안으로 바꿀까요?'))return;
+ $('output').value=M.drafts[M.channel]=story();markDirty();wordCount();
+ $('writing').textContent='초안에 포함할 정보를 직접 확인해 주세요. 이름·연락처, 광고 표시와 예약 링크를 점검하세요.'
+ };
+ $('output').oninput=()=>{M.drafts[M.channel]=$('output').value;markDirty();wordCount();$('writing').textContent='편집한 글을 프로젝트에 포함합니다.'};
+ $('copyText').onclick=async()=>{if(!draftCheck())return;try{await navigator.clipboard.writeText($('output').value);say('원고를 복사했습니다.')}catch{$('output').select();say('선택된 원고를 복사하세요.')}};
+ $('exportText').onclick=()=>draftCheck()&&download('\ufeff'+$('output').value,'text/plain;charset=utf-8',fileName()+'-'+M.channel+'.txt')
+}
+async function init(){
+ bind();controls();output();startEvents();
+ if(snapshot)images=await prepare(M);
+ gi=Math.max(0,M.groups.findIndex(g=>g.photos.length));reload();
+ if(!pub){if(!snapshot)startScreen();else if(seq.length){exportRoom=M.exportGroup===-2?{}:M.groups[M.exportGroup]||null;reveal();panel(M.route);tabTo(1);beginTrail()}else route(M.route,false);return}
+ if(pub){reveal();document.title=M.hotel+' · 사진 투어';t=0;draw();if(seq.length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play()}
+}
+init().catch(e=>{$('welcome').hidden=false;$('startError').textContent='파일 열기 실패 · '+e.message});
+</script></body></html>
