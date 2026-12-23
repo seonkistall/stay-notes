@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Stay Notes · 제휴 신청과 월별 정산</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#183833;font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1090px;margin:auto;padding:24px 4% 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:italic 32px Georgia,serif}h2{font-size:20px}p,small{color:#53665f}small{font-size:13px}a{color:#075d51;text-underline-offset:3px}
+section{padding:clamp(15px,3vw,25px);border-radius:18px;border:1px solid #d4ddd7;margin-top:18px;background:#fffefa}
+label{font-size:14px;font-weight:600}input,select,button,textarea,.file{font:inherit;border:1px solid #bfd1c8;border-radius:10px;padding:10px;background:#fff;color:inherit;min-width:0;max-width:100%}
+input,select,textarea{width:100%;margin-top:4px;font-weight:400}textarea{resize:vertical}
+button,.file{cursor:pointer;display:inline-block;font-weight:550;padding:9px 13px}.go{background:#125b50;color:white;border-color:#125b50}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grid,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:12px;margin:14px 0}.two{grid-template-columns:1fr 1fr}.two>*{min-width:0}
+.hero{background:#103c36;color:#fff;margin-top:22px;padding:20px;border-radius:17px}.hero p,.hero small{color:#cee1dc}.hero b{display:block;font-size:clamp(20px,3vw,28px);font-variant-numeric:tabular-nums}
+progress{width:100%;height:10px;accent-color:#c0a669}ol{padding-left:21px}li{margin-bottom:12px}summary{cursor:pointer;font-weight:bold}#ledger article{padding:11px 0;border-bottom:1px solid #d9e4df;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}#ledger span{overflow-wrap:anywhere}#estimate{background:#edf3ef;border-radius:10px;padding:14px}#msg{font-weight:bold;color:#905021}#importFile{display:none}@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>Stay Notes <small>제휴 수익 관리</small></h1><div class="row"><button id="save" class="go">개인용 기록 저장</button><button id="load">불러오기</button><input type="file" id="importFile" accept=".json"></div></header>
+<p>이 화면은 기기 안에서만 계산합니다. 창을 닫기 전 파일을 저장하세요. 공개 저장소에 개인용 기록을 올리지 마세요.</p>
+<p id="msg" role="status"></p>
+<div class="hero">
+<div class="row"><strong id="period">이번 달</strong><span>승인된 수수료 기준</span></div>
+<div class="grid"><div><small>확정 수익</small><b id="confirmed"></b></div><div><small>월 목표까지</small><b id="remaining"></b></div><div><small>추가 완료 예약</small><b id="needed"></b></div></div>
+<progress id="progress" max="100" aria-label="목표 달성률"></progress><p id="ratio"></p>
+</div>
+<section>
+<h2>예약 목표 계산</h2>
+<div class="grid">
+<label>정산 월<input type="month" id="month"></label><label>수수료 목표 · 원<input type="number" id="target" value="3000000" min="1"></label>
+<label>완료 예약당 예상 수수료 · 원<input type="number" id="fee" value="15000" min="1"></label>
+<label>클릭 → 완료 예약률 · %<input type="number" id="conversion" value="2" min="0" max="100" step=".1"></label>
+</div>
+<p id="estimate" role="status"></p>
+<small>기본 예시는 플랫폼이 보장한 요율이 아닙니다. 선택한 달에 확정 건수가 있으면 실적 평균을 사용합니다. 취소된 건은 빼고 세금과 제작비 차감 전의 승인 수수료만 기록하세요. 입금일은 다를 수 있습니다.</small>
+</section>
+<section>
+<h2>플랫폼과 채널별 정산</h2><p>각 월의 누적 실적을 한 줄로 관리합니다. 같은 조합을 다시 저장하면 기존 값을 확인한 후 교체합니다.</p>
+<form id="record">
+<div class="grid"><label>제휴사<select id="platform"><option>Trip.com</option><option>Agoda 일반</option><option>Agoda Ambassador</option><option>Booking.com</option><option>Airbnb</option></select></label><label>채널<select id="channel"><option>네이버 블로그</option><option>Instagram</option><option>Threads</option><option>네이버 클립</option><option>YouTube</option><option>TikTok</option><option>분류 전</option></select></label></div>
+<div class="grid"><label>클릭 수 · 선택<input id="clicks" type="number" min="0" placeholder="집계 전"></label><label>정산 대상 완료 예약<input id="bookings" type="number" min="0" required></label><label>확정 수수료 합계 · 원<input id="income" type="number" min="0" required></label></div>
+<div class="row"><button type="submit" class="go">월 실적 반영</button><button id="csv" type="button">월별 CSV 저장</button></div>
+</form><div id="ledger"></div>
+</section>
+<section>
+<h2>개인 신청서 초안</h2><p>공개 채널의 주소를 넣고 운영 계획을 확인하세요. 문안을 복사한 뒤 제휴사 신청 화면에서 직접 검토하고 제출하세요.</p>
+<div class="grid"><label>네이버 블로그<input type="url" id="blog" placeholder="https://blog.naver.com/..."></label><label>Instagram<input type="url" id="ig" placeholder="https://www.instagram.com/..."></label><label>Threads<input type="url" id="threads" placeholder="https://www.threads.com/@..."></label></div>
+<div class="grid"><label>신청 경로<select id="apply"><option>Trip.com</option><option>Agoda 일반</option><option>Agoda Ambassador</option><option>Booking.com</option><option>Airbnb</option></select></label><label>Instagram 팔로워 · 선택<input type="number" min="0" id="followers" placeholder="현재 수"></label><label>코드 후보용 영문 활동명<input id="handle" maxlength="12" placeholder="영문자만 입력"></label></div>
+<p id="advice"></p>
+<div class="two"><label>한국어 소개<textarea id="ko" rows="9" readonly></textarea></label><label>English application<textarea id="en" rows="9" readonly></textarea></label></div>
+<div class="row"><button id="copyKo">한국어 복사</button><button id="copyEn" class="go">영문 복사</button><small id="copyMsg" role="status"></small></div>
+</section>
+<section>
+<h2>공식 신청 경로</h2>
+<ol>
+<li><a href="https://kr.trip.com/partners/index" target="_blank" rel="noopener noreferrer">Trip.com 개인 제휴</a>에서 본인 명의로 시작하세요. 채널 등록 후 발급된 제휴 주소를 그대로 사용하세요.</li>
+<li><a href="https://partners.agoda.com/ko-kr/" target="_blank" rel="noopener noreferrer">Agoda 일반 제휴</a>는 등록 사이트를 기준으로 신청하세요. <a href="https://www.agoda.com/press/agoda-ambassador/" target="_blank" rel="noopener noreferrer">Agoda Ambassador</a>는 단일 플랫폼 3,000명 이상이 기준입니다. <a href="https://www.agoda.com/press/agoda-ambassador/partner-portal-registration-guide/" target="_blank" rel="noopener noreferrer">개인 등록 가이드</a>에서 코드 요건을 확인하세요.</li>
+<li><a href="https://www.cj.com/en-gb/publisher/partners/booking.com" target="_blank" rel="noopener noreferrer">Booking.com · CJ</a>는 주 독자의 국가로 지역을 고릅니다. 한국 독자가 중심이면 <a href="https://www.cj.com/en-gb/publisher/partners/booking.com/sign-up?cid=c29f2f90-9bce-49b1-b603-7dbfba7faa0c" target="_blank" rel="noopener noreferrer">APAC 신청서</a>에 공개 블로그를 제출하세요. 승인 전에는 SNS에 제휴 주소를 올리지 마세요.</li>
+<li><a href="https://www.airbnb.co.kr/help/article/4236" target="_blank" rel="noopener noreferrer">Airbnb 제휴 안내</a>에서 블로거용 수요 프로그램과 인플루언서용 크리에이터 프로그램을 구분합니다. 대상 시장과 채널 승인을 확인하세요.</li>
+</ol><p>공개용 프로필과 대표 글을 준비하고, 개인정보·은행 정보는 해당 업체의 공식 신청 화면에만 입력하세요. 캠페인별 추적은 각 포털 기능을 사용하고, 발급 링크를 임의로 수정하지 마세요.</p>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),read=id=>$(id).value.trim();
+const today=new Date(),profile=['month','target','fee','conversion','blog','ig','threads','followers','handle','apply'];
+const choices=id=>Array.from($(id).options,o=>o.value);
+const won=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:0})+'원';
+const count=n=>n.toLocaleString('ko-KR');
+let rows=[],dirty=false;
+$('month').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+function validMonth(s){return typeof s==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(s)}
+function validRow(r){
+ return r&&validMonth(r.month)&&choices('platform').includes(r.platform)&&choices('channel').includes(r.channel)&&
+ [r.bookings,r.income,...(r.clicks===null?[]:[r.clicks])].every(x=>Number.isSafeInteger(x)&&x>=0&&x<1e12)&&(!r.income||r.bookings>0)
+}
+function estimate(list,goal,fee,rate){
+ const total=list.reduce((n,r)=>n+r.income,0),bookings=list.reduce((n,r)=>n+r.bookings,0);
+ const missing=Math.max(0,goal-total),avg=bookings?total/bookings:fee;
+ const need=!missing?0:avg>0?(bookings?Math.ceil(missing*bookings/total):Math.ceil(missing/avg)):null;
+ const clicks=need===0?0:need!==null&&rate>0&&rate<=100?Math.ceil(need*100/rate):null;
+ return {total,bookings,missing,avg,need,clicks}
+}
+function refresh(){
+ const month=read('month'),list=rows.filter(r=>r.month===month),goal=Number(read('target')),fee=Number(read('fee')),rate=Number(read('conversion'));
+ const {total,bookings,missing,avg,need,clicks}=estimate(list,goal,fee,rate);
+ $('period').textContent=month||'정산 월 선택';$('confirmed').textContent=won(total);
+ $('remaining').textContent=goal>0?won(missing):'—';$('needed').textContent=goal>0&&need!==null?count(need)+'건':'—';
+ $('progress').value=goal>0?Math.min(100,total*100/goal):0;
+ $('ratio').textContent=goal>0?'목표 '+won(goal)+' 중 '+(total*100/goal).toFixed(1)+'% · 완료 '+count(bookings)+'건':'목표액을 확인하세요.';
+ $('estimate').textContent=!(goal>0)?'양수인 목표를 입력하세요.':!missing?'이번 달 목표를 달성했습니다.':need===null?'건당 수수료가 0원이어서 추가 예약 수를 계산할 수 없습니다.':(bookings?'실적 평균 ':'가정한 수수료 ')+won(avg)+' 기준으로 '+count(need)+'건이 더 필요합니다. '+(clicks===null?'전환율은 0 초과 100 이하로 입력하세요.':'완료 예약률 '+rate+'%라면 약 '+count(clicks)+'회 추가 클릭에 해당합니다.');
+ const ledger=$('ledger');ledger.replaceChildren();
+ for(const r of list){
+ const item=document.createElement('article'),s=document.createElement('span'),del=document.createElement('button'),edit=document.createElement('button');
+ s.textContent=[r.platform,r.channel,r.clicks===null?'클릭 미집계':count(r.clicks)+'회 클릭',count(r.bookings)+'건',won(r.income)].join(' · ');
+ del.textContent='삭제';del.onclick=()=>{if(confirm(s.textContent+' 기록을 삭제할까요?')){rows=rows.filter(x=>x!==r);dirty=true;refresh()}};
+ edit.textContent='수정';edit.onclick=()=>{for(const f of ['platform','channel','bookings','income','clicks'])$(f).value=r[f]??'';$('income').focus()};
+ item.append(s,edit,del);ledger.append(item)
+ }
+ if(!list.length)ledger.textContent='선택한 달의 기록이 없습니다.'
+}
+function draft(){
+ const site=read('apply'),blogOnly=['Booking.com','Agoda 일반'].includes(site),social=site==='Agoda Ambassador';
+ const urls=(blogOnly?['blog']:social?['ig']:['blog','ig','threads']).map(read).filter(u=>/^https:\/\/[^\s]+$/i.test(u));
+ const list=urls.length?'\n\n'+urls.join('\n'):'';
+ const name=read('handle').toUpperCase().replace(/[^A-Z]/g,'').slice(0,8);
+ const codes=name&&social?'\n\nHotels: '+name+'STAY, '+name+'ROOM\nActivities: '+name+'GO, '+name+'TRIP':'';
+ const messages=[];
+ if(blogOnly)messages.push('주매체인 공개 블로그만 신청 문안에 넣습니다.');
+ if(!urls.length)messages.push('신청할 매체의 공개 HTTPS 주소를 넣으세요.');
+ if(social){
+ messages.push(read('followers')&&+read('followers')>=3000?'입력한 Instagram 팔로워 수가 3,000명 이상입니다.':'단일 채널 팔로워 3,000명 이상이 신청 기준입니다. 다른 채널과 합산하지 않습니다.');
+ messages.push('영문 활동명을 입력하면 12자 이내 코드 후보를 만듭니다. 실제 코드 배정은 제휴사에서 결정합니다.')
+ }
+ $('advice').textContent=messages.join(' ')||'제출할 채널과 홍보 계획이 실제 운영 방식과 맞는지 확인하세요.';
+ const channel=blogOnly?'네이버 블로그':social?'Instagram':'네이버 블로그와 소셜 채널';
+ $('ko').value='한국어로 여행 정보를 만드는 개인 운영자입니다. '+channel+'에서 객실 종류에 따라 침대 주변 공간, 욕실 구조, 전망이 어떻게 달라지는지 소개할 계획입니다. 직접 촬영한 사진과 사용 허가를 받은 자료로 구성한 가상 투어를 구분하고, 예약 전 확인할 조건을 함께 정리하겠습니다. 제휴 관계를 알리고 승인된 매체와 발급받은 홍보 수단만 사용하겠습니다.'+list+codes;
+ $('en').value='I am an independent creator writing for Korean-speaking travelers. On '+(blogOnly?'my Naver Blog':social?'Instagram':'my Naver Blog and social channels')+', I plan to compare room layouts, luggage space, bathroom access and views so readers can choose the right room before booking. I will distinguish my own stays from virtual tours made with licensed property photos. I will disclose commercial relationships and use only approved channels and promotional materials.'+list+codes
+}
+function exportFile(text,name,type){
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
+}
+function key(r){return [r.month,r.platform,r.channel].join('/')}
+$('record').onsubmit=e=>{
+ e.preventDefault();
+ const r={month:read('month'),platform:read('platform'),channel:read('channel'),bookings:+read('bookings'),income:+read('income'),clicks:read('clicks')?+read('clicks'):null};
+ if(!validRow(r))return alert('월과 정산 건수, 금액을 확인하세요. 수수료가 있으면 완료 건수가 필요합니다.');
+ const old=rows.find(o=>key(o)===key(r));if(old&&!confirm(key(r)+'의 기존 금액 '+won(old.income)+'을 '+won(r.income)+'으로 바꿀까요?'))return;
+ rows=rows.filter(o=>o!==old);rows.push(r);dirty=true;for(const k of ['income','bookings','clicks'])$(k).value='';refresh()
+};
+$('save').onclick=()=>{
+ const values=Object.fromEntries(profile.map(k=>[k,read(k)]));
+ exportFile(JSON.stringify({schema:'stay-ledger-1',values,rows},null,2),'stay-ledger-'+(read('month')||'data')+'.json','application/json');
+ $('msg').textContent='개인용 JSON 다운로드를 요청했습니다. 저장 위치를 확인하세요.';dirty=false
+};
+$('load').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{
+ const f=$('importFile').files[0];$('importFile').value='';if(!f)return;
+ try{
+ const d=JSON.parse(await f.text());
+ if(d.schema!=='stay-ledger-1'||!Array.isArray(d.rows)||!d.rows.every(validRow)||new Set(d.rows.map(key)).size!==d.rows.length||!profile.every(k=>typeof d.values[k]==='string')||!choices('apply').includes(d.values.apply))throw Error();
+ if(dirty&&!confirm('저장하지 않은 현재 기록을 선택한 파일로 교체할까요?'))return;
+ for(const k of profile)$(k).value=d.values[k];rows=d.rows;dirty=false;refresh();draft();$('msg').textContent='저장한 기록을 열었습니다.'
+ }catch{$('msg').textContent='제휴 수익 관리에서 저장한 JSON인지 확인하세요.'}
+};
+$('csv').onclick=()=>{
+ const lines=rows.filter(r=>r.month===read('month')).map(r=>[r.month,r.platform,r.channel,r.clicks??'',r.bookings,r.income].join(','));
+ if(!lines.length)return alert('선택한 월의 실적을 먼저 입력하세요.');
+ exportFile('\ufeff정산월,제휴사,채널,클릭수,완료예약,확정수수료KRW\r\n'+lines.join('\r\n'),'partners-'+read('month')+'.csv','text/csv;charset=utf-8')
+};
+for(const lang of ['Ko','En'])$('copy'+lang).onclick=async()=>{
+ const field=$(lang.toLowerCase());try{await navigator.clipboard.writeText(field.value);$('copyMsg').textContent='복사했습니다.'}catch{field.focus();field.select();$('copyMsg').textContent='선택한 문구를 직접 복사하세요.'}
+};
+for(const k of profile)$(k).oninput=()=>{dirty=true;refresh();draft()};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+refresh();draft();
+
+</script></html>
