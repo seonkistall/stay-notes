@@ -136,3 +136,38 @@ M.groups[1].photos[0].ok=false;roomChecklist();$('batchAll').onclick();assert($(
 return [order,paths,scope]
 `);
 });
+
+test('Keep scene timing, covers, and room selections on round trip', async () => {
+  await run(html, String.raw`
+$('routeOwn').onclick();M.hotel='테스트';const f={name:'a.jpg',type:'image/jpeg'};await importPhotos([f,f,f]);tabTo(2);
+function set(id,value){$(id).value=value;$(id).onchange()}
+set('scene','전망');set('hold','7');$('coverPick').onclick();
+selectPic(0,1);set('scene','입구');set('hold','2');selectPic(0,2);set('scene','침실');set('hold','3');$('sortScenes').onclick();
+assert(seq.map(s=>s.p.scene).join()==='입구,침실,전망'&&T===12&&idx(1.999)===0&&idx(2)===1&&idx(5)===2&&idx(T)===2,'cuts');
+assert(coverTime()===8.5&&subtitles().includes('00:00:02,000 --> 00:00:05,000'),'cover and SRT');
+M.seconds='30';refresh();assert(T===30&&seq[0].end===5&&seq[1].end===12.5,'scale');for(let j=0;j<=900;j++)render(j/30);
+let p=decodeStayFile(packageHTML(M)).model;
+assert(p.groups[0].photos[0].hold===2&&p.groups[0].photos[2].cover,'file');
+const old=normalize({...M,groups:[{name:'옛 방',photos:[{data:seq[0].p.data}]}]});assert(old.groups[0].photos[0].hold===4,'old files');
+const bx=batchList[0].box;bx.checked=false;bx.onchange();set('hold','4');restoreStep(-1);
+assert(!batchChoices().length&&decodeStayFile(saveData()).model.groups[0].batch===false,'selection persisted');
+return [T,seq.length]
+`);
+});
+
+test('Filter mismatched links, preserve notes, and isolate channel drafts', async () => {
+  await run(html, String.raw`
+$('routeOfficial').onclick();M.hotel='테스트';M.ad='affiliate';
+const hotel='https://www.booking.com/hotel/kr/busan.ko.html';
+let l=M.links[2];l.url=hotel;l.share=true;l.note='한'.repeat(30001)+'🌙';l.partner='https://www.agoda.com/kr/hotel/other.html';
+assert(!refs().length,'platform mismatch');
+l.partner='https://www.booking.com/hotel/kr/seoul.ko.html';assert(!refs().length,'different property');
+l.partner=hotel+'?aid=111&lang=ko#top';assert(refs()[0].url===l.partner,'tracking URL');
+assert(decodeStayFile(saveData()).model.links[2].note===l.note&&decodeStayFile(packageHTML(M)).model.links[2].note===l.note,'long note');
+M.privateNote='NEVER_EXPORT';let downloadCount=0,pack;
+archiveFiles=e=>{pack=e;return e};download=()=>{downloadCount++};
+postPack();assert(downloadCount===1&&pack.length===7&&pack[0][1].includes(l.partner)&&!pack.slice(1,6).some(x=>x[1].includes(l.partner))&&!JSON.stringify(pack).includes(M.privateNote),'post files');
+M.drafts[M.channel]=story();l.share=false;$('packSource').value='edited';postPack();assert(downloadCount===1&&unknownDraftURL(M.drafts[M.channel]),'draft no longer public');
+return [pack.length]
+`);
+});

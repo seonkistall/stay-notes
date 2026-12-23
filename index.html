@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Stay Notes 2.1 · 숙소 투어 편집실</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Stay Notes 3.0 · 숙소 투어 편집실</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#183735;font:15px/1.52 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}button,input,select,textarea,a{font:inherit;color:inherit;max-width:100%}button,a,.upload,summary{cursor:pointer}button,a,.upload{display:inline-flex;justify-content:center;align-items:center;border:1px solid #cbd6d2;padding:9px 14px;min-height:42px;border-radius:10px;background:white;text-decoration:none;font-weight:550;line-height:1.24}button:hover,a:hover,.upload:hover{border-color:#287067}button:disabled{opacity:.45;cursor:default}button.main,a.main,.upload.main{background:#11594f;color:white;border-color:#11594f}input,select,textarea{display:block;border:1px solid #cbd6d2;border-radius:8px;background:#fff;width:100%;padding:10px;margin-top:5px;min-height:43px;font-weight:400}textarea{resize:vertical;line-height:1.6}input[type=checkbox]{display:inline;width:auto;margin:0 5px 0 0;min-height:0;accent-color:#16665c}input[type=range]{min-height:30px;accent-color:#247968;margin:0;padding:0}label{display:block;font-size:14px;font-weight:580;margin:12px 0}button:focus-visible,a:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #dda756;outline-offset:2px}
 [hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.8px;margin-bottom:6px}h3{font-size:16px;margin:14px 0 4px}p{font-size:14px;color:#526b67}small,.small{font-size:12px;line-height:1.5;color:#516762}header{border-bottom:1px solid #d8dfda;background:#fffefb}header>div,main{max-width:1400px;margin:auto;padding:16px 3vw}.row,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}h1{font:italic 28px Georgia,serif}h1 span{font:500 13px system-ui;letter-spacing:0;color:#5b716d;margin-left:10px}main{display:grid;grid-template-columns:minmax(370px, .93fr) minmax(400px,1.2fr);gap:26px;padding-block:24px}article,aside{min-width:0}aside{position:sticky;top:12px;align-self:start}nav{gap:0;background:#e4e9e5;border-radius:12px;padding:4px;margin-bottom:14px}nav button{flex:1 0 auto;background:none;border:none;color:#4a615b;font-size:14px;padding:10px 6px;font-weight:600}nav button.on,button.on{background:#fff;color:#0b5146;box-shadow:0 1px 5px #18373522}button.on{outline:2px solid #20685f;outline-offset:-2px}section,.sheet{padding:clamp(16px,2vw,27px);background:#fffefa;border-radius:17px;border:1px solid #dbe1da}hr{border:0;border-top:1px solid #dde2dc;margin:18px 0}summary{font-weight:600;padding:9px 0}details{border-bottom:1px solid #e1e5df;padding:3px 0}details:last-child{border:none}summary small{margin-left:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}.flex{flex:1;min-width:110px}.under{margin-top:12px}.meta{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;color:#42736b;margin:2px 0 8px}.warn{color:#954215}#toast{padding:9px 0;min-height:38px;font-size:14px}#drop{border:1.5px dashed #7daba3;border-radius:14px;background:#eef7f2;text-align:center;padding:18px 10px;margin:10px 0}#drop.drag{background:#dcece4;border-color:#105549}#drop label{margin:9px 0}#strip,#roomNav{display:flex;gap:8px;overflow:auto;overscroll-behavior-x:contain;padding:5px 2px}#strip button{position:relative;flex:0 0 88px;max-width:96px;height:78px;padding:0;overflow:hidden;border:0;background:#102e2e;color:white}#strip button.on{outline-offset:2px}#strip img{object-fit:cover;width:100%;height:100%}#strip span{position:absolute;left:3px;bottom:3px;background:#0a1c20dc;padding:2px 6px;border-radius:6px;font-size:11px}#roomNav button{flex:none;font-size:13px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;display:block}#viewer{display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;border-radius:16px;position:relative;background:#0c2426;color:#fdfbf1;aspect-ratio:1.45;max-height:65vh}#viewer.tall{aspect-ratio:auto;height:min(60vh,700px);background:#162f31}#viewer canvas{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}#viewer.tall canvas{width:auto;max-width:100%;aspect-ratio:9/16}#viewer.tall{aspect-ratio:auto!important}#viewer:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0}#viewer:fullscreen canvas{width:100%;height:100%;object-fit:contain}#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;padding:16px;background:radial-gradient(ellipse at 50% 115%,#2e615d,#112e32 75%)}#empty strong{font-size:20px}#empty p{color:#d1dfd9}#empty svg{margin:auto}#empty button{margin:auto}#hud{position:absolute;bottom:0;left:0;width:100%;padding:42px 20px 16px;background:linear-gradient(transparent,#081617d9);pointer-events:none}#hud b{display:block;font-size:clamp(16px,1.5vw,25px);overflow-wrap:anywhere}#hud span{font-size:13px;overflow-wrap:anywhere}#toolrow{margin:12px 0}#toolrow button{font-size:13px;padding:8px 12px}#rawNotes p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}#status,#assetMsg,#urlMsg,#foot{overflow-wrap:anywhere}.entries{display:flex;flex-wrap:wrap;gap:6px}.entries>*{flex:1}#clock{font-variant-numeric:tabular-nums;color:#3a635e;font-size:13px}#scrub{flex:1;min-width:100px}#compare{position:absolute;inset:0;pointer-events:none}#divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #0005}#divider:after{content:'↔';position:absolute;top:45%;background:#fff;color:#14403e;font-size:22px;border-radius:50%;width:40px;line-height:40px;left:-19px;text-align:center}#viewer.compare canvas{cursor:ew-resize}#compare span{position:absolute;top:12px;max-width:43%;padding:5px 9px;background:#091b21c7;font-size:13px;border-radius:8px}#compareA{left:10px}#compareB{right:10px}#publicLinks a{font-size:14px;min-height:36px}#result{display:block;max-height:50vh;width:100%;background:#101819;border-radius:12px}#output{min-height:300px}#status{font-size:13px;min-height:22px;margin:9px 0}#foot{margin-top:14px;font-size:12px;color:#58716a}.public article,.public .private{display:none!important}.public main{display:block;max-width:1060px}.public aside{position:static}.public #viewer{aspect-ratio:1.68;max-height:74vh}.public #hud b{font-size:23px}.public #foot{font-size:14px}dialog{border:1px solid #bbb;border-radius:15px;max-width:95vw}#busy{position:fixed;z-index:99;inset:0;display:grid;place-content:center;background:#031f23c2;color:#fff;gap:12px;text-align:center;padding:20px}#busy button{color:#133c39}progress{accent-color:#bde0ce;width:260px;max-width:100%}
 @media(max-width:865px){main{max-width:680px;display:flex;flex-direction:column;gap:15px}aside{position:static;width:100%}article{order:1}#viewer{max-height:46vh}#viewer.tall{height:47vh}#toolrow{margin:5px 0}.public #viewer{aspect-ratio:1.1}.public #hud b{font-size:18px}#hud{padding:38px 13px 12px}.public main{display:block}header>div,main{padding:12px}.private #status{margin:4px 0}}
@@ -19,8 +19,8 @@
 #pageInput{font-size:15px}#modeChange{font-size:13px}#modeLine{color:#176252;font-weight:600;font-size:13px}
 @media(max-width:650px){#routes{grid-template-columns:1fr;gap:12px}#routes button{gap:7px}#routes svg{margin:0;width:25px;height:25px}#routes b{padding-top:4px}#welcome{margin:22px auto}}
 @media(max-width:865px){body.pick article{order:-1}body.pick aside{position:static}}
-#matchCard{border-block:1px solid #c2d6ce;margin:14px 0;padding:4px 0 13px}#fileCount,#bridgeTip{font-size:13px}#matchStatus{font-size:14px;color:#855520;overflow-wrap:anywhere}#browserGrid span{white-space:normal}#preflight{font-size:14px;font-weight:560;color:#24534b;margin:14px 0 7px}#strip button.over{outline:3px solid #d89e42;outline-offset:-3px}#strip button img{pointer-events:none}#restoreTools{padding-block:0 10px}#restoreTools button{min-height:33px;padding:6px 10px;font-size:13px}#savedMessage{flex:1 1 175px}#savedConfirm{background:#e5f4e9}#preflight{overflow-wrap:anywhere}</style></head><body>
-<header><div class="row spread"><h1>Stay Notes 2.1 <span id="headerLabel">숙소 투어 편집실</span></h1><div class="row private"><button hidden id="modeChange">시작 방식 변경</button><button id="fresh">빈 양식 저장</button><button id="openProject">불러오기</button><input hidden type="file" accept=".json,.html,.htm,application/json,text/html" id="projectFile"><button class="main" id="saveProject">프로젝트 저장</button></div></div><div id="restoreTools" class="row private" hidden><button id="savePortable">편집용 HTML 저장</button><button id="privateBackup">백업 ZIP 받기</button><button id="undo" disabled>↶ 실행 취소</button><button id="redo" disabled>↷ 다시 실행</button><button id="autoFile" hidden>자동 저장 연결</button><small id="savedMessage" role="status"></small><button id="savedConfirm" hidden>파일 확인 완료</button></div></header>
+#matchCard{border-block:1px solid #c2d6ce;margin:14px 0;padding:4px 0 13px}#fileCount,#bridgeTip{font-size:13px}#matchStatus{font-size:14px;color:#855520;overflow-wrap:anywhere}#browserGrid span{white-space:normal}#preflight{font-size:14px;font-weight:560;color:#24534b;margin:14px 0 7px}#strip button.over{outline:3px solid #d89e42;outline-offset:-3px}#strip button img{pointer-events:none}#restoreTools{padding-block:0 10px}#restoreTools button{min-height:33px;padding:6px 10px;font-size:13px}#savedMessage{flex:1 1 175px}#savedConfirm{background:#e5f4e9}#preflight{overflow-wrap:anywhere}#storyboard{background:#eef3ef;border-radius:13px;padding:15px;margin:12px 0}#storyboard h3{margin:0}#filmstrip{position:relative;display:flex;gap:7px;overflow:auto;scroll-snap-type:x proximity;padding:11px 3px 13px;margin-bottom:5px;scrollbar-width:thin}#filmstrip button{scroll-snap-align:start;flex:0 0 94px;display:grid;grid-template-rows:67px auto auto;position:relative;padding:3px 3px 6px;gap:4px;line-height:1.3;justify-items:center}#filmstrip img{object-fit:cover;width:86px;height:67px;border-radius:7px}#filmstrip span{font-size:12px;max-width:84px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#filmstrip b{position:absolute;top:8px;left:8px;background:#123934e6;color:white;font-size:11px;padding:2px 7px;border-radius:5px}#filmstrip small{font-variant-numeric:tabular-nums}#cutTitle{overflow-wrap:anywhere}#storyboard button{font-size:13px}#cutNote{font-size:13px}#cutPanel .two{gap:12px}#cutPanel label{margin:5px 0 9px}#cutPanel input{margin-bottom:12px}#timing{font-variant-numeric:tabular-nums}#storyboard button[aria-pressed=true]{outline:2px solid #126b5d;outline-offset:-2px}#cutPanel button[aria-pressed=true]{color:#11594f;background:#dcf3e6}</style></head><body>
+<header><div class="row spread"><h1>Stay Notes 3.0 <span id="headerLabel">숙소 투어 편집실</span></h1><div class="row private"><button hidden id="modeChange">시작 방식 변경</button><button id="fresh">빈 양식 저장</button><button id="openProject">불러오기</button><input hidden type="file" accept=".json,.html,.htm,application/json,text/html" id="projectFile"><button class="main" id="saveProject">프로젝트 저장</button></div></div><div id="restoreTools" class="row private" hidden><button id="savePortable">편집용 HTML 저장</button><button id="privateBackup">백업 ZIP 받기</button><button id="undo" disabled>↶ 실행 취소</button><button id="redo" disabled>↷ 다시 실행</button><button id="autoFile" hidden>자동 저장 연결</button><small id="savedMessage" role="status"></small><button id="savedConfirm" hidden>파일 확인 완료</button></div></header>
 <div id="welcome" hidden>
 <div class="meta">Stay Notes &nbsp; / &nbsp; Room tour</div>
 <h2>어떤 사진으로 영상을 만들까요?</h2>
@@ -79,14 +79,26 @@
 </section>
 <section hidden id="p2"><div class="meta">03 &nbsp; / &nbsp; Film</div><h2>투어와 세로 영상</h2>
 <label>내보낼 범위<select id="scope"></select></label>
-<div class="two"><label>길이<select id="seconds"><option value="0">자동 · 장당 4초, 최대 60초</option><option>15</option><option>30</option><option>45</option><option>60</option></select></label>
+<div id="storyboard">
+<div class="row spread"><h3>장면 편집</h3><small id="timing"></small></div>
+<div id="filmstrip" aria-label="영상 순서"></div>
+<div id="cutPanel">
+<div class="row spread"><strong id="cutTitle"></strong><button id="cutEdit">구도 조절</button></div>
+<div class="two"><label>동선<select id="scene"></select></label><label>장면 길이<select id="hold"></select></label></div>
+<label>자막<input id="cutCaption" maxlength="120" placeholder="이 장면에서 보이는 특징"></label>
+<div class="row"><button id="cutBefore">← 앞으로</button><button id="cutAfter">뒤로 →</button><button id="coverPick" aria-pressed="false">표지로 지정</button></div>
+<div class="row under"><button id="sortScenes">동선대로 정렬</button><button id="playHere">여기부터 재생</button></div>
+<p id="cutNote" class="under" role="status"></p>
+<details><summary>동선과 시간 설정 방법</summary><p>사진마다 동선을 고른 뒤 정렬하면 각 묶음 안에서 입구부터 전망까지 순서대로 배치합니다. 동선이 없는 사진은 뒤로 갑니다. 시간은 장면마다 1~12초로 지정하세요. 전체 길이를 지정하거나 자동 길이가 60초를 넘으면 선택한 비율대로 조정합니다. 표지는 묶음마다 한 장을 고를 수 있습니다.</p></details>
+</div></div>
+<div class="two"><label>전체 길이<select id="seconds"><option value="0">자동 · 장면별 시간 합계, 최대 60초</option><option>15</option><option>30</option><option>45</option><option>60</option></select></label>
 <label>자막 위치<select id="placement"><option value="low">화면 하단</option><option value="top">화면 상단</option></select></label></div>
 <div class="row"><label><input type="checkbox" id="music">배경음악</label><label><input type="checkbox" id="subs">사진 설명</label><label><input type="checkbox" id="guides">여백 가이드</label></div>
 <p>가이드는 예상 여백이며 영상에 포함되지 않아요. 제휴 표시는 글·제휴 탭에서 설정하세요.</p>
 <div id="preflight" role="status"></div><button id="goMissing" hidden>미확인 사진으로 이동</button><div class="row under"><button id="render" class="main">세로 영상 만들기</button><button id="tourExport">감상용 투어 저장</button></div><p id="exportInfo" class="under"></p>
 <video id="result" hidden controls playsinline></video><div class="row under"><a class="main" id="videoLink" hidden>영상 저장</a><button id="srt">자막 SRT</button><button id="poster">표지 JPG</button></div>
 <details id="batchPanel" class="under"><summary>객실별 숏츠 한 번에 저장</summary>
-<p>아래에서 고른 묶음마다 세로 영상과 첫 장면 표지, SRT 자막을 따로 만듭니다. 설정한 길이는 영상 한 편에 적용됩니다. 공용 공간과 미분류 사진은 목록에서 점검하세요.</p>
+<p>아래에서 고른 묶음마다 세로 영상과 지정한 표지, SRT 자막을 따로 만듭니다. 설정한 길이는 영상 한 편에 적용됩니다. 공용 공간과 미분류 사진은 목록에서 점검하세요.</p>
 <div class="row"><button id="batchAll">모두 선택</button><button id="batchNone">선택 해제</button></div>
 <div id="batchList" class="under"></div>
 <p id="batchEstimate" role="status"></p>
@@ -102,7 +114,11 @@
 <div id="reviewLabel"><details><summary>플랫폼별 자료 메모 · 비공개</summary><p>숙소 탭의 각 플랫폼에 적은 메모입니다. 여러 곳에서 반복된 점을 확인한 뒤 아래에 직접 요약하세요.</p><div id="rawNotes"></div></details><label>후기에서 반복된 내용<textarea id="reviews" rows="3" placeholder="이름과 원문을 제외하고 내 말로 요약"></textarea></label></div>
 <label>예약 전 참고할 점<textarea id="tip" rows="2"></textarea></label><label>비공개 메모 · 글과 감상용 파일에서 제외<textarea id="privateNote" rows="2" placeholder="확인 날짜, 출처, 이용 허가 범위 등"></textarea></label>
 <label>게시 형식<select id="channel"><option>네이버 블로그</option><option>Instagram 릴스</option><option>Threads</option><option>YouTube Shorts</option><option>네이버 클립</option><option>TikTok</option></select></label>
-<div class="row"><button id="generate" class="main">초안 만들기</button><button id="copyText">복사</button><button id="exportText">TXT 저장</button></div><label>채널별 편집 원고<textarea id="output"></textarea></label><div class="row spread"><small id="length"></small><button id="copyLinks">공개 링크만 복사</button></div><p id="writing" role="status"></p></section>
+<div class="row"><button id="generate" class="main">초안 만들기</button><button id="copyText">복사</button><button id="exportText">TXT 저장</button></div><label>채널별 편집 원고<textarea id="output"></textarea></label><div class="row spread"><small id="length"></small><button id="copyLinks">공개 링크만 복사</button></div><p id="writing" role="status"></p><hr>
+<h3>채널별 원고 모아 받기</h3>
+<label>ZIP에 넣을 원고<select id="packSource"><option value="fresh">6개 채널 새 초안 · 편집본 유지</option><option value="edited">직접 작성하거나 저장한 채널만</option></select></label>
+<p>새 초안에서는 네이버 블로그에만 공개 링크를 붙입니다. 다른 채널은 계약에서 허용된 곳에만 별도 링크 파일을 사용하세요. 직접 작성한 문구는 그대로 들어갑니다.</p>
+<p class="under" id="linkReport" role="status"></p><button class="main under" id="postPack">원고 ZIP 받기</button></section>
 <div id="toast" role="status">파일은 기기 안에서 처리됩니다. 닫기 전에 사진을 포함한 프로젝트를 저장하세요.</div></article>
 <aside><div class="row spread" id="modes"><div class="row"><button id="wide" class="on">둘러보기</button><button id="vertical">9:16</button><button id="pair">사진 비교</button></div><button id="full">전체 화면</button></div>
 <div id="viewer" class="under"><canvas id="canvas" width="1440" height="992" tabindex="0" aria-label="사진을 드래그하거나 휠로 확대할 수 있는 투어"></canvas>
@@ -122,26 +138,43 @@ const original='<!doctype html>'+document.documentElement.outerHTML;
 
 const $=id=>document.getElementById(id),platforms=['Trip.com','Agoda','Booking.com','Airbnb'],origins=['mine','hotel',...platforms,'other'],hosts=[['trip.com'],['agoda.com','agoda.cn'],['booking.com','bstatic.com'],['airbnb.com','airbnb.co.kr','airbnb.co.uk','airbnb.co.jp','airbnb.ca','airbnb.com.au','airbnb.fr','airbnb.de','airbnb.es','airbnb.it','airbnb.com.tw','airbnb.co.nz','airbnb.mx','airbnb.com.br','airbnb.com.sg','airbnb.com.hk','abnb.me']];
 const W=1080,H=1920,C=$('canvas'),X=C.getContext('2d',{alpha:false}),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=v=>(v=clamp(v),v*v*v*(10+v*(6*v-15)));
+const sceneTypes=['','입구','객실 전경','거실','주방','침실','침대 옆','업무 공간','욕실','테라스','전망','기타'];
+function hold(p){return Number.isInteger(p.hold)&&p.hold>=1&&p.hold<=12?p.hold:4}
+function filmLength(photos){return photos.length?(Number(M.seconds)||Math.min(60,photos.reduce((sum,p)=>sum+hold(p),0))):0}
+function schedule(){
+ const total=seq.reduce((sum,s)=>sum+hold(s.p),0);
+ T=filmLength(seq.map(s=>s.p));step=T/Math.max(1,seq.length);
+ let units=0;
+ for(const s of seq){
+ s.start=T*units/total;units+=hold(s.p);s.end=T*units/total;s.length=s.end-s.start;s.mid=(s.start+s.end)/2
+ }
+}
+function idx(at){
+ if(!seq.length)return 0;
+ let lo=0,hi=seq.length-1;
+ while(lo<hi){const mid=(lo+hi)>>1;if(at>=seq[mid].end)lo=mid+1;else hi=mid}
+ return lo
+}
 const titleFields=['hotel','city','type','basis','month','ad','sponsor','lead','myNote','reviews','tip','privateNote','seconds','placement','music','subs','channel'];
 const blankRoom=()=>({name:'',info:'',photos:[]});
 function blank(){return {schema:'stay-notes-1',route:'',platform:-1,hotel:'',city:'',type:'room',basis:'review',month:'',ad:'none',sponsor:'',lead:'',myNote:'',reviews:'',tip:'',privateNote:'',seconds:'0',placement:'low',music:false,subs:true,channel:'네이버 블로그',groups:[blankRoom()],links:platforms.map(()=>({url:'',partner:'',note:'',share:false})),drafts:{}}}
 function parseUrl(t){try{if(!/^https?:\/\/[^\\/]/i.test(t)||t.includes('\\'))return null;const u=new URL(t);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password&&u.hostname&&!/[\u0000-\u0020]/.test(t)?u:null}catch{return null}}
 function detect(t){let u=parseUrl(t);if(!u)return -1;const h=u.hostname.toLowerCase().replace(/\.$/,'');return hosts.findIndex(d=>d.some(v=>h===v||h.endsWith('.'+v)))}
 function isSafe(t){return !!parseUrl(t)&&parseUrl(t).protocol==='https:'}
-function shortText(x,max=30000){return typeof x==='string'?x.slice(0,max):''}
+function shortText(x,max=Number.MAX_SAFE_INTEGER){return typeof x==='string'?x.slice(0,max):''}
 function vec(v){return v&&['x','y','z'].every(k=>Number.isFinite(v[k]))?{x:clamp(v.x),y:clamp(v.y),z:clamp(v.z,1,3.8)}:null}
 function normalize(input){
  if(!input||input.schema!=='stay-notes-1'||!Array.isArray(input.groups)||!input.groups.length)throw Error('Stay Notes 프로젝트 파일을 선택하세요.');
  const m=blank();m.exportGroup=input.exportGroup===-2?-2:Number.isInteger(input.exportGroup)&&input.exportGroup>=0?(input.exportGroup<input.groups.length?input.exportGroup:-2):-1;for(const k of titleFields){if(typeof input[k]===typeof m[k])m[k]=typeof m[k]==='string'?shortText(input[k]):input[k]}
  for(let k of ['seconds','type','ad','basis','channel','placement'])if(![...$(k).options].some(o=>o.value===m[k]))m[k]=blank()[k];
- m.links=m.links.map((p,i)=>{let r=input.links?.[i];return {url:shortText(r?.url,8192),partner:shortText(r?.partner,8192),note:shortText(r?.note),share:r?.share===true}});
+ m.links=m.links.map((p,i)=>{let r=input.links?.[i];return {url:shortText(r?.url),partner:shortText(r?.partner),note:shortText(r?.note),share:r?.share===true}});
  m.route=['official','own'].includes(input.route)?input.route:(['visit','mix'].includes(m.basis)?'own':'official');
  m.platform=Number.isInteger(input.platform)&&platforms[input.platform]&&detect(m.links[input.platform].url)===input.platform?input.platform:m.links.findIndex((q,i)=>detect(q.url)===i);
- m.groups=input.groups.map(g=>({name:shortText(g.name,75),info:shortText(g.info,150),photos:g.photos.map(p=>{
+ m.groups=input.groups.map(g=>({batch:typeof g.batch==='boolean'?g.batch:undefined,name:shortText(g.name,75),info:shortText(g.info,150),photos:g.photos.map(p=>{
  if(typeof p.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(p.data))throw Error('사진 데이터가 올바르지 않아요.');
- return {motion:['in','out','left','right','fit','still'].includes(p.motion)?p.motion:'auto',data:p.data,caption:shortText(p.caption,120),origin:origins.includes(p.origin)?p.origin:'other',credit:shortText(p.credit,100),ok:p.ok===true,from:vec(p.from),to:vec(p.to)}
+ return {hold:hold(p),cover:p.cover===true,scene:sceneTypes.includes(p.scene)?p.scene:'',motion:['in','out','left','right','fit','still'].includes(p.motion)?p.motion:'auto',data:p.data,caption:shortText(p.caption,120),origin:origins.includes(p.origin)?p.origin:'other',credit:shortText(p.credit,100),ok:p.ok===true,from:vec(p.from),to:vec(p.to)}
  })}));
- for(let c of $('channel').options)if(typeof input.drafts?.[c.value]==='string')m.drafts[c.value]=shortText(input.drafts[c.value],200000);
+ for(let c of $('channel').options)if(typeof input.drafts?.[c.value]==='string')m.drafts[c.value]=shortText(input.drafts[c.value]);
  return m
 }
 let exportRoom=null;
@@ -164,18 +197,61 @@ function affiliation(){return ['affiliate','both'].includes(M.ad)}
 function notice(){
  return {none:'',affiliate:'광고 · 제휴 링크로 예약하면 수수료를 받습니다.',sponsor:'광고 · 숙박 지원을 받았습니다.',both:'광고 · 숙박 지원 및 제휴 예약 수수료를 받습니다.'}[M.ad]||''
 }
+function linkIssue(l,i){
+ const paid=affiliation()&&!!l.partner,url=paid?l.partner:l.url;
+ if(!url)return '링크가 비어 있습니다.';
+ if(!isSafe(url))return 'HTTPS 주소를 확인하세요.';
+ const platform=detect(url);
+ if(platform>=0&&platform!==i)return '플랫폼이 다른 링크는 공개에서 제외합니다.';
+ if(paid&&l.url){
+ const a=pageKey(l.url),b=pageKey(url);
+ if(a&&b&&!a.startsWith('short:')&&a.split(':')[0]===b.split(':')[0]&&a!==b)return '숙소가 다른 제휴 링크는 공개에서 제외합니다.'
+ }
+ return ''
+}
 function refs(){return M.links.flatMap((l,i)=>{
- if(!l.share)return [];
- let url=affiliation()&&l.partner?l.partner:l.url;
- if(url===l.url&&detect(url)>=0&&detect(url)!==i)return [];
- return isSafe(url)?[{url,brand:platforms[i],paid:affiliation()&&!!l.partner}]:[]
+ if(!l.share||linkIssue(l,i))return [];
+ let paid=affiliation()&&!!l.partner;
+ return [{url:paid?l.partner:l.url,brand:platforms[i],paid}]
 })}
+function linkCheck(){
+ const warnings=[];
+ M.links.forEach((l,i)=>{
+ if(!l.share)return;
+ const issue=linkIssue(l,i),url=affiliation()&&l.partner?l.partner:l.url;
+ if(issue)warnings.push(platforms[i]+' · '+issue);
+ else if(!pageKey(url)||pageKey(url).startsWith('short:'))warnings.push(platforms[i]+' · 추적 또는 단축 주소의 최종 숙소를 직접 확인하세요.')
+ });
+ if(affiliation()&&!refs().some(l=>l.paid))warnings.push('공개할 제휴 링크가 없습니다. 숙소 탭에서 발급된 링크와 공개 설정을 확인하세요.');
+ $('linkReport').textContent=warnings.join(' / ')||'공개 링크 '+refs().length+'개 · 원고 파일은 게시 전에 도착지와 표시 문구를 확인하세요.'
+}
+function unknownDraftURL(text){
+ const approved=new Set(refs().map(l=>l.url));
+ return (text.match(/https?:\/\/[^\s<>"']+/gi)||[]).some(url=>!approved.has(url))
+}
+function postPack(){
+ if(!M.hotel.trim())return say('숙소 이름을 먼저 입력하세요.');
+ if(M.links.some((l,i)=>l.share&&linkIssue(l,i)))return say('공개할 링크의 오류를 먼저 수정하세요.');
+ const source=$('packSource').value,entries=[];
+ for(const {value:channel} of $('channel').options){
+ const draft=source==='edited'?M.drafts[channel]:story(channel);
+ if(!draft?.trim())continue;
+ if(notice()&&!draft.trimStart().startsWith(notice()))return say(channel+'의 첫 줄에 현재 제휴·지원 문구를 넣어 주세요.');
+ if(source==='edited'&&unknownDraftURL(draft))return say(channel+'에 공개 목록과 다른 주소가 있습니다. 주소를 확인한 뒤 저장하세요.');
+ entries.push([channel+'.txt','\ufeff'+draft])
+ }
+ if(!entries.length)return say('저장한 원고가 없습니다. 초안을 만들거나 새로운 초안 묶음을 선택하세요.');
+ const address=publicAddresses();
+ if(address)entries.push(['공개 링크.txt','\ufeff'+[notice(),address].filter(Boolean).join('\n')]);
+ try{download(archiveFiles(entries),'application/zip',fileName()+'-posts.zip');say('원고와 공개 링크를 포함한 파일 '+entries.length+'개를 묶었습니다.')}
+ catch(e){say(e.message)}
+}
 function creds(p){return p.credit.trim()||(p.origin==='mine'?'직접 촬영':p.origin==='hotel'?'숙소 제공':p.origin==='other'?'제공 사진':p.origin)}
 function auth(){return seq.some(s=>!s.p.ok)}
 function selected(){if(scope===-2)return [];return M.groups.map((g,i)=>({g,i})).filter(({i})=>scope<0||i===scope)}
 function publicModel(){
  const r=blank();for(let k of ['hotel','city','type','seconds','ad','placement','subs'])r[k]=M[k];
- r.groups=selected().filter(({g})=>g.photos.length).map(({g,i})=>({...g,name:label(i)}));r.viewer=true;
+ r.groups=selected().filter(({g})=>g.photos.length).map(({g,i})=>({name:label(i),info:g.info,photos:g.photos}));r.viewer=true;
  for(let q of refs()){let l=r.links[platforms.indexOf(q.brand)];l.share=true;l[q.paid?'partner':'url']=q.url}return r
 }
 function markDirty(){
@@ -185,7 +261,7 @@ function markDirty(){
 }
 function invalidate(){resetBatch();if(filmURL){$('result').pause();$('result').removeAttribute('src');$('result').load();URL.revokeObjectURL(filmURL);filmURL=''}$('videoLink').hidden=$('result').hidden=true}
 function checkPublish(){if(!M.hotel.trim())throw Error('숙소 이름을 입력하세요.');if(!seq.length)throw Error('사진을 먼저 추가하세요.');if(auth())throw Error('선택한 사진 중 사용 허가가 미확인인 사진이 있습니다. 사진 탭에서 확인하세요.');}
-function toggleBusy(msg){locked=!!msg;if(!locked)roomChecklist();cancelled=false;$('busy').hidden=!locked;$('busyLabel').textContent=msg||'';$('progress').value=0;document.querySelector('main').inert=locked;document.querySelector('header').inert=locked}
+function toggleBusy(msg){locked=!!msg;if(!locked){roomChecklist();printStrip()}cancelled=false;$('busy').hidden=!locked;$('busyLabel').textContent=msg||'';$('progress').value=0;document.querySelector('main').inert=locked;document.querySelector('header').inert=locked}
 async function job(msg,fn){if(locked)return;stop();toggleBusy(msg);try{await fn()}catch(e){err(e);$('exportInfo').textContent=e.message}finally{toggleBusy('')}}
 function verify(){if(cancelled)throw Error('작업을 취소했습니다.')}
 function showNotes(){
@@ -205,7 +281,7 @@ function linkFields(){
  const section=el('details',''),sm=el('summary',platforms[i]),badge=el('small','');sm.append(badge);section.append(sm);section.id='net'+i;
  const note=el('p','');function sync(){
  badge.textContent=l.share?'공개 선택':l.url||l.partner?'비공개 보관':'';
- note.textContent=l.url&&!isSafe(l.url)?'공개용은 HTTPS 주소만 사용됩니다.':l.url&&detect(l.url)>=0&&detect(l.url)!==i?'다른 플랫폼의 주소라 일반 링크 공개에서 제외됩니다.':l.url&&detect(l.url)===-1?'자동 분류되지 않은 도메인입니다. 공개 전에 목적지를 확인하세요.':l.partner&&!isSafe(l.partner)?'제휴 주소는 HTTPS를 사용하세요.':l.partner&&!affiliation()?'제휴 표시를 켜야 제휴 주소가 사용됩니다.':'단축 링크의 도착지와 예약 조건을 확인하세요.'
+ note.textContent=l.share&&linkIssue(l,i)?linkIssue(l,i):l.url&&!isSafe(l.url)?'공개용은 HTTPS 주소만 사용됩니다.':l.url&&detect(l.url)>=0&&detect(l.url)!==i?'다른 플랫폼의 주소라 일반 링크 공개에서 제외됩니다.':l.url&&detect(l.url)===-1?'자동 분류되지 않은 도메인입니다. 공개 전에 목적지를 확인하세요.':l.partner&&!isSafe(l.partner)?'제휴 주소는 HTTPS를 사용하세요.':l.partner&&!affiliation()?'제휴 표시를 켜야 제휴 주소가 사용됩니다.':'단축 링크의 도착지와 예약 조건을 확인하세요.'
  }
  for(let [k,txt] of [['url','일반 숙소 주소'],['partner','승인된 제휴 링크 · 선택'],['share','글과 감상용 투어에 공개']]){
  let lb=el('label',k==='share'?'':txt),a=el('input','');a.type=k==='share'?'checkbox':'url';a.id='n'+i+k;
@@ -223,6 +299,7 @@ function linkFields(){
  memo.oninput=()=>{l.note=memo.value;markDirty();showNotes()};opt.append(memo);section.append(note,opt);$('networks').append(section);sync()
  })}
 function publicLinks(){
+ if(!pub)linkCheck();
  let root=$('publicLinks');root.replaceChildren();for(let q of refs()){
  let a=el('a',q.brand+(q.paid?' · 제휴 링크':' · 숙소 보기'));a.href=q.url;a.rel='noopener noreferrer sponsored';a.target='_blank';root.append(a)
  }
@@ -731,7 +808,7 @@ function checkReady(){
 }
 function syncScope(){
  if(!locked)roomChecklist();
- seq=selected().flatMap(({g,i})=>g.photos.map((p,n)=>({g:i,n,p})));T=seq.length?(Number(M.seconds)||Math.min(60,seq.length*4)):0;step=T/Math.max(1,seq.length);
+ seq=selected().flatMap(({g,i})=>g.photos.map((p,n)=>({g:i,n,p})));schedule();printStrip();
  checkReady();$('toVideo').hidden=!seq.length;$('scrub').max=T;$('empty').hidden=!!seq.length;
  for(let id of ['play','rewind','prev','next','zoomIn','zoomOut','fit','scrub','poster','srt','tourExport','render'])$(id).disabled=!seq.length;
  $('pair').disabled=seq.length<2;
@@ -739,12 +816,12 @@ function syncScope(){
  let names=seq.map((s,i)=>[i,label(s.g)+' · '+(s.n+1)]);
  let first=Math.max(0,seq.findIndex(s=>s.p===shot())),second=seq.findIndex(s=>s.g!==seq[first]?.g);
  options($('first'),names,first);options($('second'),names,second>=0?second:(first+1)%Math.max(1,seq.length));
- $('exportInfo').textContent=seq.length?seq.length+'장 · '+T+'초 · 1080 × 1920'+(auth()?' · 사용 범위 미확인 사진 있음':'')+(step<1?' · 사진 수를 줄이거나 묶음별로 저장해 보세요.':''):'사진을 추가하세요.'
+ $('exportInfo').textContent=seq.length?seq.length+'장 · '+T+'초 · 1080 × 1920'+(auth()?' · 사용 범위 미확인 사진 있음':'')+(seq.some(s=>s.length<1)?' · 사진 수를 줄이거나 묶음별로 저장해 보세요.':''):'사진을 추가하세요.'
 }
 function refresh(){
  stop();currentFields();gallery();syncScope();setView(view);align()
 }
-function align(){cued=true;$('fit').textContent='사진 전체';let i=seq.findIndex(s=>s.p===shot());t=i>=0?(i+.5)*step:0;manual=null;whole=false;draw()}
+function align(){cued=true;$('fit').textContent='사진 전체';let i=seq.findIndex(s=>s.p===shot());t=i>=0?seq[i].mid:0;manual=null;whole=false;draw()}
 function selectPic(g,n){stop();gi=g;pi=n;if(view==='compare')setView('wide');currentFields();gallery();align()}
 function tabTo(n){
  stop();tab=n;document.body.classList.toggle('pick',!pub&&(n===1||n===0));
@@ -752,13 +829,71 @@ function tabTo(n){
  if(M.route==='official'&&M.platform<0){let first=M.links.findIndex((l,i)=>detect(l.url)===i);if(first>=0){M.platform=first;panel('official')}}
  }document.querySelectorAll('[data-tab]').forEach((b,i)=>{b.classList.toggle('on',i===n);$('p'+i).hidden=i!==n});
  if(n!==2&&scope!==-1){scope=-1;invalidate();refresh()}
- if(n===2){roomChecklist();let position=roomPosition();if(position!==scope){scope=position;if(scope>=0){gi=scope;pi=0}refresh()}setView('tall');jump(0);checkReady()}
+ if(n===2){roomChecklist();printStrip();let position=roomPosition();if(position!==scope){scope=position;if(scope>=0){gi=scope;pi=0}refresh()}setView('tall');jump(0);checkReady()}
+ if(n===3)linkCheck();
  if(n===1&&view==='compare')setView('wide');
  if(n===1&&shot())align()
 }
 function update(){markDirty();refresh()}
 function swap(a,i,j){if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+let thumbFocus=-1;
+function secondsLabel(value){return Number(value.toFixed(2))+'초'}
+function printStrip(){
+ if(pub||locked)return;
+ thumbFocus=-1;
+ $('storyboard').hidden=!seq.length;
+ $('timing').textContent=seq.length+'장 · '+T+'초';
+ const cards=seq.map((s,i)=>{
+ const button=el('button',''),img=el('img','');
+ img.alt='';img.loading='lazy';img.src=s.p.data;
+ button.append(img,el('b',(i+1)+(s.p.cover?' ★':'')),el('span',s.p.scene||label(s.g)),el('small',secondsLabel(s.length)));
+ button.setAttribute('aria-label',label(s.g)+' '+(i+1)+'번 장면 '+(s.p.scene||'')+' '+secondsLabel(s.length));
+ button.onclick=()=>{selectPic(s.g,s.n);if(view!=='tall')setView('tall');cutFocus(true)};
+ return button
+ });
+ $('filmstrip').replaceChildren(...cards);cutFocus(true)
+}
+function cutFocus(force=false){
+ if(tab!==2||pub||locked||!seq.length)return;
+ const i=idx(t),s=seq[i],p=s.p;if(!force&&i===thumbFocus)return;thumbFocus=i;
+ const strip=$('filmstrip'),buttons=Array.from(strip.children);
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ const b=buttons[i];if(b&&b.offsetWidth){
+ const x=b.offsetLeft-strip.offsetLeft;if(x<strip.scrollLeft||x+b.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=Math.max(0,x-(strip.clientWidth-b.offsetWidth)/2)
+ }
+ $('cutTitle').textContent=label(s.g)+' · '+(s.n+1)+'번째 사진';
+ $('scene').value=p.scene||'';$('hold').value=String(hold(p));$('cutCaption').value=p.caption;
+ $('cutBefore').disabled=!s.n;$('cutAfter').disabled=s.n>=M.groups[s.g].photos.length-1;
+ $('coverPick').setAttribute('aria-pressed',String(!!p.cover));$('coverPick').textContent=p.cover?'표지 선택 해제':'표지로 지정';
+ $('cutNote').textContent=secondsLabel(s.start)+' ~ '+secondsLabel(s.end)+' · 실제 '+secondsLabel(s.length)+(Math.abs(s.length-hold(p))>.005?' · 전체 길이에 맞춰 조정됨':'');
+}
+function editCut(fn){
+ if(!seq.length||locked||pub)return;
+ stop();let s=current(t);gi=s.g;pi=s.n;const p=s.p;
+ if(fn(p,M.groups[s.g])===false)return;
+ pi=group().photos.indexOf(p);score=null;typing=null;markDirty();refresh();printStrip()
+}
+function setupCuts(){
+ options($('scene'),sceneTypes.map((v,i)=>[v,v||'미지정']),'');
+ options($('hold'),Array.from({length:12},(_,i)=>[i+1,(i+1)+'초'+(i===3?' · 기본':'')]),4);
+ $('hold').onchange=()=>editCut(p=>{p.hold=+$('hold').value});
+ $('scene').onchange=()=>editCut(p=>{p.scene=$('scene').value});
+ $('cutCaption').onfocus=()=>{stop();follow()};
+ $('cutCaption').oninput=()=>{const s=current(t);if(!s||pub||locked)return;s.p.caption=$('cutCaption').value;$('caption').value=s.p.caption;markDirty();checkReady();draw()};
+ $('cutEdit').onclick=()=>{const s=current(t);if(!s)return;tabTo(1);selectPic(s.g,s.n);$('movement').focus()};
+ $('playHere').onclick=()=>{if(!seq.length)return;stop();jump(current(t).start);if(view==='compare')setView('tall');play()};
+ $('coverPick').onclick=()=>editCut((p,g)=>{const next=!p.cover;g.photos.forEach(x=>x.cover=false);p.cover=next});
+ for(const [id,delta] of [['cutBefore',-1],['cutAfter',1]])$(id).onclick=()=>editCut((p,g)=>{swap(g.photos,pi,pi+delta)});
+ $('sortScenes').onclick=()=>editCut((p,g)=>{
+ if(!g.photos.some(x=>x.scene)){$('cutNote').textContent='먼저 사진별로 입구, 전경, 전망 등 동선을 지정하세요.';return false}
+ const order=o=>o.scene?sceneTypes.indexOf(o.scene):sceneTypes.length;
+ g.photos.sort((a,b)=>order(a)-order(b))
+ })
+}
+function coverTime(){return (seq.find(s=>s.p.cover)||seq[0]).mid}
+
 function bind(){
+ setupCuts();
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tabTo(+b.dataset.tab));
  $('photoOrigin').innerHTML=$('origin').innerHTML;
  $('start').onclick=$('toPics').onclick=()=>{tabTo(1);$('drop').scrollIntoView({block:'nearest'})};
@@ -775,7 +910,7 @@ function bind(){
  $('transfer').onclick=()=>{
  let q=+$('destination').value,target=M.groups[q],selectedPhoto=shot();if(!selectedPhoto||!target||q===gi)return;
  if(target.photos.some(p=>p.data===selectedPhoto.data))return say('그 묶음에 같은 사진이 있습니다.');
- group().photos.splice(pi,1);pi=target.photos.push(selectedPhoto)-1;gi=q;scope=-1;update();say(label(q)+' 묶음으로 옮겼습니다. 자막과 구도도 유지됩니다.')
+ if(selectedPhoto.cover&&target.photos.some(x=>x.cover))selectedPhoto.cover=false;group().photos.splice(pi,1);pi=target.photos.push(selectedPhoto)-1;gi=q;scope=-1;update();say(label(q)+' 묶음으로 옮겼습니다. 자막과 구도도 유지됩니다.')
  };
  $('delete').onclick=()=>{if(shot()&&confirm('선택한 사진을 프로젝트에서 뺄까요?')){group().photos.splice(pi,1);pi=Math.max(0,pi-1);update()}};
  for(let [id,key] of [['gname','name'],['ginfo','info']])$(id).oninput=()=>{group()[key]=$(id).value;markDirty();currentFields();draw()};
@@ -809,7 +944,7 @@ function bind(){
  window.addEventListener('beforeunload',e=>{if(dirty&&!pub){e.preventDefault();e.returnValue=''}})
 }
 
-const matte=new WeakMap();function idx(at){return clamp(Math.floor(at/step),0,Math.max(0,seq.length-1))}
+const matte=new WeakMap();
 function current(at){return seq[idx(at)]}
 const anchors=new WeakMap();
 function visualAnchor(p,im){
@@ -836,7 +971,7 @@ function smoothVisit(i,u){
  if(!im)return {x:.5,y:.5,z:1};
  const f=visualAnchor(p,im),aspect=im.naturalWidth/im.naturalHeight/(C.width/C.height);
  const first=!i||g!==seq[i-1].g,last=i===seq.length-1||g!==seq[i+1].g;
- const flow=u*u*(3-2*u),speed=clamp(step/4,.12,1.22);
+ const flow=u*u*(3-2*u),speed=clamp(seq[i].length/4,.12,1.22);
  const z=1+.014+speed*(first?.11*flow:last?.085*(1-flow):.04+.045*flow);
  const cropX=1-Math.min(1,1/(aspect*z)),cropY=1-Math.min(1,aspect/z);
  const focus=(v,c)=>.5+(v-.5)/Math.max(.4,c);
@@ -845,7 +980,7 @@ function smoothVisit(i,u){
  return {x:clamp(focus(f.x,cropX)+dx*(flow-.5),.03,.97),y:clamp(focus(f.y,cropY)+dy*(.5-flow),.03,.97),z}
 }
 function pose(i,at){
- let p=seq[i].p,u=clamp((at-i*step)/step),drift=ease((u-.09)/.84),walk=ease(u/.66),phase=at*Math.PI*3.12;
+ let p=seq[i].p,u=clamp((at-seq[i].start)/seq[i].length),drift=ease((u-.09)/.84),walk=ease(u/.66),phase=at*Math.PI*3.12;
  if(!p.from&&!p.to){
  switch(p.motion){
  case 'in':return {x:.5,y:.5,z:1+drift*.21};
@@ -899,8 +1034,8 @@ function videoTitles(i,at){
  textLine(M.hotel||'숙소 투어',177,48,true);textLine(M.groups[s.g]?.name.trim()||(M.groups.length>1?label(s.g):''),243,40);
  if(notice()){X.fillStyle='#0c2029d9';X.fillRect(64,280,865,72);textLine(notice(),328,36,true,825)}
  if(M.subs){
- let sec=at-step*i,Xfade=Math.min(.31,step*.22);
- X.save();X.globalAlpha=ease(sec/Xfade)*ease((step-sec)/Xfade);
+ let sec=at-s.start,Xfade=Math.min(.31,s.length*.22);
+ X.save();X.globalAlpha=ease(sec/Xfade)*ease((s.length-sec)/Xfade);
  twoLines(p.caption||sInfo(s),base);X.restore()
  }
  textLine('사진  '+creds(p)+'   ·   가상 투어',1550,31,false,827)
@@ -911,9 +1046,9 @@ function render(at,preview=false){
  if(!seq.length)return;
  if(preview&&view==='compare'){
  const a=+$('first').value,b=+$('second').value,cut=+$('cut').value/100;
- layer(b,(b+.5)*step,1,{x:.5,y:.5,z:1});X.save();X.beginPath();X.rect(0,0,w*cut,h);X.clip();layer(a,(a+.5)*step,1,{x:.5,y:.5,z:1});X.restore();$('divider').style.left=cut*100+'%';$('compareA').textContent=label(seq[a].g);$('compareB').textContent=label(seq[b].g);return
+ layer(b,seq[b].mid,1,{x:.5,y:.5,z:1});X.save();X.beginPath();X.rect(0,0,w*cut,h);X.clip();layer(a,seq[a].mid,1,{x:.5,y:.5,z:1});X.restore();$('divider').style.left=cut*100+'%';$('compareA').textContent=label(seq[a].g);$('compareB').textContent=label(seq[b].g);return
  }
- const i=idx(at),s=seq[i],j=Math.round(at/step),half=Math.min(.25,step*.14),d=at-step*j;
+ const i=idx(at),s=seq[i],j=at<s.mid?i:i+1,half=Math.min(.25,Math.min(seq[j-1]?.length||s.length,seq[j]?.length||s.length)*.14),d=at-(seq[j]?.start??T);
  if(preview&&manual)layer(i,at,1,manual);
  else if(j>0&&j<seq.length&&Math.abs(d)<half){if(seq[j-1].g!==seq[j].g){layer(i,at,ease(Math.abs(d)/half))}else{layer(j-1,at,1);layer(j,at,ease((d+half)/(2*half)))}}
  else layer(i,at,1);
@@ -923,7 +1058,7 @@ function render(at,preview=false){
  }else{
  $('hudTitle').textContent=label(s.g);$('hudNote').textContent=[s.p.caption||sInfo(s),'사진 '+creds(s.p)].filter(Boolean).join(' · ')}
 }
-function draw(){render(t,true);$('scrub').value=t;$('clock').textContent=t.toFixed(1)+' / '+T+'초';const s=current(t);$('status').textContent=s?[M.hotel||'숙소명 입력 전',M.city,label(s.g),(idx(t)+1)+' / '+seq.length,auth()&&!pub?'사용 범위 확인 필요':''].filter(Boolean).join('  ·  '):'선택한 묶음에 사진이 없습니다.'}
+function draw(){cutFocus();render(t,true);$('scrub').value=t;$('clock').textContent=t.toFixed(1)+' / '+T+'초';const s=current(t);$('status').textContent=s?[M.hotel||'숙소명 입력 전',M.city,label(s.g),(idx(t)+1)+' / '+seq.length,auth()&&!pub?'사용 범위 확인 필요':''].filter(Boolean).join('  ·  '):'선택한 묶음에 사진이 없습니다.'}
 function setView(v){
  stop();manual=null;whole=false;view=v==='compare'&&seq.length<2?'wide':v;
  C.width=view==='tall'?W:1440;C.height=view==='tall'?H:992;
@@ -940,7 +1075,7 @@ function frame(){
 function play(){
  if(playing){stop();return}if(!seq.length||view==='compare'||locked)return;
  if(t>=T-.02||!t)t=0;
- else if(manual||cued)t=idx(t)*step;
+ else if(manual||cued)t=current(t).start;
  cued=false;
  manual=null;whole=false;$('fit').textContent='사진 전체';playing=true;$('play').textContent='일시정지';try{sound()}catch{}epoch=performance.now()-t*1000;frame()
 }
@@ -1026,7 +1161,7 @@ return mp4(v,avc,a,asc)
 }finally{if(enc&&enc.state!=='closed')enc.close();if(ae&&ae.state!=='closed')ae.close()}}
 
 function offlineBackup(project,editor){
- const entries=[['Stay-Notes-2.1.html',editor],['Stay-Notes-Project.json',project],['README-KO.txt','Stay Notes 2.1  |  개인용 백업\r\n\r\n1. 압축을 풀고 Stay-Notes-2.1.html을 Chrome 또는 Edge로 여세요. 저장한 시점의 사진과 원고가 들어 있습니다.\r\n2. 다른 버전으로 옮기려면 새 편집기의 불러오기에서 Stay-Notes-Project.json을 선택하세요.\r\n3. 작업을 마치면 새 백업을 내려받으세요. 기존 압축 파일은 자동으로 바뀌지 않습니다.\r\n\r\n이 파일에는 공개하지 않은 원고, 메모, 링크와 사진 사본이 들어갈 수 있습니다. 외부에는 완성한 영상이나 감상용 파일만 전달하세요. 원본 사진과 사용 허가 자료는 별도로 보관하세요.\r\n']];
+ const entries=[['Stay-Notes-3.0.html',editor],['Stay-Notes-Project.json',project],['README-KO.txt','Stay Notes 3.0  |  개인용 백업\r\n\r\n1. 압축을 풀고 Stay-Notes-3.0.html을 Chrome 또는 Edge로 여세요. 저장한 시점의 사진과 원고가 들어 있습니다.\r\n2. 다른 버전으로 옮기려면 새 편집기의 불러오기에서 Stay-Notes-Project.json을 선택하세요.\r\n3. 작업을 마치면 새 백업을 내려받으세요. 기존 압축 파일은 자동으로 바뀌지 않습니다.\r\n\r\n이 파일에는 공개하지 않은 원고, 메모, 링크와 사진 사본이 들어갈 수 있습니다. 외부에는 완성한 영상이나 감상용 파일만 전달하세요. 원본 사진과 사용 허가 자료는 별도로 보관하세요.\r\n']];
  return archiveFiles(entries)
 }
 const crcTable=new Uint32Array(256);
@@ -1115,7 +1250,7 @@ function saveEvents(){
  try{
  const data={...M,exportGroup:roomPosition()};
  const zip=offlineBackup(JSON.stringify(data),packageHTML(data));
- download(zip,'application/zip',fileName()+'-Stay-Notes-2.1-backup.zip');
+ download(zip,'application/zip',fileName()+'-Stay-Notes-3.0-backup.zip');
  const rev=revision;$('savedMessage').textContent='개인용 백업 ZIP · 다운로드 폴더를 확인하세요.';$('savedConfirm').hidden=false;
  $('savedConfirm').onclick=()=>savedAt(rev,'백업 ZIP 다운로드 확인 완료')
  }catch(e){$('savedMessage').textContent=e.message||'백업을 만들지 못했습니다. JSON으로 저장하세요.'}
@@ -1124,7 +1259,7 @@ function saveEvents(){
  if(pub||locked)return;
  try{
  const data={...M,exportGroup:roomPosition()};
- download(packageHTML(data),'text/html;charset=utf-8',fileName()+'-Stay-Notes-2.1.html');
+ download(packageHTML(data),'text/html;charset=utf-8',fileName()+'-Stay-Notes-3.0.html');
  const rev=revision;$('savedMessage').textContent='개인용 HTML 저장 요청 · 사진과 비공개 원고가 포함됩니다.';$('savedConfirm').hidden=false;
  $('savedConfirm').onclick=()=>savedAt(rev,'편집용 HTML 다운로드 확인 완료')
  }catch{$('savedMessage').textContent='편집용 HTML을 만들지 못했습니다. 프로젝트 저장을 이용하세요.'}
@@ -1194,10 +1329,11 @@ async function movie(){
  }finally{recording=false;hush();t=0;manual=null;whole=false;follow();draw()}
 }
 function stamp(s){let q=Math.round(s*1000);return [Math.floor(q/3600000),Math.floor(q/60000)%60,Math.floor(q/1000)%60].map(a=>String(a).padStart(2,'0')).join(':')+','+String(q%1000).padStart(3,'0')}
-function subtitles(){return seq.map((s,i)=>[i+1,stamp(step*i)+' --> '+stamp(step*(i+1)),[notice(),label(s.g),s.p.caption||sInfo(s)].filter(Boolean).join('\n')].join('\n')).join('\n\n')}
+function subtitles(){return seq.map((s,i)=>[i+1,stamp(s.start)+' --> '+stamp(s.end),[notice(),label(s.g),s.p.caption||sInfo(s)].filter(Boolean).join('\n')].join('\n')).join('\n\n')}
 function draftCheck(){
  if(!$('output').value.trim())return say('먼저 초안을 작성하세요.'),false;
- if(notice()&&!$('output').value.includes(notice()))return confirm('현재 제휴·지원 표시와 원고의 표시가 다릅니다. 직접 표기를 확인하셨나요?');
+ if(unknownDraftURL($('output').value)&&!confirm('공개 목록과 다른 URL이 남아 있습니다. 공개를 해제한 주소나 이전 숙소 주소가 없는지 확인하셨나요?'))return false;
+ if(notice()&&!$('output').value.trimStart().startsWith(notice()))return confirm('현재 제휴·지원 표시와 원고의 표시가 다릅니다. 직접 표기를 확인하셨나요?');
  return true
 }
 function publicAddresses(){return refs().map(q=>q.brand+(q.paid?' 제휴 예약':' 숙소 정보')+'  '+q.url).join('\n')}
@@ -1205,13 +1341,12 @@ function wordCount(){
  const text=$('output').value,n=[...text].length;
  $('length').textContent=M.channel+' · '+n.toLocaleString('ko-KR')+'자'+(M.channel==='Threads'&&n>500?' · 짧게 다듬어 보세요.':'')
 }
-function story(){
- const channel=M.channel;
- const attr={visit:'직접 숙박',mix:'직접 숙박한 내용과 공개 후기 종합',review:'공개 후기와 숙소 자료 종합',info:'숙소 제공 자료로 구성'}[M.basis];
+function story(channel=M.channel){
+ const attr={visit:'',mix:'공개 후기 참고',review:'공개 후기와 숙소 자료 종합',info:'숙소 제공 자료로 구성'}[M.basis];
  const intro=[M.city,M.hotel].filter(Boolean).join(' ');
  const rooms=M.groups.flatMap((g,i)=>g.photos.length||g.info?[{head:label(i),info:g.info,details:g.photos.map(p=>p.caption.trim()).filter(Boolean)}]:[]);
  const mine=isVisit()?M.myNote.trim():'',reviews=useReviews()?M.reviews.trim():'';
- const book=publicAddresses();
+ const book=channel==='네이버 블로그'?publicAddresses():'';
  const credits=[...new Set(M.groups.flatMap(g=>g.photos.map(creds)))];
  const first=[notice(),M.ad!=='none'?M.sponsor:''].filter(Boolean).join(' ');
  const sign=[attr,isVisit()?M.month:''].filter(Boolean).join(' · ');
@@ -1219,30 +1354,30 @@ function story(){
  const concat=(...a)=>[...new Set(a.map(x=>x?.trim()).filter(Boolean))].join('\n\n');
  const route=rooms.map(r=>r.head).join(' → ');
  const tour=intro+' | '+(M.type==='room'?'객실':'공간')+' 투어';
- const frequent=reviews?'공개 후기에서 자주 나온 이야기\n'+reviews:'';
+ const frequent=reviews?'후기에서 자주 언급된 점\n'+reviews:'';
  const point=mine||frequent||rooms[0]?.details[0]||rooms[0]?.info;
  const tag=x=>x?'#'+x.replace(/[^\p{L}\p{N}]/gu,''):'';
  const tags=[tag(M.hotel),tag(M.city),M.type==='room'?'#룸투어':'#숙소투어'].filter(k=>k.length>1).join(' ');
- const details=rooms.map(r=>[r.head,r.info,...r.details].filter(Boolean).join('\n'));
+ const details=rooms.map(r=>[r.head,[...new Set([r.info,...r.details].filter(Boolean))].join(' ')].filter(Boolean).join('\n'));
  const tip=M.tip?'예약 전에 알아둘 점\n'+M.tip:'';
  const stamp=[sign,credit].filter(Boolean).join('\n');
  switch(channel){
- case '네이버 블로그':return concat(first,intro,sign,M.lead,mine,...details,frequent,tip,credit,book);
+ case '네이버 블로그':return concat(first,intro,M.lead,mine,...details,frequent,tip,sign,credit,book);
  case 'Threads':return concat(first,M.lead||intro,M.lead?intro:'',point,M.tip,stamp,book);
  case 'Instagram 릴스':return concat(first,M.lead||tour,M.lead?intro:'',route,point,M.tip,stamp,tags);
- case 'YouTube Shorts':return concat(first,tour,M.lead,route,point,tip,stamp,book,tags);
+ case 'YouTube Shorts':return concat(first,tour+' #Shorts',M.lead,route,point,tip,stamp,tags);
  case '네이버 클립':return concat(first,intro,M.lead,rooms.map(r=>[r.head,r.info].filter(Boolean).join(' · ')).join('\n'),point,M.tip,stamp,tags);
  case 'TikTok':return concat(first,M.lead||tour,M.lead?intro:'',point,stamp,tags)
  }
  return ''
 }
-const excludedRooms=new WeakMap();
+
 let batchURL='',batchList=[];
 function resetBatch(){
  if(batchURL)URL.revokeObjectURL(batchURL);
  batchURL='';$('batchGet').hidden=true;$('batchGet').removeAttribute('href');$('batchInfo').textContent=''
 }
-function batchSeconds(g){return Number(M.seconds)||Math.min(60,g.photos.length*4)}
+function batchSeconds(g){return filmLength(g.photos)}
 function batchChoices(){return batchList.filter(o=>o.box.checked)}
 function estimateBatch(){
  let choices=batchChoices(),missing=0,seconds=0;
@@ -1257,10 +1392,10 @@ function roomChecklist(){
  M.groups.forEach((g,i)=>{
  if(!g.photos.length)return;
  const box=el('input','');box.type='checkbox';
- box.checked=!(excludedRooms.get(g)??(g.name.startsWith('미분류 · 확인 필요')||g.photos.some(p=>!p.ok)));
+ box.checked=g.batch??(!g.name.startsWith('미분류 · 확인 필요')&&!g.photos.some(p=>!p.ok));
  const item=el('label','');
  item.append(box,el('span',label(i)+' · '+g.photos.length+'장 · '+batchSeconds(g)+'초'+(g.photos.some(p=>!p.ok)?' · 허가 확인 필요':'')));
- box.onchange=()=>{excludedRooms.set(g,!box.checked);resetBatch();estimateBatch()};
+ box.onchange=()=>{g.batch=box.checked;markDirty();estimateBatch()};
  $('batchList').append(item);batchList.push({box,g,i})
  });
  estimateBatch()
@@ -1284,8 +1419,8 @@ async function makeBatch(){
  verify();scope=gi=i;pi=0;t=0;score=null;syncScope();setView('tall');checkPublish();
  const prefix=roomFileName(i),base=prefix+'/'+prefix;
  $('batchProgress').textContent=(n+1)+' / '+chosen.length+' · '+label(i);
- $('busyLabel').textContent='첫 장면 표지 만드는 중';
- render(step*.5);const cover=await coverBlob();verify();
+ $('busyLabel').textContent='표지 만드는 중';
+ render(coverTime());const cover=await coverBlob();verify();
  const video=await renderVideo();verify();
  if(!video.size)throw Error('영상이 비어 있습니다.');
  const url=URL.createObjectURL(video);
@@ -1326,11 +1461,12 @@ async function packMedia(entries){
 }
 
 function output(){
- for(const id of ['batchAll','batchNone'])$(id).onclick=()=>{for(const {box,g} of batchList){box.checked=id==='batchAll';excludedRooms.set(g,!box.checked)}resetBatch();estimateBatch()};
+ $('postPack').onclick=postPack;
+ for(const id of ['batchAll','batchNone'])$(id).onclick=()=>{for(const {box,g} of batchList){box.checked=id==='batchAll';g.batch=box.checked}markDirty();estimateBatch()};
  $('batchRun').onclick=()=>job('객실별 영상 준비 중',makeBatch);
  $('render').onclick=()=>{try{checkPublish();job('영상 준비 중',movie)}catch(e){$('exportInfo').textContent=e.message}};
  $('srt').onclick=()=>{try{checkPublish();download('\ufeff'+subtitles(),'text/plain;charset=utf-8',fileName()+'.srt')}catch(e){$('exportInfo').textContent=e.message}};
- $('poster').onclick=()=>{try{checkPublish();stop();let src=current(t),angle=manual;setView('tall');manual=angle;render((seq.indexOf(src)+.5)*step,true);let g=$('guides');let before=g.checked;g.checked=false;render((seq.indexOf(src)+.5)*step,true);C.toBlob(b=>{if(b)download(b,'image/jpeg',fileName()+'-cover.jpg')},'image/jpeg',.95);g.checked=before;draw()}catch(e){$('exportInfo').textContent=e.message}};
+ $('poster').onclick=()=>{try{checkPublish();stop();const pick=seq.find(s=>s.p.cover&&s.g===current(t).g),src=pick||current(t),angle=manual;setView('tall');manual=pick?null:angle;let g=$('guides');let before=g.checked;g.checked=false;render(src.mid,true);C.toBlob(b=>{if(b)download(b,'image/jpeg',fileName()+'-cover.jpg')},'image/jpeg',.95);g.checked=before;manual=angle;draw()}catch(e){$('exportInfo').textContent=e.message}};
  $('copyLinks').onclick=async()=>{
  const links=publicAddresses();if(!links)return say('숙소 탭에서 링크 공개를 선택하세요.');
  let text=[notice(),links].filter(Boolean).join('\n');
