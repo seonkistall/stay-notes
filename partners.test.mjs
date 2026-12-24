@@ -10,11 +10,11 @@ function prepare(){
   const getElementById=id=>dom.get(id);
   for(const m of html.matchAll(/<select id="([^"]+)">([\s\S]*?)<\/select>/g)){
     const el=getElementById(m[1]);
-    el.options=Array.from(m[2].matchAll(/<option>([^<]+)<\/option>/g),x=>({value:x[1]}));
+    el.options=Array.from(m[2].matchAll(/<option(?: value="([^"]+)")?>([^<]+)<\/option>/g),x=>({value:x[1]??x[2]}));
     el.value=el.options[0].value;
   }
   const doc={getElementById,createElement:()=>({append(){}})};
-  return new Function('document','window','confirm',code+'\n return {estimate,$,draft,validRow,records:()=>rows};')(doc,{addEventListener(){}},()=>true);
+  return new Function('document','window','confirm',code+'\n return {estimate,$,draft,validRow,readPosts,report,csvCell,postRows:()=>posts,records:()=>rows};')(doc,{addEventListener(){}},()=>true);
 }
 test('Use confirmed fees in place of example assumptions',()=>{
   const {estimate}=prepare();
@@ -45,4 +45,31 @@ test('Use the blog profile for a CJ application and generate short Agoda code ca
   assert.ok($('en').value.includes('blog.naver.com')&&!$('en').value.includes('instagram.com'));
   $('apply').value='Agoda Ambassador';$('handle').value='testaccount123';draft();
   assert.ok($('en').value.includes('TESTACCOSTAY'));
+});
+
+test('A channel total supersedes its post details even when explicitly zero',()=>{
+  const {report,readPosts,csvCell}=prepare();
+  const row={month:'2026-07',platform:'Trip.com',channel:'Instagram',income:15000,bookings:2,clicks:25};
+  const a={...row,code:'A',title:'예약',bookings:1,income:6000,clicks:null};
+  const b={...a,code:'B',income:9000,clicks:0};
+  const set=[a,b];
+  assert.equal(report(row.month,[row],set).list[0].income,15000);
+  assert.equal(report(row.month,[],set).list[0].clicks,null);
+  assert.equal(report(row.month,[],set).list[0].income,15000);
+  assert.equal(report(row.month,[{...row,income:0,bookings:0}],set).list[0].income,0);
+  assert.equal(report(row.month,[],[a,{...b,channel:'Threads'}]).list.length,2);
+  assert.equal(readPosts({}).length,0);
+  assert.equal(readPosts({posts:set})[1].clicks,0);
+  let bad=false;try{readPosts({posts:[a,a]})}catch{bad=true}assert.ok(bad);
+  assert.equal(csvCell('=SUM(1,2)'),'"\'=SUM(1,2)"');
+  assert.equal(csvCell('제목 "방"'),'"제목 ""방"""');
+});
+test('Re-entering a post replaces the cumulative amount within one channel',()=>{
+  const {$,postRows,records,report}=prepare();
+  $('entryKind').value='post';
+  function submit(n){$('code').value='방-01';$('income').value=String(n);$('bookings').value='1';$('record').onsubmit({preventDefault(){}})}
+  submit(1000);submit(2000);assert.equal(postRows().length,1);
+  assert.equal(postRows()[0].income,2000);assert.equal(records().length,0);
+  $('channel').value='Instagram';submit(3000);
+  assert.equal(report($('month').value).list.length,2);
 });

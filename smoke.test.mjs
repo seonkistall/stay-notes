@@ -171,3 +171,44 @@ M.drafts[M.channel]=story();l.share=false;$('packSource').value='edited';postPac
 return [pack.length]
 `);
 });
+
+test('Sort local room folders, keep direct edits and undo the proposal', async () => {
+  await run(html, String.raw`
+$('routeOwn').onclick();M.hotel='부산';
+const file=name=>({name:name.split('/').pop(),webkitRelativePath:name,type:'image/jpeg'});
+let input=['숙소/디럭스/10_전망.jpg','숙소/디럭스/2_입구.jpg','숙소/스위트/방/01_거실.jpg','숙소/.cache/a.jpg','숙소/common.jpg','숙소/디럭스/readme.txt'].map(file);
+const sorted=folderGroups(input);assert(sorted.length===3&&sorted[0].photos[0].name==='2_입구.jpg'&&sorted[2].name==='','natural order');
+previewFolder(input);assert(folderQueue.length===3&&!folderQueue[2].box.checked,'exclude loose files');
+$('folderScenes').checked=true;const first=cursor;
+await $('folderAdd').onclick();
+assert(seq.length===3&&M.groups.length===2&&M.groups[0].name==='디럭스'&&seq[0].p.scene==='입구'&&seq[2].p.scene==='거실','room mapping');
+assert(!saveData().includes('10_전망.jpg')&&!saveData().includes('common.jpg'),'filename privacy');
+assert(folderQueue.length===1&&cursor===first+1,'one step');
+restoreStep(-1);assert(!seq.length,'undo folder import');restoreStep(1);assert(seq.length===3,'redo');
+tabTo(2);$('autoStudio').open=true;$('pace').value='quick';$('keepManual').checked=true;
+seq[0].p.motion='left';seq[0].p.hold=7;seq[0].p.cover=true;seq[2].p.from={x:.4,y:.5,z:1.1};
+const prior=cursor;applyPlan(false);
+assert(seq[0].p.motion==='left'&&seq[0].p.hold===7&&seq[0].p.cover&&seq[2].p.from.x===.4,'manual values');
+assert(seq[1].p.hold===3&&seq[2].p.cover&&cursor===prior+1,'pace and new cover');
+assert(seq.map(s=>s.p.scene).join()==='입구,전망,거실','stable order');
+$('pace').value='calm';applyPlan(false);assert(seq[1].p.hold===7,'change pace');
+restoreStep(-1);assert(seq[1].p.hold===3,'undo proposal');
+const restored=decodeStayFile(saveData()).model;assert(restored.groups[0].photos[1].suggestedHold===3,'reopen');
+`);
+});
+
+test('Keep every photo on the frame grid and check a seekable WebM', async () => {
+  await run(html, String.raw`
+M.seconds='15';M.groups=[blankRoom()];
+M.groups[0].photos=Array.from({length:41},(_,i)=>({hold:i===40?1:12,ok:true,credit:'',caption:'test'}));
+scope=-1;syncScope();
+const seen=new Set();for(let j=0;j<450;j++)seen.add(idx(j/30));
+assert(seen.size===41&&idx(449/30)===40&&seq[40].end===15,'every photo reaches encoder');
+assert(subtitles().includes('00:00:14,967 --> 00:00:15,000'),'frame SRT');
+const vid=$('result');vid.readyState=3;vid.videoWidth=W;vid.videoHeight=H;vid.duration=Infinity;
+vid.seekable={length:1,end:()=>15};
+vid.load=()=>{vid.onloadedmetadata();vid.onseeked()};
+assert(await checkMovie('blob:local-video')&&vid.currentTime===7.5,'WebM midpoint via seekable end');
+vid.videoWidth=320;assert(!await checkMovie('blob:local-video'),'wrong dimensions');
+`);
+});

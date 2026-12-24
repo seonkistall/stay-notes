@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Stay Notes 3.0 · 숙소 투어 편집실</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Stay Notes 3.1 · 숙소 투어 편집실</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#183735;font:15px/1.52 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}button,input,select,textarea,a{font:inherit;color:inherit;max-width:100%}button,a,.upload,summary{cursor:pointer}button,a,.upload{display:inline-flex;justify-content:center;align-items:center;border:1px solid #cbd6d2;padding:9px 14px;min-height:42px;border-radius:10px;background:white;text-decoration:none;font-weight:550;line-height:1.24}button:hover,a:hover,.upload:hover{border-color:#287067}button:disabled{opacity:.45;cursor:default}button.main,a.main,.upload.main{background:#11594f;color:white;border-color:#11594f}input,select,textarea{display:block;border:1px solid #cbd6d2;border-radius:8px;background:#fff;width:100%;padding:10px;margin-top:5px;min-height:43px;font-weight:400}textarea{resize:vertical;line-height:1.6}input[type=checkbox]{display:inline;width:auto;margin:0 5px 0 0;min-height:0;accent-color:#16665c}input[type=range]{min-height:30px;accent-color:#247968;margin:0;padding:0}label{display:block;font-size:14px;font-weight:580;margin:12px 0}button:focus-visible,a:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #dda756;outline-offset:2px}
 [hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.8px;margin-bottom:6px}h3{font-size:16px;margin:14px 0 4px}p{font-size:14px;color:#526b67}small,.small{font-size:12px;line-height:1.5;color:#516762}header{border-bottom:1px solid #d8dfda;background:#fffefb}header>div,main{max-width:1400px;margin:auto;padding:16px 3vw}.row,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}h1{font:italic 28px Georgia,serif}h1 span{font:500 13px system-ui;letter-spacing:0;color:#5b716d;margin-left:10px}main{display:grid;grid-template-columns:minmax(370px, .93fr) minmax(400px,1.2fr);gap:26px;padding-block:24px}article,aside{min-width:0}aside{position:sticky;top:12px;align-self:start}nav{gap:0;background:#e4e9e5;border-radius:12px;padding:4px;margin-bottom:14px}nav button{flex:1 0 auto;background:none;border:none;color:#4a615b;font-size:14px;padding:10px 6px;font-weight:600}nav button.on,button.on{background:#fff;color:#0b5146;box-shadow:0 1px 5px #18373522}button.on{outline:2px solid #20685f;outline-offset:-2px}section,.sheet{padding:clamp(16px,2vw,27px);background:#fffefa;border-radius:17px;border:1px solid #dbe1da}hr{border:0;border-top:1px solid #dde2dc;margin:18px 0}summary{font-weight:600;padding:9px 0}details{border-bottom:1px solid #e1e5df;padding:3px 0}details:last-child{border:none}summary small{margin-left:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}.flex{flex:1;min-width:110px}.under{margin-top:12px}.meta{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;color:#42736b;margin:2px 0 8px}.warn{color:#954215}#toast{padding:9px 0;min-height:38px;font-size:14px}#drop{border:1.5px dashed #7daba3;border-radius:14px;background:#eef7f2;text-align:center;padding:18px 10px;margin:10px 0}#drop.drag{background:#dcece4;border-color:#105549}#drop label{margin:9px 0}#strip,#roomNav{display:flex;gap:8px;overflow:auto;overscroll-behavior-x:contain;padding:5px 2px}#strip button{position:relative;flex:0 0 88px;max-width:96px;height:78px;padding:0;overflow:hidden;border:0;background:#102e2e;color:white}#strip button.on{outline-offset:2px}#strip img{object-fit:cover;width:100%;height:100%}#strip span{position:absolute;left:3px;bottom:3px;background:#0a1c20dc;padding:2px 6px;border-radius:6px;font-size:11px}#roomNav button{flex:none;font-size:13px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;display:block}#viewer{display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;border-radius:16px;position:relative;background:#0c2426;color:#fdfbf1;aspect-ratio:1.45;max-height:65vh}#viewer.tall{aspect-ratio:auto;height:min(60vh,700px);background:#162f31}#viewer canvas{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}#viewer.tall canvas{width:auto;max-width:100%;aspect-ratio:9/16}#viewer.tall{aspect-ratio:auto!important}#viewer:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0}#viewer:fullscreen canvas{width:100%;height:100%;object-fit:contain}#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;padding:16px;background:radial-gradient(ellipse at 50% 115%,#2e615d,#112e32 75%)}#empty strong{font-size:20px}#empty p{color:#d1dfd9}#empty svg{margin:auto}#empty button{margin:auto}#hud{position:absolute;bottom:0;left:0;width:100%;padding:42px 20px 16px;background:linear-gradient(transparent,#081617d9);pointer-events:none}#hud b{display:block;font-size:clamp(16px,1.5vw,25px);overflow-wrap:anywhere}#hud span{font-size:13px;overflow-wrap:anywhere}#toolrow{margin:12px 0}#toolrow button{font-size:13px;padding:8px 12px}#rawNotes p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}#status,#assetMsg,#urlMsg,#foot{overflow-wrap:anywhere}.entries{display:flex;flex-wrap:wrap;gap:6px}.entries>*{flex:1}#clock{font-variant-numeric:tabular-nums;color:#3a635e;font-size:13px}#scrub{flex:1;min-width:100px}#compare{position:absolute;inset:0;pointer-events:none}#divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #0005}#divider:after{content:'↔';position:absolute;top:45%;background:#fff;color:#14403e;font-size:22px;border-radius:50%;width:40px;line-height:40px;left:-19px;text-align:center}#viewer.compare canvas{cursor:ew-resize}#compare span{position:absolute;top:12px;max-width:43%;padding:5px 9px;background:#091b21c7;font-size:13px;border-radius:8px}#compareA{left:10px}#compareB{right:10px}#publicLinks a{font-size:14px;min-height:36px}#result{display:block;max-height:50vh;width:100%;background:#101819;border-radius:12px}#output{min-height:300px}#status{font-size:13px;min-height:22px;margin:9px 0}#foot{margin-top:14px;font-size:12px;color:#58716a}.public article,.public .private{display:none!important}.public main{display:block;max-width:1060px}.public aside{position:static}.public #viewer{aspect-ratio:1.68;max-height:74vh}.public #hud b{font-size:23px}.public #foot{font-size:14px}dialog{border:1px solid #bbb;border-radius:15px;max-width:95vw}#busy{position:fixed;z-index:99;inset:0;display:grid;place-content:center;background:#031f23c2;color:#fff;gap:12px;text-align:center;padding:20px}#busy button{color:#133c39}progress{accent-color:#bde0ce;width:260px;max-width:100%}
 @media(max-width:865px){main{max-width:680px;display:flex;flex-direction:column;gap:15px}aside{position:static;width:100%}article{order:1}#viewer{max-height:46vh}#viewer.tall{height:47vh}#toolrow{margin:5px 0}.public #viewer{aspect-ratio:1.1}.public #hud b{font-size:18px}#hud{padding:38px 13px 12px}.public main{display:block}header>div,main{padding:12px}.private #status{margin:4px 0}}
@@ -19,8 +19,8 @@
 #pageInput{font-size:15px}#modeChange{font-size:13px}#modeLine{color:#176252;font-weight:600;font-size:13px}
 @media(max-width:650px){#routes{grid-template-columns:1fr;gap:12px}#routes button{gap:7px}#routes svg{margin:0;width:25px;height:25px}#routes b{padding-top:4px}#welcome{margin:22px auto}}
 @media(max-width:865px){body.pick article{order:-1}body.pick aside{position:static}}
-#matchCard{border-block:1px solid #c2d6ce;margin:14px 0;padding:4px 0 13px}#fileCount,#bridgeTip{font-size:13px}#matchStatus{font-size:14px;color:#855520;overflow-wrap:anywhere}#browserGrid span{white-space:normal}#preflight{font-size:14px;font-weight:560;color:#24534b;margin:14px 0 7px}#strip button.over{outline:3px solid #d89e42;outline-offset:-3px}#strip button img{pointer-events:none}#restoreTools{padding-block:0 10px}#restoreTools button{min-height:33px;padding:6px 10px;font-size:13px}#savedMessage{flex:1 1 175px}#savedConfirm{background:#e5f4e9}#preflight{overflow-wrap:anywhere}#storyboard{background:#eef3ef;border-radius:13px;padding:15px;margin:12px 0}#storyboard h3{margin:0}#filmstrip{position:relative;display:flex;gap:7px;overflow:auto;scroll-snap-type:x proximity;padding:11px 3px 13px;margin-bottom:5px;scrollbar-width:thin}#filmstrip button{scroll-snap-align:start;flex:0 0 94px;display:grid;grid-template-rows:67px auto auto;position:relative;padding:3px 3px 6px;gap:4px;line-height:1.3;justify-items:center}#filmstrip img{object-fit:cover;width:86px;height:67px;border-radius:7px}#filmstrip span{font-size:12px;max-width:84px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#filmstrip b{position:absolute;top:8px;left:8px;background:#123934e6;color:white;font-size:11px;padding:2px 7px;border-radius:5px}#filmstrip small{font-variant-numeric:tabular-nums}#cutTitle{overflow-wrap:anywhere}#storyboard button{font-size:13px}#cutNote{font-size:13px}#cutPanel .two{gap:12px}#cutPanel label{margin:5px 0 9px}#cutPanel input{margin-bottom:12px}#timing{font-variant-numeric:tabular-nums}#storyboard button[aria-pressed=true]{outline:2px solid #126b5d;outline-offset:-2px}#cutPanel button[aria-pressed=true]{color:#11594f;background:#dcf3e6}</style></head><body>
-<header><div class="row spread"><h1>Stay Notes 3.0 <span id="headerLabel">숙소 투어 편집실</span></h1><div class="row private"><button hidden id="modeChange">시작 방식 변경</button><button id="fresh">빈 양식 저장</button><button id="openProject">불러오기</button><input hidden type="file" accept=".json,.html,.htm,application/json,text/html" id="projectFile"><button class="main" id="saveProject">프로젝트 저장</button></div></div><div id="restoreTools" class="row private" hidden><button id="savePortable">편집용 HTML 저장</button><button id="privateBackup">백업 ZIP 받기</button><button id="undo" disabled>↶ 실행 취소</button><button id="redo" disabled>↷ 다시 실행</button><button id="autoFile" hidden>자동 저장 연결</button><small id="savedMessage" role="status"></small><button id="savedConfirm" hidden>파일 확인 완료</button></div></header>
+#matchCard{border-block:1px solid #c2d6ce;margin:14px 0;padding:4px 0 13px}#fileCount,#bridgeTip{font-size:13px}#matchStatus{font-size:14px;color:#855520;overflow-wrap:anywhere}#browserGrid span{white-space:normal}#preflight{font-size:14px;font-weight:560;color:#24534b;margin:14px 0 7px}#strip button.over{outline:3px solid #d89e42;outline-offset:-3px}#strip button img{pointer-events:none}#restoreTools{padding-block:0 10px}#restoreTools button{min-height:33px;padding:6px 10px;font-size:13px}#savedMessage{flex:1 1 175px}#savedConfirm{background:#e5f4e9}#preflight{overflow-wrap:anywhere}#storyboard{background:#eef3ef;border-radius:13px;padding:15px;margin:12px 0}#storyboard h3{margin:0}#filmstrip{position:relative;display:flex;gap:7px;overflow:auto;scroll-snap-type:x proximity;padding:11px 3px 13px;margin-bottom:5px;scrollbar-width:thin}#filmstrip button{scroll-snap-align:start;flex:0 0 94px;display:grid;grid-template-rows:67px auto auto;position:relative;padding:3px 3px 6px;gap:4px;line-height:1.3;justify-items:center}#filmstrip img{object-fit:cover;width:86px;height:67px;border-radius:7px}#filmstrip span{font-size:12px;max-width:84px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#filmstrip b{position:absolute;top:8px;left:8px;background:#123934e6;color:white;font-size:11px;padding:2px 7px;border-radius:5px}#filmstrip small{font-variant-numeric:tabular-nums}#cutTitle{overflow-wrap:anywhere}#storyboard button{font-size:13px}#cutNote{font-size:13px}#cutPanel .two{gap:12px}#cutPanel label{margin:5px 0 9px}#cutPanel input{margin-bottom:12px}#timing{font-variant-numeric:tabular-nums}#storyboard button[aria-pressed=true]{outline:2px solid #126b5d;outline-offset:-2px}#cutPanel button[aria-pressed=true]{color:#11594f;background:#dcf3e6}#folderRows .folderLine{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid #dce5e0;padding:5px 0}#folderRows input{margin:0}#autoStudio{background:#123e39;color:#faf8f0;padding:16px;border:0;border-radius:14px;margin:8px 0 16px}#autoStudio summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0}#autoStudio summary:after{content:'＋';font-size:18px}#autoStudio[open] summary:after{content:'−'}#autoStudio p,#autoStudio small{color:#d9e8e3}#autoStudio p{font-size:13px;margin:6px 0;line-height:1.65}#autoStudio button,#autoStudio select{color:#103b37}#autoStudio .applyTour{background:#f1da9f;border-color:#f1da9f}#autoStudio .routeProposal{padding:9px 0;border-bottom:1px solid #ffffff35}#autoStudio .routeProposal span{overflow-wrap:anywhere}#autoStudio .routeProposal small{display:block}#cutNote{overflow-wrap:anywhere}</style></head><body>
+<header><div class="row spread"><h1>Stay Notes 3.1 <span id="headerLabel">숙소 투어 편집실</span></h1><div class="row private"><button hidden id="modeChange">시작 방식 변경</button><button id="fresh">빈 양식 저장</button><button id="openProject">불러오기</button><input hidden type="file" accept=".json,.html,.htm,application/json,text/html" id="projectFile"><button class="main" id="saveProject">프로젝트 저장</button></div></div><div id="restoreTools" class="row private" hidden><button id="savePortable">편집용 HTML 저장</button><button id="privateBackup">백업 ZIP 받기</button><button id="undo" disabled>↶ 실행 취소</button><button id="redo" disabled>↷ 다시 실행</button><button id="autoFile" hidden>자동 저장 연결</button><small id="savedMessage" role="status"></small><button id="savedConfirm" hidden>파일 확인 완료</button></div></header>
 <div id="welcome" hidden>
 <div class="meta">Stay Notes &nbsp; / &nbsp; Room tour</div>
 <h2>어떤 사진으로 영상을 만들까요?</h2>
@@ -70,6 +70,14 @@
 <div class="under"><p id="routeHelp"></p></div><label>추가할 사진의 출처<select id="origin"><option disabled value="">출처를 먼저 고르세요</option><option value="mine">직접 촬영</option><option value="hotel">숙소 제공</option><option value="Trip.com">Trip.com</option><option value="Agoda">Agoda</option><option value="Booking.com">Booking.com</option><option value="Airbnb">Airbnb</option><option value="other">기타 제공</option></select></label>
 <div id="provider" hidden><label>사진 출처 표기<input id="credit" maxlength="100" placeholder="숙소명 또는 지정된 표기"></label><label><input type="checkbox" id="cleared">영상 편집과 상업적 이용 허가를 확인했습니다</label></div>
 <div id="drop"><b id="uploadPrompt">여기에 사진을 끌어 놓으세요</b><br><label class="upload main" tabindex="0" id="uploadLabel"><span id="fileText">기기에서 사진 추가</span><input type="file" id="files" multiple hidden accept="image/*"></label><p>JPG · PNG · WebP 권장. 회전 방향을 적용하고 긴 변 최대 2400px의 사본으로 저장합니다.</p></div>
+<details id="folders" class="under"><summary>객실별 사진 폴더 한 번에 추가</summary>
+<p>숙소 폴더 안에 ‘디럭스 더블’, ‘스위트’처럼 객실별 폴더를 만드세요. 맨 위의 하위 폴더 이름이 묶음 이름이 됩니다. 예를 들어 <b>호텔 / 디럭스 더블 / 01_입구.jpg</b>는 디럭스 더블 묶음으로 들어갑니다.</p>
+<div class="row under"><button id="folderOpen">숙소 폴더 선택</button><input hidden id="folderFiles" type="file" accept="image/*" webkitdirectory multiple></div>
+<p id="folderNote" role="status"></p><div id="folderRows"></div>
+<div id="folderPlan" hidden>
+<label><input id="folderScenes" type="checkbox" checked>파일명에 적은 입구·침실·전망 등을 동선에 반영</label>
+<p>선택한 이름은 영상과 원고에 표시될 수 있습니다. 최상위 폴더에 바로 넣은 사진은 기본 선택에서 제외됩니다. 위에서 지정한 출처와 사용 허가가 적용됩니다.</p>
+<div class="row under"><button id="folderAdd" class="main">선택한 묶음 추가</button><button id="folderCancel">선택 지우기</button></div></div></details>
 <div id="strip"></div><button id="toVideo" class="main under" hidden>숏츠 미리보기 →</button><p id="assetMsg" role="status"></p><div id="shotEditor" hidden>
 <label>카메라 이동<select id="movement"><option value="auto">자동 · 천천히 이동</option><option value="in">중앙으로 접근</option><option value="out">뒤로 물러나기</option><option value="right">왼쪽에서 오른쪽</option><option value="left">오른쪽에서 왼쪽</option><option value="fit">전체 구도 유지</option><option value="still">정지</option></select></label><label>사진 설명 · 숏츠 자막<input id="caption" maxlength="120" placeholder="이 사진에서 꼭 보여주고 싶은 한 가지"></label>
 <div class="row"><button id="left">← 순서</button><button id="right">순서 →</button><button id="delete">사진 삭제</button></div>
@@ -79,6 +87,16 @@
 </section>
 <section hidden id="p2"><div class="meta">03 &nbsp; / &nbsp; Film</div><h2>투어와 세로 영상</h2>
 <label>내보낼 범위<select id="scope"></select></label>
+<details id="autoStudio">
+<summary>자동 편집 제안</summary>
+<p>내보낼 범위의 사진 순서를 유지하고, 장면의 길이와 구도에 맞는 이동 방식을 제안합니다. 사진은 기기에서 분석합니다.</p>
+<label>편집 속도<select id="pace"><option value="walk">자연스러운 룸투어</option><option value="quick">빠른 하이라이트</option><option value="calm">차분한 공간 소개</option></select></label>
+<label><input id="keepManual" type="checkbox" checked>직접 설정한 시간과 움직임 유지</label>
+<p>직접 저장한 시선과 지정된 표지는 항상 유지합니다. 전체 길이가 고정된 경우에는 시간 비율만 바뀝니다.</p>
+<div id="autoPlans"></div>
+<p id="autoSummary" role="status"></p>
+<div class="row under"><button id="applyTour" class="applyTour">제안 적용</button><button id="previewTour">적용 후 처음부터 재생</button></div>
+</details>
 <div id="storyboard">
 <div class="row spread"><h3>장면 편집</h3><small id="timing"></small></div>
 <div id="filmstrip" aria-label="영상 순서"></div>
@@ -144,9 +162,12 @@ function filmLength(photos){return photos.length?(Number(M.seconds)||Math.min(60
 function schedule(){
  const total=seq.reduce((sum,s)=>sum+hold(s.p),0);
  T=filmLength(seq.map(s=>s.p));step=T/Math.max(1,seq.length);
- let units=0;
- for(const s of seq){
- s.start=T*units/total;units+=hold(s.p);s.end=T*units/total;s.length=s.end-s.start;s.mid=(s.start+s.end)/2
+ const frames=T*30;
+ let units=0,last=0;
+ for(let i=0;i<seq.length;i++){
+ const s=seq[i];units+=hold(s.p);
+ const end=frames>=seq.length?clamp(Math.round(frames*units/total),last+1,frames-seq.length+i+1):frames*units/total;
+ s.start=last/30;s.end=end/30;s.length=(end-last)/30;s.mid=(s.start+s.end)/2;last=end
  }
 }
 function idx(at){
@@ -172,7 +193,7 @@ function normalize(input){
  m.platform=Number.isInteger(input.platform)&&platforms[input.platform]&&detect(m.links[input.platform].url)===input.platform?input.platform:m.links.findIndex((q,i)=>detect(q.url)===i);
  m.groups=input.groups.map(g=>({batch:typeof g.batch==='boolean'?g.batch:undefined,name:shortText(g.name,75),info:shortText(g.info,150),photos:g.photos.map(p=>{
  if(typeof p.data!=='string'||!/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/.test(p.data))throw Error('사진 데이터가 올바르지 않아요.');
- return {hold:hold(p),cover:p.cover===true,scene:sceneTypes.includes(p.scene)?p.scene:'',motion:['in','out','left','right','fit','still'].includes(p.motion)?p.motion:'auto',data:p.data,caption:shortText(p.caption,120),origin:origins.includes(p.origin)?p.origin:'other',credit:shortText(p.credit,100),ok:p.ok===true,from:vec(p.from),to:vec(p.to)}
+ return {holdSet:p.holdSet===true,suggestedHold:Number.isInteger(p.suggestedHold)?p.suggestedHold:0,suggestedMotion:typeof p.suggestedMotion==='string'?p.suggestedMotion:'',hold:hold(p),cover:p.cover===true,scene:sceneTypes.includes(p.scene)?p.scene:'',motion:['in','out','left','right','fit','still'].includes(p.motion)?p.motion:'auto',data:p.data,caption:shortText(p.caption,120),origin:origins.includes(p.origin)?p.origin:'other',credit:shortText(p.credit,100),ok:p.ok===true,from:vec(p.from),to:vec(p.to)}
  })}));
  for(let c of $('channel').options)if(typeof input.drafts?.[c.value]==='string')m.drafts[c.value]=shortText(input.drafts[c.value]);
  return m
@@ -317,6 +338,7 @@ $('detect').onclick=()=>{
 };
 let galleryCandidates=[],chosen=[],archiveOrigin='',lastStart=false;
 function panel(mode){
+ forgetFolder();
  if(pub)return;
  let official=mode==='official';
  $('modeLine').textContent=official?'공식 숙소 페이지로 만들기':'내 사진으로 만들기';
@@ -736,7 +758,73 @@ async function prepare(m){
  verify();let im=await imageFor(p.data);fresh.set(p,im);$('progress').value=(i+1)/items.length
  }return fresh
 }
-async function importPhotos(files,roomName='',roomNames=null){
+let folderQueue=[];
+function folderGroups(files){
+ const groups=new Map(),compare=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+ for(const file of files){
+ if(!/\.(jpe?g|png|webp|avif|heic|heif)$/i.test(file.name))continue;
+ const path=(file.webkitRelativePath||file.name).replace(/\\/g,'/').split('/');
+ if(path.some(x=>x.startsWith('.')||x==='__MACOSX'))continue;
+ const name=path.length>2?path[1].normalize('NFC'):'';
+ if(!groups.has(name))groups.set(name,[]);
+ groups.get(name).push(file)
+ }
+ return [...groups].sort(([a],[b])=>a&&b?compare.compare(a,b):a?-1:1).map(([name,photos])=>({
+ name,photos:photos.sort((a,b)=>compare.compare(a.webkitRelativePath||a.name,b.webkitRelativePath||b.name))
+ }))
+}
+function inferScene(name){
+ const stem=String(name).normalize('NFC').replace(/\.[^.]+$/,'').replace(/^[0-9]+/,'').replace(/[ _.-]+/g,' ').trim();
+ if(['전경','전망','입구'].includes(stem))return stem==='전경'?'객실 전경':stem;
+ return [...sceneTypes.slice(1),'전경'].find(x=>stem===x||stem.startsWith(x+' ')||stem.endsWith(' '+x))?.replace(/^전경$/,'객실 전경')||''
+}
+function forgetFolder(){
+ folderQueue=[];$('folderRows').replaceChildren();$('folderFiles').value='';$('folderPlan').hidden=true;$('folderNote').textContent=''
+}
+function countFolder(){
+ let selected=folderQueue.filter(q=>q.box.checked),count=selected.reduce((n,q)=>n+q.photos.length,0);
+ $('folderAdd').disabled=!count;$('folderAdd').textContent=count?selected.length+'개 묶음 · '+count+'장 추가':'묶음을 선택하세요'
+}
+function previewFolder(files){
+ forgetFolder();
+ const groups=folderGroups(files);
+ if(!groups.length){$('folderNote').textContent='지원하는 사진이 없습니다. JPG, PNG 또는 WebP 파일을 선택하세요.';return}
+ folderQueue=groups.map(row=>{
+ const wrap=el('div',''),choice=el('label',''),box=el('input',''),field=el('input','');
+ wrap.className='folderLine';box.type='checkbox';box.checked=!!row.name;box.onchange=countFolder;
+ choice.append(box,row.photos.length+'장');
+ field.value=row.name;field.placeholder='객실명 입력 또는 미분류';field.setAttribute('aria-label',(row.name||'최상위 폴더')+'의 묶음 이름');
+ wrap.append(choice,field);$('folderRows').append(wrap);return {...row,field,box}
+ });
+ $('folderNote').textContent='사진이 있는 폴더 '+groups.length+'개 · 같은 객실명은 합쳐집니다. 파일명 숫자 순으로 정렬합니다.';
+ $('folderPlan').hidden=false;countFolder()
+}
+function setupFolders(){
+ const input=$('folderFiles');
+ $('folderOpen').onclick=()=>input.click();
+ input.onchange=()=>{if(input.files.length)previewFolder(Array.from(input.files))};
+ $('folderCancel').onclick=forgetFolder;
+ $('folderAdd').onclick=()=>job('묶음별로 사진 확인 중',async()=>{
+ const list=folderQueue.filter(row=>row.box.checked),files=list.flatMap(row=>row.photos);
+ if(!files.length)return;
+ const names=list.flatMap(row=>row.photos.map(()=>roomTitle(row.field.value)));
+ const scenes=$('folderScenes').checked?files.map(f=>inferScene(f.name)):[];
+ const ok=await importPhotos(files,'',names,scenes);
+ if(!ok?.length){$('folderNote').textContent=$('assetMsg').textContent;return}
+ const done=new Set(ok.map(i=>files[i]));
+ folderQueue=folderQueue.filter(row=>{
+ row.photos=row.photos.filter(f=>!done.has(f));const line=row.field.parentElement;
+ if(!row.photos.length){line?.remove();return false}
+ if(line)line.firstElementChild.lastChild.textContent=row.photos.length+'장';
+ return true
+ });
+ if(!folderQueue.length)forgetFolder();
+ else{countFolder();$('folderNote').textContent='추가한 사진은 목록에서 뺐습니다. 나머지 사진과 출처를 다시 확인하세요.'}
+ $('folders').open=!!folderQueue.length
+ })
+}
+
+async function importPhotos(files,roomName='',roomNames=null,scenes=[]){
  if(!files.length)return;
  if(M.route==='official'&&$('pageInput').value.trim()&&$('pageInput').value.trim()!==M.links[M.platform]?.url){
  if(!useLink()){$('assetMsg').textContent='숙소 주소를 확인하거나 링크 입력란을 비우고 제공받은 사진을 추가하세요.';return}
@@ -755,7 +843,7 @@ async function importPhotos(files,roomName='',roomNames=null){
  if(!data.startsWith('data:image/jpeg;base64,'))throw Error();
  const target=plan?.targets[i],existing=target?.seen||known;
  if(existing.has(data)){skipped.push(f.name+' (중복)');continue}
- let p={data,caption:'',origin:src,credit:src==='mine'?'':$('credit').value.trim(),ok:src==='mine'||rights,from:null,to:null};
+ let p={data,scene:scenes[i]||'',caption:'',origin:src,credit:src==='mine'?'':$('credit').value.trim(),ok:src==='mine'||rights,from:null,to:null};
  images.set(p,await imageFor(data));added.push(p);target?.photos.push(p);success.push(i);existing.add(data)
  }catch{skipped.push(f.name+' (JPG 또는 PNG로 변환 필요)')}finally{URL.revokeObjectURL(url);$('progress').value=(i+1)/files.length}
  }
@@ -840,7 +928,7 @@ let thumbFocus=-1;
 function secondsLabel(value){return Number(value.toFixed(2))+'초'}
 function printStrip(){
  if(pub||locked)return;
- thumbFocus=-1;
+ thumbFocus=-1;updatePlan();
  $('storyboard').hidden=!seq.length;
  $('timing').textContent=seq.length+'장 · '+T+'초';
  const cards=seq.map((s,i)=>{
@@ -873,13 +961,88 @@ function editCut(fn){
  if(fn(p,M.groups[s.g])===false)return;
  pi=group().photos.indexOf(p);score=null;typing=null;markDirty();refresh();printStrip()
 }
+const pictureScores=new WeakMap();
+function coverScore(p,im){
+ if(!im)return 0;
+ if(pictureScores.has(p))return pictureScores.get(p);
+ let score=Math.min(1,im.naturalHeight/1600)*.35;
+ try{
+ const c=document.createElement('canvas');c.width=32;c.height=32;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,32,32);
+ const bytes=x.getImageData(0,0,32,32).data;let energy=0,clipped=0,sum=0;
+ for(let i=0;i<bytes.length;i+=4){
+ const luma=(bytes[i]*.3+bytes[i+1]*.59+bytes[i+2]*.11)/255;
+ energy+=luma*luma;sum+=luma;if(luma<.04||luma>.96)clipped++
+ }
+ const avg=sum/1024;
+ score+=Math.min(.5,2*Math.sqrt(Math.max(0,energy/1024-avg*avg)))-Math.abs(avg-.54)-clipped/1024
+ }catch{}
+ pictureScores.set(p,score);return score
+}
+function propose(g,pace,keep){
+ const previous=g.photos.find(p=>p.cover);
+ let best=previous||g.photos[0],high=-Infinity;
+ const cuts=g.photos.map((p,i)=>{
+ const im=images.get(p),ratio=im?im.naturalWidth/im.naturalHeight:1;
+ const overview=['객실 전경','전망','거실','테라스'].includes(p.scene),detail=['욕실','업무 공간','침대 옆'].includes(p.scene);
+ const score=coverScore(p,im)+(p.scene==='객실 전경'?.8:overview?.45:detail?-.25:0);
+ if(!previous&&score>high){best=p;high=score}
+ const longText=Array.from(p.caption||'').length>22;
+ const normal=overview||longText?5:detail?3:4;
+ const duration=pace==='quick'?(longText?4:overview?3:2):pace==='calm'?normal+2:normal;
+ const manualMotion=p.from||p.to||keep&&p.motion&&p.motion!=='auto'&&p.motion!==p.suggestedMotion;
+ const move=ratio>2.15||overview&&ratio>1.7?'fit':detail||p.scene==='입구'?'in':p.scene==='전망'?'out':'auto';
+ const fixed=keep&&(p.holdSet||hold(p)!==4&&hold(p)!==p.suggestedHold);
+ return {p,duration:fixed?hold(p):duration,move:manualMotion?(p.motion||'auto'):move,manual:!!manualMotion,fixed:!!fixed}
+ });
+ return {g,cuts,best,total:cuts.reduce((n,c)=>n+c.duration,0)}
+}
+function proposals(){
+ return selected().filter(r=>r.g.photos.length).map(({g,i})=>({...propose(g,$('pace').value,$('keepManual').checked),i}))
+}
+function updatePlan(){
+ if(pub||locked||tab!==2||!$('autoStudio').open)return;
+ const plans=proposals();$('autoPlans').replaceChildren();let sum=0;
+ for(const {i,cuts,total,best} of plans){
+ sum+=total;
+ const row=el('div','');row.className='routeProposal';
+ const notes=cuts.map(({p,duration},n)=>(p===best?'★ ':'')+(p.scene||n+1+'번')+' '+duration+'초');
+ row.append(el('span',label(i)+' · '+cuts.length+'장'),el('small',notes.join(' → ')));$('autoPlans').append(row)
+ }
+ const length=Number(M.seconds)||Math.min(60,sum);
+ $('autoSummary').textContent=sum?'★ 표지 · 합계 '+sum+'초'+(length!==sum?' → 내보낼 영상 '+length+'초로 조정':'')+' · 한 번에 실행 취소 가능':'사진이 있는 묶음을 선택하세요.';
+ $('applyTour').disabled=$('previewTour').disabled=!sum
+}
+function applyPlan(preview){
+ if(locked||pub||tab!==2||!seq.length)return;
+ stop();const plans=proposals();
+ for(const {cuts,best} of plans)for(const {p,duration,move,manual,fixed} of cuts){
+ if(!fixed){p.hold=p.suggestedHold=duration;p.holdSet=false}
+ if(!manual){p.motion=p.suggestedMotion=move}
+ p.cover=p===best
+ }
+ typing=null;score=null;markDirty();refresh();setView('tall');jump(0);updatePlan();
+ $('cutNote').textContent='편집 제안을 적용했습니다. 이전 상태는 실행 취소로 복원하세요.';
+ if(preview)play()
+}
+function setupPlanner(){
+ $('autoStudio').ontoggle=updatePlan;
+ $('pace').onchange=$('keepManual').onchange=updatePlan;
+ $('applyTour').onclick=()=>applyPlan(false);$('previewTour').onclick=()=>applyPlan(true);
+ for(const id of ['scene','hold','cutCaption','cutBefore','cutAfter','sortScenes','coverPick','cutEdit','movement','caption']){
+ const pause=()=>{if(playing){stop();follow()}};
+ $(id).addEventListener('pointerdown',pause);$(id).addEventListener('focus',pause)
+ }
+}
+
 function setupCuts(){
+ setupFolders();setupPlanner();
  options($('scene'),sceneTypes.map((v,i)=>[v,v||'미지정']),'');
  options($('hold'),Array.from({length:12},(_,i)=>[i+1,(i+1)+'초'+(i===3?' · 기본':'')]),4);
- $('hold').onchange=()=>editCut(p=>{p.hold=+$('hold').value});
+ $('hold').onchange=()=>editCut(p=>{p.hold=+$('hold').value;p.holdSet=true;p.suggestedHold=0});
  $('scene').onchange=()=>editCut(p=>{p.scene=$('scene').value});
  $('cutCaption').onfocus=()=>{stop();follow()};
- $('cutCaption').oninput=()=>{const s=current(t);if(!s||pub||locked)return;s.p.caption=$('cutCaption').value;$('caption').value=s.p.caption;markDirty();checkReady();draw()};
+ $('cutCaption').oninput=()=>{const s=current(t);if(!s||pub||locked)return;s.p.caption=$('cutCaption').value;updatePlan();$('caption').value=s.p.caption;markDirty();checkReady();draw()};
  $('cutEdit').onclick=()=>{const s=current(t);if(!s)return;tabTo(1);selectPic(s.g,s.n);$('movement').focus()};
  $('playHere').onclick=()=>{if(!seq.length)return;stop();jump(current(t).start);if(view==='compare')setView('tall');play()};
  $('coverPick').onclick=()=>editCut((p,g)=>{const next=!p.cover;g.photos.forEach(x=>x.cover=false);p.cover=next});
@@ -914,7 +1077,7 @@ function bind(){
  };
  $('delete').onclick=()=>{if(shot()&&confirm('선택한 사진을 프로젝트에서 뺄까요?')){group().photos.splice(pi,1);pi=Math.max(0,pi-1);update()}};
  for(let [id,key] of [['gname','name'],['ginfo','info']])$(id).oninput=()=>{group()[key]=$(id).value;markDirty();currentFields();draw()};
- $('movement').onchange=()=>{if(shot()){shot().motion=$('movement').value;shot().from=shot().to=null;update()}};
+ $('movement').onchange=()=>{if(shot()){shot().motion=$('movement').value;shot().suggestedMotion='';shot().from=shot().to=null;update()}};
  $('goMissing').onclick=()=>{let s=seq.find(q=>!q.p.ok);if(s){tabTo(1);selectPic(s.g,s.n);let d=$('photoOk').closest('details');if(d)d.open=true;$('photoOk').focus()}};
  $('caption').oninput=()=>{shot().caption=$('caption').value;markDirty();draw()};
  $('photoOrigin').onchange=()=>{let p=shot();p.origin=$('photoOrigin').value;p.ok=p.origin==='mine';p.credit='';update()};
@@ -1161,7 +1324,7 @@ return mp4(v,avc,a,asc)
 }finally{if(enc&&enc.state!=='closed')enc.close();if(ae&&ae.state!=='closed')ae.close()}}
 
 function offlineBackup(project,editor){
- const entries=[['Stay-Notes-3.0.html',editor],['Stay-Notes-Project.json',project],['README-KO.txt','Stay Notes 3.0  |  개인용 백업\r\n\r\n1. 압축을 풀고 Stay-Notes-3.0.html을 Chrome 또는 Edge로 여세요. 저장한 시점의 사진과 원고가 들어 있습니다.\r\n2. 다른 버전으로 옮기려면 새 편집기의 불러오기에서 Stay-Notes-Project.json을 선택하세요.\r\n3. 작업을 마치면 새 백업을 내려받으세요. 기존 압축 파일은 자동으로 바뀌지 않습니다.\r\n\r\n이 파일에는 공개하지 않은 원고, 메모, 링크와 사진 사본이 들어갈 수 있습니다. 외부에는 완성한 영상이나 감상용 파일만 전달하세요. 원본 사진과 사용 허가 자료는 별도로 보관하세요.\r\n']];
+ const entries=[['Stay-Notes-3.1.html',editor],['Stay-Notes-Project.json',project],['README-KO.txt','Stay Notes 3.1  |  개인용 백업\r\n\r\n1. 압축을 풀고 Stay-Notes-3.1.html을 Chrome 또는 Edge로 여세요. 저장한 시점의 사진과 원고가 들어 있습니다.\r\n2. 다른 버전으로 옮기려면 새 편집기의 불러오기에서 Stay-Notes-Project.json을 선택하세요.\r\n3. 작업을 마치면 새 백업을 내려받으세요. 기존 압축 파일은 자동으로 바뀌지 않습니다.\r\n\r\n이 파일에는 공개하지 않은 원고, 메모, 링크와 사진 사본이 들어갈 수 있습니다. 외부에는 완성한 영상이나 감상용 파일만 전달하세요. 원본 사진과 사용 허가 자료는 별도로 보관하세요.\r\n']];
  return archiveFiles(entries)
 }
 const crcTable=new Uint32Array(256);
@@ -1250,7 +1413,7 @@ function saveEvents(){
  try{
  const data={...M,exportGroup:roomPosition()};
  const zip=offlineBackup(JSON.stringify(data),packageHTML(data));
- download(zip,'application/zip',fileName()+'-Stay-Notes-3.0-backup.zip');
+ download(zip,'application/zip',fileName()+'-Stay-Notes-3.1-backup.zip');
  const rev=revision;$('savedMessage').textContent='개인용 백업 ZIP · 다운로드 폴더를 확인하세요.';$('savedConfirm').hidden=false;
  $('savedConfirm').onclick=()=>savedAt(rev,'백업 ZIP 다운로드 확인 완료')
  }catch(e){$('savedMessage').textContent=e.message||'백업을 만들지 못했습니다. JSON으로 저장하세요.'}
@@ -1259,7 +1422,7 @@ function saveEvents(){
  if(pub||locked)return;
  try{
  const data={...M,exportGroup:roomPosition()};
- download(packageHTML(data),'text/html;charset=utf-8',fileName()+'-Stay-Notes-3.0.html');
+ download(packageHTML(data),'text/html;charset=utf-8',fileName()+'-Stay-Notes-3.1.html');
  const rev=revision;$('savedMessage').textContent='개인용 HTML 저장 요청 · 사진과 비공개 원고가 포함됩니다.';$('savedConfirm').hidden=false;
  $('savedConfirm').onclick=()=>savedAt(rev,'편집용 HTML 다운로드 확인 완료')
  }catch{$('savedMessage').textContent='편집용 HTML을 만들지 못했습니다. 프로젝트 저장을 이용하세요.'}
@@ -1309,14 +1472,32 @@ function realtime(){
  })
 }
 function checkMovie(url){
- return new Promise(ok=>{let v=$('result'),done=false,timer=setTimeout(()=>finish(false),8000);
- function finish(value){if(done)return;done=true;clearTimeout(timer);v.onerror=v.onloadedmetadata=v.onloadeddata=v.onseeked=null;ok(value)}
- v.onerror=()=>finish(false);v.onloadedmetadata=()=>{if(Number.isFinite(v.duration))v.currentTime=Math.min(T/2,v.duration*.5)};
- v.onseeked=()=>finish(v.videoWidth===W&&v.videoHeight===H&&Number.isFinite(v.duration)&&Math.abs(v.duration-T)<.6);
- v.onloadeddata=()=>{if(!Number.isFinite(v.duration))finish(false)};
- v.hidden=false;v.src=url;v.load()})
+ return new Promise(ok=>{
+ const v=$('result');let done=false,seeking=false,measured=0;
+ const timer=setTimeout(()=>finish(false),8000);
+ function finish(pass){
+ if(done)return;done=true;clearTimeout(timer);
+ v.onerror=v.onloadedmetadata=v.onloadeddata=v.onseeked=v.ondurationchange=v.onprogress=v.oncanplay=null;
+ ok(pass)
+ }
+ function inspect(){
+ if(done||seeking||v.readyState<1)return;
+ try{
+ const duration=v.duration;
+ const end=v.seekable?.length?v.seekable.end(v.seekable.length-1):0;
+ measured=Number.isFinite(duration)&&duration>0?duration:Number.isFinite(end)&&end>0?end:0;
+ if(!measured||Math.abs(measured-T)>=.6)return;
+ seeking=true;v.currentTime=measured/2
+ }catch{seeking=false}
+ }
+ v.onerror=()=>finish(false);
+ v.onseeked=()=>{if(seeking)finish(v.videoWidth===W&&v.videoHeight===H&&Math.abs(v.currentTime-measured/2)<.35&&Math.abs((Number.isFinite(v.duration)?v.duration:measured)-T)<.6)};
+ v.onloadedmetadata=v.onloadeddata=v.ondurationchange=v.onprogress=v.oncanplay=inspect;
+ v.hidden=false;v.src=url;v.load()
+ })
 }
 async function renderVideo(){
+ if(seq.length>T*30)throw Error('장면 수가 전체 프레임 수보다 많습니다. 영상 길이를 늘리거나 객실별로 저장하세요.');
  try{return await encode()}catch(e){verify();if(!window.MediaRecorder)throw Error('이 브라우저는 영상 저장을 지원하지 않습니다.');return realtime()}
 }
 async function movie(){
@@ -1329,7 +1510,7 @@ async function movie(){
  }finally{recording=false;hush();t=0;manual=null;whole=false;follow();draw()}
 }
 function stamp(s){let q=Math.round(s*1000);return [Math.floor(q/3600000),Math.floor(q/60000)%60,Math.floor(q/1000)%60].map(a=>String(a).padStart(2,'0')).join(':')+','+String(q%1000).padStart(3,'0')}
-function subtitles(){return seq.map((s,i)=>[i+1,stamp(s.start)+' --> '+stamp(s.end),[notice(),label(s.g),s.p.caption||sInfo(s)].filter(Boolean).join('\n')].join('\n')).join('\n\n')}
+function subtitles(){if(seq.length>T*30)throw Error('시간을 늘리거나 장면을 줄여 주세요.');return seq.map((s,i)=>[i+1,stamp(s.start)+' --> '+stamp(s.end),[notice(),label(s.g),s.p.caption||sInfo(s)].filter(Boolean).join('\n')].join('\n')).join('\n\n')}
 function draftCheck(){
  if(!$('output').value.trim())return say('먼저 초안을 작성하세요.'),false;
  if(unknownDraftURL($('output').value)&&!confirm('공개 목록과 다른 URL이 남아 있습니다. 공개를 해제한 주소나 이전 숙소 주소가 없는지 확인하셨나요?'))return false;
