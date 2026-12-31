@@ -67,7 +67,7 @@ function status(i){if(i.result&&/조사 중|제작 중/.test(i.result.text))retu
 function projectRows(items){return items.length?items.map(i=>row(i.demo?'guide':'folder',getTitle(i),(i.x?.program||i.m.city||'직접 편집')+' · '+(i.x?.channel||'3.1 프로젝트'),pill(...status(i))+btn('open','열기','small','',i.id),'blue')).join(''):empty('folder','첫 숙소를 추가해 보세요','링크를 등록하거나 3.1 프로젝트를 불러올 수 있어요.',btn('blank','사진으로 시작','small','image'))}
 function home(){
  const total=S.items.filter(i=>!i.demo),m=metrics(month());const overlap=m.r.some(x=>x.channel==='분류 전'&&[...m.d,...m.r].some(y=>x!==y&&x.platform===y.platform));
- return '<div class="stack home"><section class="hero"><div class="entry"><small class="eyebrow">'+(online?'공식 사진 찾기　→　구조 추정　→　룸투어':'데스크톱 · 이 기기에 저장')+'</small><h1>어느 숙소를 둘러볼까요?</h1><p>'+(online?'숙소명을 입력하세요. 공식 객실 사진에서 같은 공간을 찾아 시점을 연결합니다. 연결할 수 없는 곳은 사진에 보이는 범위만 보여 드려요.':'사진에서 구조를 추정하고 영상을 저장하세요. 숙소명·링크 자동 검색은 '+ext('http://127.0.0.1:4317/','온라인 앱')+'에서 시작할 수 있어요.')+'</p><div class="url">'+ic('link')+'<input type="text" inputmode="text" autocomplete="off" aria-label="숙소명 또는 링크" id="url" placeholder="숙소명과 도시"><button class="primary" data-do="start" id="start">'+(online?'룸투어 시작':'작업 열기')+'</button></div><div class="opts"><div class="segment"><button id="auto" class="active" data-do="auto" aria-pressed="true">자동</button><button id="aff" data-do="aff" aria-pressed="false">제휴 링크</button><button id="org" data-do="org" aria-pressed="false">일반 링크</button></div><button data-do="settings" id="toggle">'+ic('tune')+'<span id="chosen">네이버 블로그</span></button></div><div id="more" hidden class="stack"><div class="pair"><label>제휴 프로그램<select id="program"><option value="">자동 판별</option>'+options(C.programs)+'</select></label><label>승인된 채널<select id="media">'+options(C.media)+'</select></label></div>'+field('단축 주소의 도착지 · 선택','landing','','일반 숙소 상세 URL')+'<label class="check"><input type="checkbox" id="verified">발급처와 최종 숙소를 확인했습니다.</label></div><div id="check" role="status"></div><div class="shortcuts">'+(online?btn('pair-tour','사진으로 걷기 · 히메지','small','film')+btn('live-tour','실사 360° · 그란비스타','small','film')+btn('model-tour','도면 3D · 오키나와','small','image')+btn('sources','제휴 자료 연결','small','link'):btn('online-room','입력한 숙소명으로 온라인 룸투어','small','link'))+btn('blank','사진부터 추가','small','image')+'<a class="link" href="#bot">'+ic('bot')+'진행 상황 보기</a></div></div><figure class="heroPhoto"><img alt="발코니와 두 침대가 보이는 효고의 호텔 객실" src="'+sampleSrc+'"><figcaption>'+btn('sample','추정 룸투어 체험','small','film')+ext(photoURL,'사진 · '+photoBy,'credit')+'</figcaption></figure></section><div class="stats">'+stat('folder','전체 프로젝트',total.length+'개')+stat('clock','결과 대기',total.filter(pending).length+'건','blue')+stat('wallet',Number(month().slice(5))+'월 확정 수익',overlap?'대조 필요':m.has?money(m.income):'미입력','gold')+'</div><div class="columns"><section class="panel"><div class="spread"><h2>최근 프로젝트</h2><a class="link" href="#folder">전체 보기</a></div>'+projectRows(total.slice(0,4))+'</section><section class="panel"><div class="spread"><h2>에이전트 현황</h2><a href="#bot" class="link">활동 기록</a></div>'+agentRows()+'</section></div></div>'
+ return '<div class="stack home"><section class="hero"><div class="entry"><small class="eyebrow">'+(online?'공식 사진 찾기　→　구조 추정　→　룸투어':'데스크톱 · 이 기기에 저장')+'</small><h1>어느 숙소를 둘러볼까요?</h1><p>'+(online?'숙소명을 입력하세요. 공식 객실 사진에서 같은 공간을 찾아 시점을 연결합니다. 연결할 수 없는 곳은 사진에 보이는 범위만 보여 드려요.':'사진에서 구조를 추정하고 영상을 저장하세요. 숙소명·링크 자동 검색은 '+ext('http://127.0.0.1:4317/','온라인 앱')+'에서 시작할 수 있어요.')+'</p><div class="url">'+ic('link')+'<input type="text" inputmode="text" autocomplete="off" aria-label="숙소명 또는 링크" id="url" placeholder="숙소명과 도시"><button class="primary" data-do="start" id="start">'+(online?'룸투어 시작':'작업 열기')+'</button></div><div class="opts"><div class="segment"><button id="auto" class="active" data-do="auto" aria-pressed="true">자동</button><button id="aff" data-do="aff" aria-pressed="false">제휴 링크</button><button id="org" data-do="org" aria-pressed="false">일반 링크</button></div><button data-do="settings" id="toggle">'+ic('tune')+'<span id="chosen">네이버 블로그</span></button></div><div id="more" hidden class="stack"><div class="pair"><label>제휴 프로그램<select id="program"><option value="">자동 판별</option>'+options(C.programs)+'</select></label><label>승인된 채널<select id="media">'+options(C.media)+'</select></label></div>'+field('단축 주소의 도착지 · 선택','landing','','일반 숙소 상세 URL')+'<label class="check"><input type="checkbox" id="verified">발급처와 최종 숙소를 확인했습니다.</label></div><div id="check" role="status"></div><div class="shortcuts">'+(online?btn('multi-tour','세 시점 걷기 · 나하','small','film')+btn('pair-tour','사진으로 걷기 · 히메지','small','film')+btn('live-tour','실사 360° · 그란비스타','small','film')+btn('model-tour','도면 3D · 오키나와','small','image')+btn('sources','제휴 자료 연결','small','link'):btn('online-room','입력한 숙소명으로 온라인 룸투어','small','link'))+btn('blank','사진부터 추가','small','image')+'<a class="link" href="#bot">'+ic('bot')+'진행 상황 보기</a></div></div><figure class="heroPhoto"><img alt="발코니와 두 침대가 보이는 효고의 호텔 객실" src="'+sampleSrc+'"><figcaption>'+btn('sample','추정 룸투어 체험','small','film')+ext(photoURL,'사진 · '+photoBy,'credit')+'</figcaption></figure></section><div class="stats">'+stat('folder','전체 프로젝트',total.length+'개')+stat('clock','결과 대기',total.filter(pending).length+'건','blue')+stat('wallet',Number(month().slice(5))+'월 확정 수익',overlap?'대조 필요':m.has?money(m.income):'미입력','gold')+'</div><div class="columns"><section class="panel"><div class="spread"><h2>최근 프로젝트</h2><a class="link" href="#folder">전체 보기</a></div>'+projectRows(total.slice(0,4))+'</section><section class="panel"><div class="spread"><h2>에이전트 현황</h2><a href="#bot" class="link">활동 기록</a></div>'+agentRows()+'</section></div></div>'
 }
 function folders(){return '<div class="stack">'+heading('프로젝트','기기에서 편집한 원고와 Pages의 결과를 함께 확인하세요.',btn('restore','파일 불러오기','','upload'))+'<div class="row"><a href="#home" class="btn primary">'+ic('plus')+'링크 등록</a>'+btn('blank','직접 만들기')+btn('backup','전체 백업','','down')+'</div><section class="panel stack"><input type="search" id="find" placeholder="숙소명, 제휴사 또는 관리번호 검색" aria-label="프로젝트 검색"><div id="rows">'+projectRows(S.items)+'</div></section></div>'}
 const attention=i=>status(i)[1]==='warn'||!!(i.result?.url&&!pending(i)&&!i.imported)||i.m.groups.some(g=>g.photos.some(p=>!p.ok));
@@ -239,8 +239,9 @@ async function collect(i,options={},preferred){
     try{
      const bundle=await space.analyze(g),{inf}=bundle;
      if(inf.connected.length>1){
-      const match=window.SNRoute.candidates(bundle)[0];
-      const score=(match?2+match.score:0)+(g.photos.every(p=>p.ok)?10:0)+inf.confidence+.08*inf.connected.length;
+      const pairs=window.SNRoute.candidates(bundle),match=pairs[0];
+      const chain=pairs.length>1&&window.SNRoute.chains(bundle,pairs)[0];
+      const score=(chain?4:0)+(match?2+match.score:0)+(g.photos.every(p=>p.ok)?10:0)+inf.confidence+.08*inf.connected.length;
       if(score>strength){best=g;strength=score}
      }
     }catch{}
@@ -464,7 +465,7 @@ async function mountViewer(){
    if(!i.demo&&!clip&&$('journey'))route=window.SNRoute.create(v);
    if(route){
     a.route=route;
-    const mode=route.mode==='sphere'?'360° 실사 사진':route.mode==='pair'?'객실 사진 2장 연결 · 시야 약 '+route.span+'°':'한 시점 안에서 이동';
+    const mode=route.mode==='sphere'?'360° 실사 사진':route.mode!=='single'?'객실 사진 '+route.ids.length+'장 연결 · 시야 약 '+route.span+'°':'한 시점 안에서 이동';
     const key=JSON.stringify([mode,route.ids,g.name]);
     journey=window.SNJourney.mount($('journey'),route,{
      hotel:getTitle(i),room:g.name,auto:route.photos.every(p=>p.fromGallery),
@@ -478,7 +479,8 @@ async function mountViewer(){
    }
   }catch{journey?.dispose();journey=null;route=null;if($('journey'))$('journey').hidden=true}
   a.roam=window.SNRoam.mount($('perspective'),{plan:v.walk.plan,getTime:()=>a.t,pause:()=>{journey?.pause();play(false);explorer?.pause()},draw:pose=>draw(a.t,pose),reset:$('roam-reset'),forward:$('roam-forward'),back:$('roam-back')});
-  $('spaceStatus').textContent=multi?'사진 '+inf.connected.length+'장 연결 · 공통점 '+points+'개':'단일 시점 추정 · 연결 미확인';
+  const order=route?.mode==='multi'||route?.mode==='pair'?route.ids:[];
+  $('spaceStatus').textContent=order.length?'영상 '+order.length+'시점 · 공통점 '+route.metrics.matches+'개':multi?'사진 '+inf.connected.length+'장 연결 · 공통점 '+points+'개':'단일 시점 추정 · 연결 미확인';
   $('spaceStatus').className='pill '+(multi?'good':'warn');
   const area=v.photos[inf.anchor].zone,facts=v.photos[inf.anchor].facts;
   const factLine=[facts?.size,facts?.rooms,facts?.bed].filter(Boolean).join(' · ');
@@ -486,7 +488,7 @@ async function mountViewer(){
   $('roomFacts').textContent='호텔 안내 기준  '+factLine+'  ·  아래 도면은 사진에 보이는 범위만 표시합니다.';
   $('evidence').textContent=(area?area+' · ':'')+(inf.manual?'경계 직접 보정':('경계 '+inf.edges+'개 감지'))+' · 기준 사진 '+(g.photos.indexOf(v.photos[inf.anchor])+1)+'번'+(g.photos.length>12?' · 선택 순서대로 최대 12장 분석':'');
   $('warnings').textContent=inf.notes.join(' ');
-  $('pairs').innerHTML=v.photos.map((p,k)=>'<button type="button" class="matchTile" data-do="inspect-photo" data-v="'+k+'" aria-label="객실 원본 '+(k+1)+' 확대"><img src="'+e(p.data)+'" alt="객실 자료 '+(k+1)+'"><span>'+e(k===inf.anchor?'기준':v.walk.fused.includes(k)?'정합 반영':inf.connected.includes(k)?'위치 대조':'연결 제외')+'</span></button>').join('');
+  $('pairs').innerHTML=v.photos.map((p,k)=>'<button type="button" class="matchTile" data-do="inspect-photo" data-v="'+k+'" aria-label="객실 원본 '+(k+1)+' 확대"><img src="'+e(p.data)+'" alt="객실 자료 '+(k+1)+'"><span>'+e(order.includes(k)?'경로 '+(order.indexOf(k)+1):order.length?'영상 제외':k===inf.anchor?'기준':v.walk.fused.includes(k)?'정합 반영':inf.connected.includes(k)?'위치 대조':'연결 제외')+'</span></button>').join('');
   $('planeBox').innerHTML='<div class="alignment"><img alt="추정한 안쪽 벽 경계" src="'+e(v.photos[inf.anchor].data)+'"><span id="bounds"></span></div>'+inf.wall.map((n,k)=>'<label>'+['왼쪽','위','오른쪽','아래'][k]+'<input type="range" min="0" max="1000" step="1" id="edge'+k+'" value="'+Math.round(1000*n)+'"></label>').join('')+'<div class="row">'+btn('wall-save','벽 위치 적용','small')+btn('wall-clear','자동 추정 복원','small')+'</div>';
   moveBounds();
   $('play').disabled=false;$('seek').disabled=false;$('spaceActions').hidden=false;
@@ -692,6 +694,7 @@ async function action(a,v,b){
  case 'sync':await sync();break;
  case 'view':view=v;go();break;
  case 'disconnect':try{localStorage.setItem('snLinked','no')}catch{}linked=false;errSync='';go();toast('자동 새로고침을 껐습니다. Pages 예약은 유지됩니다.');break;
+ case 'multi-tour':await previewName('다이와 로이넷 호텔 오키나와 겐초마에','할리우드 트윈');break;
  case 'pair-tour':await previewName('호텔 몬토레 히메지','럭셔리 트윈');break;
  case 'live-tour':await previewName('그란비스타 쓰노시마');break;
  case 'model-tour':await previewName('호텔 몬토레 오키나와','디럭스');break;

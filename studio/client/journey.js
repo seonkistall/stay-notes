@@ -8,6 +8,10 @@
     <canvas id="journey-live" width="1280" height="720" tabindex="0" aria-describedby="journey-help"></canvas>
     <video id="journey-review" aria-label="완성 영상" preload="metadata" muted playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture hidden></video>
     <h2 id="journey-mode"></h2>
+    <div id="journey-steps" hidden>
+     <button type="button" id="journey-back" aria-label="경로에서 뒤로 한 걸음">← 뒤로</button>
+     <button type="button" id="journey-forward" aria-label="경로에서 앞으로 한 걸음">앞으로 →</button>
+    </div>
     <div class="jr-tools">
      <button type="button" id="journey-center" title="원래 시점" aria-label="원래 시점">${icon('M3 10a9 9 0 1 1 2 8M3 4v6h6M9 12h6m-3-3v6')}</button>
      <button type="button" id="journey-full" title="전체 화면" aria-label="전체 화면">${icon('M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5')}</button>
@@ -68,19 +72,21 @@
   const status=$('status'),make=$('make'),watch=$('watch'),save=$('save'),video=$('review'),progress=$('progress');
   const ctrl=new AbortController(),on=(target,type,fn)=>target.addEventListener(type,fn,{signal:ctrl.signal});
   const reduce=root.matchMedia('(prefers-reduced-motion: reduce)');
-  const {photos,mode,duration}=route,sphere=mode==='sphere',look=sphere||mode==='pair';
+  const {photos,mode,duration}=route,sphere=mode==='sphere',multi=mode==='multi',look=sphere||mode==='pair'||multi;
   const allowed=()=>photos.length>0&&(photos.every(p=>p.provider==='licensed')||authorized?.()===true);
   const preview=()=>photos.length>0&&photos.every(p=>['official','partner','licensed'].includes(p.provider));
   const modeText=sphere?'360° 파노라마':look?'사진 '+photos.length+'장 연결':'기준 사진 안에서 보기';
   const hint=sphere?'한 지점에서 촬영한 360° 사진으로 이동을 추정했습니다.':look?'사진의 공통점으로 약 '+Math.round(route.span)+'° 범위의 움직임을 추정했습니다.':'기준 사진에 보이는 영역만 보여 드립니다. 다른 각도에서 찍은 사진이 있으면 추가해 보세요.';
   $('mode').textContent=modeText;
-  $('help').textContent=hint+(look?' 드래그하거나 방향키로 시선을 돌리세요.':'');
+  $('help').textContent=hint+(look?' 드래그하거나 방향키로 시선을 돌리세요.':'')+
+    (multi?' 앞뒤 버튼이나 W, S 키로 추정 경로를 따라 움직일 수 있습니다.':'');
+  $('steps').hidden=!multi;
   canvas.setAttribute('aria-label',[room,modeText,'스페이스바로 재생하거나 멈추기'].filter(Boolean).join(' · '));
   canvas.classList.toggle('jr-look',look);$('center').hidden=!look;
   credits($('credit'),photos);
   let t=0,playing=false,raf=0,last=0,drag=null,job=null,queued=!!auto,url='',file=null,review=true,interacted=false;
-  let yaw=0,pitch=0,targetX=0,targetY=0;
-  let movingWidth=960,avg=0,count=0,rest=0;
+  let goal=null,yaw=0,pitch=0,targetX=0,targetY=0;
+  let movingWidth=multi?736:960,avg=0,count=0,rest=0;
   const alive=()=>!ctrl.signal.aborted&&host.isConnected;
   const schedule=()=>{if(!raf&&!document.hidden&&alive())raf=requestAnimationFrame(frame)};
   // Estimate the interactive resolution from this device's draw time. The
@@ -92,7 +98,7 @@
    route.draw(cx,t,{yaw,pitch});
    if(moving){
     avg+=performance.now()-start;
-    if(++count===6){
+    if(++count===(multi?3:6)){
      const ms=avg/count;
      if(ms>32||ms<14) movingWidth=clamp(Math.round(movingWidth*Math.sqrt(23/Math.max(2,ms))/32)*32,512,1280);
      avg=0;count=0
@@ -105,19 +111,23 @@
    play.innerHTML=(playing?pauseIcon:playIcon)+'<span>'+(playing?'일시 정지':t===1?'다시 보기':'재생')+'</span>'
   }
   function stop(){
-   playing=false;drag=null;cancelAnimationFrame(raf);raf=0;last=0;button()
+   goal=null;playing=false;drag=null;cancelAnimationFrame(raf);raf=0;last=0;button()
   }
   function pause(){
    interacted=true;stop();video.pause();
    if(canvas.width!==1280&&video.hidden&&alive())draw()
   }
+  function yieldToMotion(){
+   clearTimeout(rest);
+   if(job){queued=true;job.abort()}
+  }
   function settle(){
    clearTimeout(rest);
    rest=setTimeout(()=>{
-    if(!alive()||playing||document.hidden||!video.hidden)return;
+    if(!alive()||playing||drag||goal!==null||document.hidden||!video.hidden)return;
     if(canvas.width!==1280)draw();
     if(queued&&!job)encode()
-   },230)
+   },multi?1450:300)
   }
   function frame(now){
    raf=0;
@@ -126,32 +136,50 @@
    const mix=reduce.matches?1:1-Math.exp(-dt*19);
    yaw+=(targetX-yaw)*mix;pitch+=(targetY-pitch)*mix;
    if(playing)t=Math.min(1,t+dt/duration);
-   const moving=playing&&t<1||Math.abs(targetX-yaw)+Math.abs(targetY-pitch)>.0004;
+   if(goal!==null){
+    t+=(goal-t)*(reduce.matches?1:1-Math.exp(-dt*10));
+    if(Math.abs(t-goal)<.0006){t=goal;goal=null}
+   }
+   const moving=goal!==null||playing&&t<1||Math.abs(targetX-yaw)+Math.abs(targetY-pitch)>.0004;
    draw(moving);
    if(playing&&t>=1){stop();if(queued)encode();return}
-   if(moving)schedule();else last=0
+   if(moving)schedule();else{last=0;if(queued&&!job)settle()}
   }
   function start(){
    if(!alive()||document.hidden)return;
    if(job){queued=true;job.abort()}
    onPlay?.();video.pause();if(t>=1)t=0;
-   playing=true;last=0;button();schedule()
+   goal=null;playing=true;last=0;button();schedule()
   }
   function toggle(){
    interacted=true;
    if(playing){pause();if(queued)encode()}else start()
   }
   function aim(x,y){
+   yieldToMotion();
    const limit=clamp((route.span||30)*Math.PI/360,.05,.75);
    targetX=sphere?x:clamp(x,-limit,limit);
    targetY=clamp(y,sphere?-1.1:-.21,sphere?1.1:.21);
    schedule()
   }
+  function stepBy(direction){
+   if(!multi||!video.hidden)return;
+   const next=clamp((goal??t)+direction*1.2/duration,0,1);
+   interacted=true;stop();onPlay?.();
+   yieldToMotion();goal=next;schedule()
+  }
+  if(multi){
+   on($('back'),'click',()=>stepBy(-1));
+   on($('forward'),'click',()=>stepBy(1))
+  }
   on(play,'click',toggle);
   on(seek,'input',()=>{
-   interacted=true;stop();t=+seek.value/1000;draw(true);button();settle()
+   interacted=true;stop();yieldToMotion();t=+seek.value/1000;draw(true);button();settle()
   });
   on(canvas,'keydown',e=>{
+   if(multi&&(e.code==='KeyW'||e.code==='KeyS')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault();stepBy(e.code==='KeyW'?1:-1);return
+   }
    if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)toggle();return}
    if(!look||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.code))return;
    e.preventDefault();interacted=true;
@@ -171,7 +199,7 @@
     const scale=(sphere?2:.68)/Math.max(1,canvas.clientWidth);
     aim(drag.yaw-(e.clientX-drag.x)*scale,drag.pitch-(e.clientY-drag.y)*scale)
    });
-   on(canvas,'lostpointercapture',()=>{drag=null})
+   on(canvas,'lostpointercapture',()=>{drag=null;if(queued&&!playing)settle()})
   }
   const full=$('full');
   full.hidden=!document.fullscreenEnabled||!player.requestFullscreen;
@@ -208,6 +236,7 @@
   function ready(){
    make.textContent=allowed()?'영상 만들기':'검토 영상 만들기';
    make.hidden=!!file||!allowed()&&!preview();
+   if(queued&&!playing&&!file){status.textContent='이동을 멈추면 영상 제작을 시작합니다.';return}
    if(queued&&playing){status.textContent='둘러보기가 끝나면 자동으로 영상을 만듭니다.';return}
    if(!file)status.textContent=make.hidden?'사진의 출처와 편집·게시 권한을 확인하세요.':allowed()?'영상으로 저장할 수 있습니다.':'검토 영상은 이 화면에서만 볼 수 있습니다.'
   }
@@ -245,7 +274,7 @@
      job=null;progress.hidden=true;
      if(task.signal.aborted)ready();
      if(alive()&&!document.hidden){
-      if(queued&&!playing)encode();
+      if(queued&&!playing)settle();
       else if(!interacted&&!reduce.matches&&t<1&&file)start()
      }
     }

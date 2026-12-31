@@ -389,11 +389,54 @@ function appearance(A,B,pts,H){
  const median=a=>a.length?a.sort((a,b)=>a-b)[a.length>>1]:0;
  return {good,align:round(median(corrs)),chroma:round(median(chromas)),support:good.length}
 }
-function match(images,a,b){
+// Search a small foreground neighbourhood on the original raster. Require
+// textured patches and a reversible track, so a repeated pattern on a wall
+// cannot override a failed foreground check.
+function tracks(A,B,H,good){
+ function follow(a,b,x,y,u,v){
+  const at=Math.round(x*a.w),bt=Math.round(y*a.h);
+  if(at<9||bt<9||at>=a.w-9||bt>=a.h-9)return;
+  const base=at+bt*a.w;
+  let n=0,sum=0,sq=0,best;
+  for(let j=-8;j<=8;j+=2)for(let i=-8;i<=8;i+=2){
+   const g=a.g[base+i+j*a.w];
+   n++;sum+=g;sq+=g*g
+  }
+  const norm=n*sq-sum*sum;
+  if(norm<n*n*81)return;
+  const cx=Math.round(u*b.w),cy=Math.round(v*b.h);
+  for(let sy=cy-10;sy<=cy+10;sy++)for(let sx=cx-10;sx<=cx+10;sx++){
+   if(sx<9||sy<9||sx>=b.w-9||sy>=b.h-9)continue;
+   let ab=0,total=0,m2=0;
+   for(let j=-8;j<=8;j+=2)for(let i=-8;i<=8;i+=2){
+    const g=b.g[(sy+j)*b.w+sx+i];
+    ab+=a.g[base+j*a.w+i]*g;total+=g;m2+=g*g
+   }
+   const score=(n*ab-sum*total)/Math.sqrt(Math.max(1,norm*(n*m2-total*total)));
+   if(score>.84&&(!best||score>best.score))best={x:sx/b.w,y:sy/b.h,score}
+  }
+  return best
+ }
+ const list=[];
+ for(const {x,y} of A.points){
+  if(y<.46||list.length>=12||list.some(p=>Math.hypot(p.x-x,p.y-y)<.036))continue;
+  const [u,v]=project(H,x,y);
+  if(!(u>.02&&u<.98&&v>.4&&v<.98&&Math.max(y,v)>.51))continue;
+  if(good.some(p=>Math.hypot(p.x-x,p.y-y)<.02))continue;
+  const dest=follow(A,B,x,y,u,v);
+  if(!dest)continue;
+  const back=follow(B,A,dest.x,dest.y,x,y);
+  if(!back||Math.hypot((back.x-x)*A.w,(back.y-y)*A.h)>1.8)continue;
+  list.push({x,y,u:dest.x,v:dest.y,ratio:1})
+ }
+ return appearance(A,B,list,H).good
+}
+function match(images,a,b,bounded=false){
  const A=images[a],B=images[b];
  const out={a,b,inliers:0,dx:0,dy:0,confidence:0,duplicate:duplicate(A,B),accepted:false,H:null};
  if(out.duplicate)return out;
- const candidates=proposals(A,B);
+ const pairs=proposals(A,B);
+ const candidates=bounded?pairs.filter(p=>Math.abs(p.u-p.x)<.76&&Math.abs(p.v-p.y)<.2):pairs;
  let {H,kept}=consensus(candidates,.025);
  out.inliers=kept.length;
  if(!H||kept.length<6)return out;
@@ -402,11 +445,11 @@ function match(images,a,b){
   kept=refine(A,B,H,kept);H=fit(kept)||H;kept=kept.filter(p=>error(H,p)<.025**2);
  }
  out.inliers=kept.length;
- const area=Math.min(coverage(kept,'x','y'),coverage(kept,'u','v'));
+ let area=Math.min(coverage(kept,'x','y'),coverage(kept,'u','v'));
  const strong=kept.filter(p=>p.ratio<.70).length;
  // A single lamp, logo or repeated row of windows is not a second viewpoint.
  if(area<.0058||strong<5||kept.length<11||seed/candidates.length<.11)return out;
- const {good,align,chroma,support}=appearance(A,B,kept,H);
+ let {good,align,chroma,support}=appearance(A,B,kept,H);
  out.support=support;out.align=align;out.chroma=chroma;
  // Require independent, locally consistent patches. Decor of a different
  // colour and chance alignments do not establish a path between spaces.
@@ -414,16 +457,48 @@ function match(images,a,b){
  // A sea horizon plus a repeated curtain header can fit a convincing
  // homography across different rooms. Require detail in the foreground
  // of at least one view, outside the ceiling and horizon band.
+ if(images.length>=3&&good.length>=10&&align>=.55&&chroma<=16&&
+   (bounded||good.filter(p=>Math.max(p.y,p.v)>.5).length<2)&&
+   good.some(p=>Math.max(p.y,p.v)>.47)){
+  // The wall homography can miss a nearby bed. A second hypothesis models
+  // horizontal tracking. Only retain it after refitting the original model.
+  const dx=good.map(p=>p.u-p.x).sort((a,b)=>a-b)[good.length>>1];
+  const extra=tracks(A,B,H,good);
+  const flat=tracks(A,B,[1,0,dx,0,1,0,0,0],good.concat(extra));
+  const dy=good.map(p=>p.v-p.y).sort((a,b)=>a-b)[good.length>>1];
+  if(Math.abs(dy)>.01)flat.push(...tracks(A,B,[1,0,dx,0,1,dy,0,0],good.concat(extra,flat)));
+  const pool=good.concat(extra,flat.filter(p=>error(H,p)<.058**2));
+  if(pool.length>good.length){
+   const update=fit(pool)||fit(pool,true);
+   if(update){
+    const inliers=refine(A,B,update,kept.concat(pool.slice(good.length))).filter(p=>error(update,p)<.025**2);
+    const check=appearance(A,B,pool.filter(p=>error(update,p)<.025**2),update);
+    if(check.good.length>=good.length&&check.align>=.57&&check.chroma<=16){
+     good=check.good;H=update;kept=inliers;out.inliers=kept.length;out.align=check.align;out.chroma=check.chroma
+    }
+   }
+  }
+ }
+ area=Math.min(coverage(kept,'x','y'),coverage(kept,'u','v'));
+ if(area<.0058||kept.length<11)return out;
  const foot=good.find(p=>Math.max(p.y,p.v)>.56);
- if(!foot||!good.some(p=>Math.max(p.y,p.v)>.50&&
-   (Math.hypot(p.x-foot.x,p.y-foot.y)>.04||Math.hypot(p.u-foot.u,p.v-foot.v)>.04)))return out;
+ if(!foot)return out;
+ const other=good.filter(p=>Math.hypot(p.x-foot.x,p.y-foot.y)>.04||Math.hypot(p.u-foot.u,p.v-foot.v)>.04);
+ if(!other.some(p=>Math.max(p.y,p.v)>.50)){
+  // JPEG decoders can place a centred keypoint on opposite sides of a
+  // pixel boundary. A borderline pair needs BOTH tracks at a second scale.
+  const near=other.find(p=>Math.max((p.y-.5)*A.h,(p.v-.5)*B.h)>=-2);
+  if(!near||bounded||images.length<3||good.length<10||align<.5)return out;
+  out.pending=[foot,near].map(p=>[p.x,p.y,p.u,p.v])
+ }
+ out.support=good.length;
  out.landmarks=good.slice(0,48).map(p=>[p.x,p.y,p.u,p.v].map(round));
  const positions=kept.map(p=>[p.u-p.x,p.v-p.y]);
  out.dx=round(positions.reduce((a,p)=>a+p[0],0)/kept.length);
  out.dy=round(positions.reduce((a,p)=>a+p[1],0)/kept.length);
  out.error=round(Math.sqrt(kept.reduce((t,p)=>t+error(H,p),0)/kept.length));
  out.confidence=round(clamp(.26+.27*clamp(kept.length/28)+.15*clamp(strong/18)+.14*clamp(area/.034)+.14*clamp(1-out.error/.025)));
- out.H=H.map(round);out.accepted=true;
+ out.H=H.map(round);out.accepted=!out.pending;
  out.extent=[round(coverage(kept,'x','y')),round(coverage(kept,'u','v'))];
  out.center=['x','u'].map(k=>round(kept.reduce((v,p)=>v+p[k],0)/kept.length));
  out.residuals=candidates.map(p=>{
@@ -513,7 +588,7 @@ function infer(frames,photos=[]){
   return {w:field.w,h:field.h,g:field.g,rgb:f.data,layout:envelope(field),points:frames.length>1?features(field):[]};
  });
  // Retry a plausible partial match at a second size. Keep all geometric checks unchanged.
- const second=[];
+ const second=new Array(images.length);
  function secondary(i){
   if(!second[i]){
    const field=gradient(luminance(frames[i].alternate));
@@ -527,8 +602,22 @@ function infer(frames,photos=[]){
   let m=match(images,a,b);
   if(!m.accepted&&!m.duplicate&&m.inliers>=6&&frames[a].alternate&&frames[b].alternate){
    secondary(a);secondary(b);
-   const retry=match(second,a,b);if(retry.accepted)m=retry;
+   const retry=match(second,a,b);
+   if(retry.accepted)m=retry;
+   else if(m.pending&&retry.pending&&Math.max(m.align,retry.align)>=.60&&
+     m.pending.every((p,i)=>p.every((x,j)=>Math.abs(x-retry.pending[i][j])<.008))){
+    if(retry.align>m.align)m=retry;
+    m.accepted=true
+   }
   }
+  // If a large cluster on repeated decoration dominates the fit, retry
+  // upright horizontal motion with an independent patch check.
+  if(!m.accepted&&!m.duplicate&&m.inliers>=12&&images.length>=3){
+   const upright=match(images,a,b,true);
+   if(upright.accepted&&upright.support>=10&&upright.align>=.57)m=upright
+  }
+  if(m.pending&&!m.accepted){m.H=null;delete m.landmarks}
+  delete m.pending;
   matches.push(m);
   if(m.duplicate)removed.add(b);
  }

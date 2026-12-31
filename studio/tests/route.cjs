@@ -61,3 +61,66 @@ test('360 requires explicit projection and a licensed source. The loop is closed
  r.draw(ctx,.5,{yaw:.6,pitch:.36});assert.notDeepEqual(a,ctx.frame);
  v.photos[0].projection='';assert.equal(create(v),null)
 });
+function chain(order){
+ const photos=order.map(()=>({room:'Suite',roomSource:'suite',zone:'bed'}));
+ const matches=order.slice(1).map((b,i)=>({...match(),a:order[i],b}));
+ return {images:order.map(()=>pic()),photos,inf:{anchor:order[1],connected:order,matches,edges:3}}
+}
+test('three real sectors in camera order, independent of file order, with reversible playback',()=>{
+ const v=chain([2,0,1]);
+ // A match recorded in the opposite direction must keep the same bearing.
+ const m=v.inf.matches[0];
+ [m.a,m.b]=[m.b,m.a];m.landmarks=m.landmarks.map(([x,y,u,v])=>[u,v,x,y]);
+ const r=create(v);assert.equal(r.mode,'multi');assert.deepEqual(r.ids,[2,0,1]);
+ assert.deepEqual(r.photos,r.ids.map(i=>v.photos[i]));
+ assert.equal(r.metrics.links,2);assert.equal(r.metrics.matches,56);
+ assert.ok(r.span>139&&r.duration>=12);
+ assert.ok(r.metrics.visible.every(v=>v>.08));
+ assert.ok(Math.abs(r.metrics.visible.reduce((x,y)=>x+y)-1)<1e-6);
+ const p=r.draw(ctx,.5),image=ctx.frame;
+ const q=r.draw(ctx,.5,{yaw:.15,pitch:.01});
+ assert.equal(q.x,p.x);assert.equal(q.z,p.z);assert.notDeepEqual(ctx.frame,image);
+ r.draw(ctx,1);r.draw(ctx,.5);assert.deepEqual(ctx.frame,image)
+});
+test('long chains cross the longitude wrap continuously and stay within six cameras',()=>{
+ const v=chain([2,3,1,4,5,0,6]),r=create(v);
+ assert.equal(r.mode,'multi');assert.equal(r.ids.length,6);assert.equal(new Set(r.ids).size,6);
+ assert.ok(r.span>230&&r.span<360);
+ let prev;
+ for(let i=0;i<=80;i++){
+  const p=r.draw(ctx,i/80);
+  assert.ok(Object.values(p).every(Number.isFinite));
+  assert.ok(p.tan>0&&p.tan<1)
+  if(prev){
+   assert.ok(p.yaw>=prev.yaw&&p.yaw-prev.yaw<.085);
+   assert.ok(Math.hypot(p.x-prev.x,p.z-prev.z)<.02)
+  }
+  for(let i=3;i<ctx.frame.length;i+=4)assert.equal(ctx.frame[i],255);
+  prev=p
+ }
+});
+test('missing labels in the middle cannot bridge incompatible endpoints',()=>{
+ for(const key of ['roomSource','room','variant','zone']){
+  const v=chain([0,1,2]);v.photos[0][key]='west';v.photos[2][key]='east';delete v.photos[1][key];
+  assert.equal(create(v).mode,'pair')
+ }
+});
+test('mismatched loops, duplicates, an unrelated exposure or disconnected third view fall back',()=>{
+ for(const issue of ['loop','dupe','outside','exposure','crop']){
+  const v=chain([0,1,2]);
+  if(issue==='loop')v.inf.matches.push({...match(.39),a:0,b:2});
+  if(issue==='dupe')v.inf.matches[1].duplicate=true;
+  if(issue==='outside')v.inf.connected=[0,1];
+  if(issue==='exposure')v.images[2]=pic(320,200,2);
+  if(issue==='crop')v.inf.matches[1].landmarks=match(.01).landmarks;
+  const r=create(v);assert.equal(r.mode,'pair',issue);assert.equal(r.ids.length,2)
+ }
+});
+test('local disparity contributes relative relief only where multiple samples agree',()=>{
+ const v=chain([0,1,2]);
+ const flat=create(v);assert.equal(flat.metrics.depthSamples,0);
+ for(const edge of v.inf.matches)for(const p of edge.landmarks)p[2]+=p[0]>.69?.006:-.006;
+ const b=create(v);assert.equal(b.mode,'multi');assert.ok(b.metrics.depthSamples>=6);
+ flat.draw(ctx,.82);const before=ctx.frame;
+ b.draw(ctx,.82);assert.notDeepEqual(ctx.frame,before)
+});
