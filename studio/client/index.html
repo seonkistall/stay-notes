@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08745f"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><title>Stay Notes Studio</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="journey.css"></head>
+<body><aside><a class="brand" href="#home"><img width="39" height="39" src="icon-192.png" alt="">Stay Notes</a><nav id="nav" aria-label="메뉴"></nav><div class="spacer"></div><div class="sidefoot"><button data-do="backup"><i data-icon="down"></i> 기기 백업</button><button data-do="restore"><i data-icon="upload"></i> 파일 불러오기</button><p id="storage">기기 저장소 확인 중</p></div></aside>
+<main><header><strong id="topTitle">작업실</strong><div class="right"><button class="ghost" id="sync" data-do="sync"><i data-icon="refresh"></i><span id="cloud">Pages 연결</span></button><button data-do="install" class="small" aria-label="앱 설치 및 저장"><i data-icon="device"></i><span class="desk">앱 설치</span></button></div></header>
+<div id="storage-notice" role="alert" hidden></div><div style="padding:7px 1.25rem;color:#34564d;font-size:13px">로컬 버전 · 이 브라우저에 저장 · Pages 동기화 꺼짐</div><div id="content"></div></main>
+<dialog id="modal"><section id="inside"></section><button aria-label="닫기" data-do="close" class="close">×</button></dialog><div id="toast" role="status" hidden></div>
+<input id="importer" type="file" accept=".json,application/json" hidden>
+<script src="core.js"></script><script src="pages.js"></script><script src="vision.js"></script><script src="walk.js"></script><script src="space.js"></script><script src="feed.js"></script><script src="studio.js"></script><script src="roam.js"></script><script src="layout.js"></script><script src="floor3d.js"></script><script src="explore.js"></script><script src="outcome.js"></script><script src="route.js"></script><script src="journey.js"></script><script src="app.js"></script>
+</body></html>

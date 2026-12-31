@@ -1,0 +1,11 @@
+/dist/
+/worker/
+/client/Stay-Notes-Desktop.html
+/.openai/
+/node_modules/
+.env*
+*.mp4
+*.webm
+*.csv
+/exports/
+/private/
