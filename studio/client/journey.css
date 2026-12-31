@@ -39,6 +39,9 @@
  #journey .jr-actions button{flex:1 1 auto;padding:8px 11px;font-size:.86rem}
 }
 #journey-review:not([hidden])~#journey-mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#journey-steps{position:absolute;bottom:12px;display:flex;gap:8px}
-#journey-steps button{font-size:.82rem;padding:6px 13px;min-height:38px}
+#journey-steps{position:absolute;bottom:10px;display:flex;gap:clamp(3px,1vw,7px);max-width:100%}
+#journey-steps button{font-size:1rem;min-width:clamp(33px,9vw,42px);padding:4px;min-height:38px}
+#journey-steps #journey-direct{font-size:.8rem;white-space:nowrap;padding:5px 10px}
+#journey-steps #journey-direct[aria-pressed=true]{background:#74e1bd;color:#0b2223}
+#journey-steps button:focus-visible{outline:2px solid white;outline-offset:1px}
 #journey-review:not([hidden])~#journey-steps{display:none}

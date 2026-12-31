@@ -232,23 +232,22 @@ async function collect(i,options={},preferred){
    touched.add(group)
   }
   const optionsByRoom=[...touched].sort((a,b)=>Number(b.photos.every(p=>p.ok))-Number(a.photos.every(p=>p.ok))||b.photos.length-a.photos.length);
-  let best=optionsByRoom[0];
-  if(optionsByRoom.filter(g=>g.photos.length>1).length>1&&current()===i){
+  let best=requestedRoom(i,preferred)||optionsByRoom[0],winner;
+  if(!requestedRoom(i,preferred)&&optionsByRoom.filter(g=>g.photos.length>1).length>1&&current()===i){
    let strength=-1;
    for(const g of optionsByRoom.filter(g=>g.photos.length>1)){
     try{
      const bundle=await space.analyze(g),{inf}=bundle;
      if(inf.connected.length>1){
-      const pairs=window.SNRoute.candidates(bundle),match=pairs[0];
-      const chain=pairs.length>1&&window.SNRoute.chains(bundle,pairs)[0];
-      const score=(chain?4:0)+(match?2+match.score:0)+(g.photos.every(p=>p.ok)?10:0)+inf.confidence+.08*inf.connected.length;
-      if(score>strength){best=g;strength=score}
+      const route=window.SNRoute.create(bundle);
+      const score=window.SNRoute.rank(route,inf)+(g.photos.every(p=>p.ok)?50:0);
+      if(score>strength){best=g;strength=score;winner=route&&{bundle,route}}
      }
     }catch{}
    }
   }
   if(!S.items.includes(i)||i.m!==m)return;
-  best=requestedRoom(i,preferred)||best;
+  if(winner&&current()===i)preparedRoute.set(winner.bundle,winner.route);
   const approved=best?.photos.every(p=>p.ok===true);
   i.galleryNote=notice+(count?(r.rows[0]?.provider==='licensed'?'공개 라이선스 자료':label)+'에서 사진 '+count+'장을 가져왔습니다. '+(r.rows.some(p=>p.variant)?'객실 내 구역과 침대 구성은 사진에서 구분한 추정값입니다. ':'')+(approved?'연결되는 사진으로 영상을 준비합니다.':'겹치는 사진을 대조합니다. 게시 전 편집·사용 범위를 확인하세요.'):r.rows.length?'새로 추가할 사진이 없습니다.':r.reason);
   if(count&&current()===i){
@@ -370,6 +369,7 @@ function reconcile(t){
 }
 function filmDrop(){if(clip?.url)URL.revokeObjectURL(clip.url);clip=null}
 const selected=(a,b)=>a===b?' selected':'';
+const preparedRoute=new WeakMap();
 const space=window.SNSpace,collecting=new Set(),renderOnMatch=new WeakSet();
 let viewer=null,epoch=0,timer=0,explorer=null,journey=null;
 const durationOf=m=>[6,8,10,12,15,20,30,45,60].includes(+m.seconds)?+m.seconds:8;
@@ -462,11 +462,14 @@ async function mountViewer(){
   const a=viewer;
   let route=null;
   try{
-   if(!i.demo&&!clip&&$('journey'))route=window.SNRoute.create(v);
+   if(!i.demo&&!clip&&$('journey')){
+    route=preparedRoute.get(bundle)||window.SNRoute.create(v);
+    preparedRoute.delete(bundle)
+   }
    if(route){
     a.route=route;
-    const mode=route.mode==='sphere'?'360° 실사 사진':route.mode!=='single'?'객실 사진 '+route.ids.length+'장 연결 · 시야 약 '+route.span+'°':'한 시점 안에서 이동';
-    const key=JSON.stringify([mode,route.ids,g.name]);
+    const mode=route.mode==='sphere'?'360° 실사 사진':route.mode==='stereo'?'한 시점 · 사진 '+route.photos.length+'장으로 깊이 추정':route.mode!=='single'?'객실 사진 '+route.ids.length+'장 연결 · 시야 약 '+route.span+'°':'한 시점 안에서 이동';
+    const key=JSON.stringify([mode,route.ids,route.depthIds,g.name]);
     journey=window.SNJourney.mount($('journey'),route,{
      hotel:getTitle(i),room:g.name,auto:route.photos.every(p=>p.fromGallery),
      authorized:()=>route.photos.every(p=>p.ok===true&&['hotel','mine'].includes(p.origin)),
@@ -479,16 +482,16 @@ async function mountViewer(){
    }
   }catch{journey?.dispose();journey=null;route=null;if($('journey'))$('journey').hidden=true}
   a.roam=window.SNRoam.mount($('perspective'),{plan:v.walk.plan,getTime:()=>a.t,pause:()=>{journey?.pause();play(false);explorer?.pause()},draw:pose=>draw(a.t,pose),reset:$('roam-reset'),forward:$('roam-forward'),back:$('roam-back')});
-  const order=route?.mode==='multi'||route?.mode==='pair'?route.ids:[];
-  $('spaceStatus').textContent=order.length?'영상 '+order.length+'시점 · 공통점 '+route.metrics.matches+'개':multi?'사진 '+inf.connected.length+'장 연결 · 공통점 '+points+'개':'단일 시점 추정 · 연결 미확인';
-  $('spaceStatus').className='pill '+(multi?'good':'warn');
+  const order=['multi','pair','stereo'].includes(route?.mode)?route.ids:[];
+  $('spaceStatus').textContent=order.length?'영상 '+order.length+'시점'+(route.depthIds?.length?' · 깊이 참고 '+route.depthIds.length+'장':'')+' · 공통점 '+route.metrics.matches+'개':multi?'한 시점 · 사진 '+inf.connected.length+'장 대조 · 공통점 '+points+'개':'단일 시점 추정 · 연결 미확인';
+  $('spaceStatus').className='pill '+(order.length?'good':'warn');
   const area=v.photos[inf.anchor].zone,facts=v.photos[inf.anchor].facts;
   const factLine=[facts?.size,facts?.rooms,facts?.bed].filter(Boolean).join(' · ');
   $('roomFacts').hidden=!factLine;
   $('roomFacts').textContent='호텔 안내 기준  '+factLine+'  ·  아래 도면은 사진에 보이는 범위만 표시합니다.';
   $('evidence').textContent=(area?area+' · ':'')+(inf.manual?'경계 직접 보정':('경계 '+inf.edges+'개 감지'))+' · 기준 사진 '+(g.photos.indexOf(v.photos[inf.anchor])+1)+'번'+(g.photos.length>12?' · 선택 순서대로 최대 12장 분석':'');
   $('warnings').textContent=inf.notes.join(' ');
-  $('pairs').innerHTML=v.photos.map((p,k)=>'<button type="button" class="matchTile" data-do="inspect-photo" data-v="'+k+'" aria-label="객실 원본 '+(k+1)+' 확대"><img src="'+e(p.data)+'" alt="객실 자료 '+(k+1)+'"><span>'+e(order.includes(k)?'경로 '+(order.indexOf(k)+1):order.length?'영상 제외':k===inf.anchor?'기준':v.walk.fused.includes(k)?'정합 반영':inf.connected.includes(k)?'위치 대조':'연결 제외')+'</span></button>').join('');
+  $('pairs').innerHTML=v.photos.map((p,k)=>'<button type="button" class="matchTile" data-do="inspect-photo" data-v="'+k+'" aria-label="객실 원본 '+(k+1)+' 확대"><img src="'+e(p.data)+'" alt="객실 자료 '+(k+1)+'"><span>'+e(order.includes(k)?'경로 '+(order.indexOf(k)+1):route?.detail?.id===k?(route.depthIds.includes(k)?'상세 시점 · 깊이 참고':'상세 시점'):route?.depthIds?.includes(k)?'깊이 참고':order.length?'영상 제외':k===inf.anchor?'기준':v.walk.fused.includes(k)?'정합 반영':inf.connected.includes(k)?'위치 대조':'연결 제외')+'</span></button>').join('');
   $('planeBox').innerHTML='<div class="alignment"><img alt="추정한 안쪽 벽 경계" src="'+e(v.photos[inf.anchor].data)+'"><span id="bounds"></span></div>'+inf.wall.map((n,k)=>'<label>'+['왼쪽','위','오른쪽','아래'][k]+'<input type="range" min="0" max="1000" step="1" id="edge'+k+'" value="'+Math.round(1000*n)+'"></label>').join('')+'<div class="row">'+btn('wall-save','벽 위치 적용','small')+btn('wall-clear','자동 추정 복원','small')+'</div>';
   moveBounds();
   $('play').disabled=false;$('seek').disabled=false;$('spaceActions').hidden=false;
@@ -496,10 +499,10 @@ async function mountViewer(){
   if(!multi&&v.photos.some(p=>p.fromGallery))$('warnings').textContent='사진 한 장으로만 추정했습니다. 다른 각도에서 같은 가구나 창이 보이는 사진을 추가하면 자동으로 다시 분석합니다. '+inf.notes[0];
   $('exports').hidden=!canRender||!hasGeometry;$('confirmPhotos').hidden=canRender||!hasGeometry;
   $('noGeometry').hidden=hasGeometry;
-  $('renderMode').textContent=multi?'한 객실 · 연속 시점 이동':'단일 사진 · 제한된 시점 이동';
+  $('renderMode').textContent=order.length>1?'한 객실 · 연속 시점 이동':'한 시점 · 제한된 이동';
   draw(0);
   const record=JSON.stringify([inf.connected.length,points,inf.edges,inf.manual]);
-  if(g.lastSpace!==record){g.lastSpace=record;log('구조 추정',multi?inf.connected.length+'장 연결 · 공통점 '+points+'개':'사진 추가 권장 · 단일 시점',i,multi?'완료':'확인 필요')}
+  if(g.lastSpace!==record){g.lastSpace=record;log('구조 추정',multi?inf.connected.length+'장 대조 · 공통점 '+points+'개':'사진 추가 권장 · 단일 시점',i,multi?'완료':'확인 필요')}
   if(!journey&&!canRender&&multi&&hasGeometry&&v.walk.fused.length&&v.used.every(p=>['official','partner'].includes(p.provider))&&!clip){
    const key=JSON.stringify([inf.anchor,inf.wall,inf.connected,v.photos.map(p=>[p.source,p.data?.length]),getTitle(i),g.name]);
    const cached=reviewCache.get(g);

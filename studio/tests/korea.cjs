@@ -19,7 +19,7 @@ test('공식 목록과 같은 지점의 객실에 한해 도면과 실내 사진
   [hub]:'<a href="/hub/ko/hotel/springDc.do">라한호텔 봄날</a><a href="//other.example/spring/ko/main.do">라한호텔 봄날</a><a href="'+branch+'">라한호텔 봄날</a>',
   [branch]:'<a href="/winter/ko/rooms/suite/another.do">다른 방</a><a href="'+room+'">스위트</a><a href="'+room+'">로열 스위트</a>',
   [room]:image(8,44)+image(182,901)+image(182,901)+image(182,903)+
-    '<img src="https://other.example/revolution/content/fileImage.do?cntntsSn=182&fileId=991"><img src="/revolution/content/fileImage.do?cntntsSn=182&fileId=992&ignored_param=example">'+
+    '<img src="https://other.example/revolution/content/fileImage.do?cntntsSn=182&fileId=991"><img src="/revolution/content/fileImage.do?cntntsSn=182&fileId=992&token=x">'+
     '<h2>로열 스위트</h2><button>도면보기</button><p>투숙인원 3인 침대타입 더블베드 1 객실 침실, 욕실, 거실 면적 64.5m<sup>2</sup> (19평) </p>'+
     image(182,905)+'<h3>도면보기</h3><li>'+image(182,910,'로열 스위트 도면')+'</li>'
  });
@@ -38,7 +38,7 @@ test('모호한 지점명 또는 허용되지 않은 포털은 객실 조회를 
  assert.equal(dup.result.ambiguous,true);assert.equal(dup.calls.length,1);
  assert.equal((await run('라한호텔 봄날',{})).result,null);
  assert.equal((await run('타호텔 봄날',{})).calls.length,0);
- assert.equal((await run('라한호텔 봄날',{[hub]:'<a href="/spring/ko/main.do?ignored_param=example">라한호텔 봄날</a>'})).result,null);
+ assert.equal((await run('라한호텔 봄날',{[hub]:'<a href="/spring/ko/main.do?token=x">라한호텔 봄날</a>'})).result,null);
 });
 test('다른 객실의 평면도와 프로모션은 수집하지 않는다',async()=>{
  const {result}=await run('라한 봄날',{[hub]:'<a href="'+branch+'">라한셀렉트 봄날</a>',
@@ -72,3 +72,18 @@ test('사진을 찾지 못한 경우 HTML이나 개인 정보를 제외한 진�
  const parsed=reports[0].parse[0];assert.equal(parsed.same,0);assert.equal(parsed.fileImages,1);
  assert.ok(Object.values(parsed).every(Number.isFinite))
 })
+test('gallery budget allows five overlapping views while reserving three for a second room',async()=>{
+ const extra=room.replace('springSuite','summerSuite');
+ const gallery=(id,label)=>Array.from({length:9},(_,k)=>image(id,991+k)).join('')+'<h2>'+label+'</h2><p>침대타입 더블베드 1 객실 침실, 욕실 면적 50㎡</p>';
+ const pages={
+  [hub]:'<a href="'+branch+'">라한호텔 봄날</a>',
+  [branch]:'<a href="'+room+'">로열 스위트</a><a href="'+extra+'">더블</a>',
+  [room]:gallery(182,'로열 스위트'),[extra]:gallery(188,'더블')
+ };
+ const a=await run('라한호텔 봄날',pages);
+ assert.equal(a.result.rows.length,8);
+ assert.deepEqual(Array.from(a.result.rows,x=>x.roomSource),[...Array(5).fill(base+room),...Array(3).fill(base+extra)]);
+ delete pages[extra];
+ const b=await run('라한호텔 봄날',pages);
+ assert.equal(b.result.rows.length,8);assert.ok(b.result.rows.every(p=>p.roomSource===base+room))
+});

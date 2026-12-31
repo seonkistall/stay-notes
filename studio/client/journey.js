@@ -9,8 +9,11 @@
     <video id="journey-review" aria-label="완성 영상" preload="metadata" muted playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture hidden></video>
     <h2 id="journey-mode"></h2>
     <div id="journey-steps" hidden>
-     <button type="button" id="journey-back" aria-label="경로에서 뒤로 한 걸음">← 뒤로</button>
-     <button type="button" id="journey-forward" aria-label="경로에서 앞으로 한 걸음">앞으로 →</button>
+     <button type="button" id="journey-direct" aria-pressed="false">직접 걷기</button>
+     <button type="button" id="journey-left" aria-label="왼쪽으로 한 걸음" title="왼쪽 (A)">←</button>
+     <button type="button" id="journey-forward" aria-label="앞으로 한 걸음" title="앞으로 (W)">↑</button>
+     <button type="button" id="journey-back" aria-label="뒤로 한 걸음" title="뒤로 (S)">↓</button>
+     <button type="button" id="journey-right" aria-label="오른쪽으로 한 걸음" title="오른쪽 (D)">→</button>
     </div>
     <div class="jr-tools">
      <button type="button" id="journey-center" title="원래 시점" aria-label="원래 시점">${icon('M3 10a9 9 0 1 1 2 8M3 4v6h6M9 12h6m-3-3v6')}</button>
@@ -29,6 +32,7 @@
      <progress id="journey-progress" max="1" value="0" aria-label="영상 제작 진행률" hidden></progress>
     </div>
     <div class="jr-actions">
+     <button type="button" id="journey-detail" hidden></button>
      <button type="button" id="journey-make"></button>
      <button type="button" id="journey-watch" hidden>완성 영상 보기</button>
      <button type="button" id="journey-save" class="primary" hidden>${icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4')}<span>영상 저장</span></button>
@@ -72,19 +76,27 @@
   const status=$('status'),make=$('make'),watch=$('watch'),save=$('save'),video=$('review'),progress=$('progress');
   const ctrl=new AbortController(),on=(target,type,fn)=>target.addEventListener(type,fn,{signal:ctrl.signal});
   const reduce=root.matchMedia('(prefers-reduced-motion: reduce)');
-  const {photos,mode,duration}=route,sphere=mode==='sphere',multi=mode==='multi',look=sphere||mode==='pair'||multi;
+  const {photos,mode,duration}=route,sphere=mode==='sphere',multi=mode==='multi',stereo=mode==='stereo';
+  const navigable=multi||mode==='pair'||stereo,look=sphere||navigable;
+  const depthCount=route.depthIds?.length||0;
   const allowed=()=>photos.length>0&&(photos.every(p=>p.provider==='licensed')||authorized?.()===true);
   const preview=()=>photos.length>0&&photos.every(p=>['official','partner','licensed'].includes(p.provider));
-  const modeText=sphere?'360° 파노라마':look?'사진 '+photos.length+'장 연결':'기준 사진 안에서 보기';
+  const modeText=sphere?'360° 파노라마':stereo?'한 시점 · 깊이 보정':look?'사진 '+(route.ids?.length||photos.length)+'장 연결':'기준 사진 안에서 보기';
   const hint=sphere?'한 지점에서 촬영한 360° 사진으로 이동을 추정했습니다.':look?'사진의 공통점으로 약 '+Math.round(route.span)+'° 범위의 움직임을 추정했습니다.':'기준 사진에 보이는 영역만 보여 드립니다. 다른 각도에서 찍은 사진이 있으면 추가해 보세요.';
   $('mode').textContent=modeText;
   $('help').textContent=hint+(look?' 드래그하거나 방향키로 시선을 돌리세요.':'')+
-    (multi?' 앞뒤 버튼이나 W, S 키로 추정 경로를 따라 움직일 수 있습니다.':'');
-  $('steps').hidden=!multi;
+    (depthCount?' 사진 '+depthCount+'장은 깊이 추정에만 사용했습니다.':'')+
+    (navigable?' ↑↓로 경로를 따라가세요. 직접 걷기를 누르면 화살표 버튼이나 WASD 키로 보이는 범위 안에서 움직입니다.':'');
+  $('steps').hidden=!navigable;
   canvas.setAttribute('aria-label',[room,modeText,'스페이스바로 재생하거나 멈추기'].filter(Boolean).join(' · '));
   canvas.classList.toggle('jr-look',look);$('center').hidden=!look;
-  credits($('credit'),photos);
+  const detail=route.detail,detailButton=$('detail'),mainHelp=$('help').textContent;
+  let inspecting=false,storedGaze;
+  const detailLabel=detail?'사진 '+(detail.id+1)+'번 시점 보기':'';
+  detailButton.hidden=!detail;detailButton.textContent=detailLabel;
+  credits($('credit'),detail?photos.concat(detail.photos):photos);
   let t=0,playing=false,raf=0,last=0,drag=null,job=null,queued=!!auto,url='',file=null,review=true,interacted=false;
+  let direct=false,strafe=0,advance=0,sideGoal=0,travelGoal=0,bearing=0;
   let goal=null,yaw=0,pitch=0,targetX=0,targetY=0;
   let movingWidth=multi?736:960,avg=0,count=0,rest=0;
   const alive=()=>!ctrl.signal.aborted&&host.isConnected;
@@ -95,7 +107,7 @@
    const width=moving?movingWidth:1280;
    if(canvas.width!==width){canvas.width=width;canvas.height=width*9/16}
    const start=performance.now();
-   route.draw(cx,t,{yaw,pitch});
+   bearing=(inspecting?detail:route).draw(cx,inspecting ? .5 : t,{yaw,pitch,strafe,advance})?.yaw||0;
    if(moving){
     avg+=performance.now()-start;
     if(++count===(multi?3:6)){
@@ -135,12 +147,15 @@
    const dt=last?clamp((now-last)/1000,0,.1):1/60;last=now;
    const mix=reduce.matches?1:1-Math.exp(-dt*19);
    yaw+=(targetX-yaw)*mix;pitch+=(targetY-pitch)*mix;
+   const walkMix=reduce.matches?1:1-Math.exp(-dt*10);
+   strafe+=(sideGoal-strafe)*walkMix;advance+=(travelGoal-advance)*walkMix;
+   if(Math.abs(sideGoal-strafe)+Math.abs(travelGoal-advance)<.0003){strafe=sideGoal;advance=travelGoal}
    if(playing)t=Math.min(1,t+dt/duration);
    if(goal!==null){
     t+=(goal-t)*(reduce.matches?1:1-Math.exp(-dt*10));
     if(Math.abs(t-goal)<.0006){t=goal;goal=null}
    }
-   const moving=goal!==null||playing&&t<1||Math.abs(targetX-yaw)+Math.abs(targetY-pitch)>.0004;
+   const moving=strafe!==sideGoal||advance!==travelGoal||goal!==null||playing&&t<1||Math.abs(targetX-yaw)+Math.abs(targetY-pitch)>.0004;
    draw(moving);
    if(playing&&t>=1){stop();if(queued)encode();return}
    if(moving)schedule();else{last=0;if(queued&&!job)settle()}
@@ -149,7 +164,7 @@
    if(!alive()||document.hidden)return;
    if(job){queued=true;job.abort()}
    onPlay?.();video.pause();if(t>=1)t=0;
-   goal=null;playing=true;last=0;button();schedule()
+   setDirect(false);goal=null;playing=true;last=0;button();schedule()
   }
   function toggle(){
    interacted=true;
@@ -157,38 +172,82 @@
   }
   function aim(x,y){
    yieldToMotion();
-   const limit=clamp((route.span||30)*Math.PI/360,.05,.75);
+   const limit=clamp(((inspecting?detail:route).span||30)*Math.PI/360,.05,.75);
    targetX=sphere?x:clamp(x,-limit,limit);
    targetY=clamp(y,sphere?-1.1:-.21,sphere?1.1:.21);
    schedule()
   }
-  function stepBy(direction){
-   if(!multi||!video.hidden)return;
-   const next=clamp((goal??t)+direction*1.2/duration,0,1);
-   interacted=true;stop();onPlay?.();
-   yieldToMotion();goal=next;schedule()
+  function inspect(value){
+   if(!detail||value===inspecting)return;
+   inspecting=value;
+   if(value){
+    storedGaze={yaw,pitch,strafe,advance,direct};yaw=pitch=0
+   }else{yaw=storedGaze.yaw;pitch=storedGaze.pitch}
+   targetX=yaw;targetY=pitch;
+   strafe=advance=sideGoal=travelGoal=0;
+   detailButton.textContent=value?'이전 시점으로':detailLabel;
+   $('mode').textContent=value?'상세 시점 · 사진 '+(detail.id+1)+'번':modeText;
+   $('help').textContent=value?'같은 객실을 다른 위치에서 촬영한 사진입니다. 직접 움직여 볼 수 있습니다. 저장 영상에는 기본 경로만 담깁니다.':mainHelp;
+   canvas.setAttribute('aria-label',[room,$('mode').textContent,'스페이스바로 재생하거나 멈추기'].filter(Boolean).join(' · '))
   }
-  if(multi){
+  if(detail)on(detailButton,'click',()=>{
+   interacted=true;stop();onPlay?.();yieldToMotion();
+   const returning=inspecting;
+   inspect(!inspecting);setDirect(!returning||storedGaze.direct);
+   if(returning&&storedGaze.direct){
+    strafe=sideGoal=storedGaze.strafe;advance=travelGoal=storedGaze.advance
+   }
+   canvas.focus?.({preventScroll:true});draw();if(queued)settle()
+  });
+  function setDirect(value){
+   if(!navigable)return;
+   if(!value)inspect(false);
+   direct=value;
+   if(!direct)sideGoal=travelGoal=0;
+   $('direct').setAttribute('aria-pressed',String(direct));
+   $('direct').textContent=direct?'경로 복귀':'직접 걷기'
+  }
+  function stepBy(forward,right=0){
+   if(!navigable||!video.hidden)return;
+   const next=clamp((goal??t)+forward*1.2/duration,0,1);
+   interacted=true;stop();onPlay?.();yieldToMotion();
+   if(right||direct){
+    setDirect(true);
+    // Project viewer-relative steps once. A later change of gaze must
+    // never rotate the viewer's position around the path.
+    const c=Math.cos(bearing),s=Math.sin(bearing);
+    sideGoal+=.066*(right*c+forward*s);travelGoal+=.066*(forward*c-right*s);
+    const scale=Math.max(1,Math.hypot(sideGoal,travelGoal)/.215);
+    sideGoal/=scale;travelGoal=Math.max(-.18,travelGoal/scale)
+   }else goal=next;
+   schedule()
+  }
+  if(navigable){
+   on($('direct'),'click',()=>{
+    interacted=true;stop();onPlay?.();yieldToMotion();setDirect(!direct);canvas.focus?.({preventScroll:true});schedule()
+   });
+   on($('left'),'click',()=>stepBy(0,-1));
+   on($('right'),'click',()=>stepBy(0,1));
    on($('back'),'click',()=>stepBy(-1));
    on($('forward'),'click',()=>stepBy(1))
   }
   on(play,'click',toggle);
   on(seek,'input',()=>{
-   interacted=true;stop();yieldToMotion();t=+seek.value/1000;draw(true);button();settle()
+   interacted=true;stop();yieldToMotion();setDirect(false);strafe=advance=0;t=+seek.value/1000;draw(true);button();settle()
   });
   on(canvas,'keydown',e=>{
-   if(multi&&(e.code==='KeyW'||e.code==='KeyS')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-    e.preventDefault();stepBy(e.code==='KeyW'?1:-1);return
+   if(navigable&&['KeyW','KeyS','KeyA','KeyD'].includes(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault();stepBy((e.code==='KeyW')-(e.code==='KeyS'),(e.code==='KeyD')-(e.code==='KeyA'));return
    }
    if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)toggle();return}
    if(!look||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.code))return;
    e.preventDefault();interacted=true;
-   if(e.code==='Home'){aim(0,0);return}
+   if(e.code==='Home'){setDirect(false);aim(0,0);return}
    const step=sphere ? .13 : .035;
    aim(targetX+step*((e.code==='ArrowRight')-(e.code==='ArrowLeft')),targetY+step*((e.code==='ArrowDown')-(e.code==='ArrowUp')))
   });
   if(look){
-   on($('center'),'click',()=>{interacted=true;aim(0,0)});
+   on($('center'),'click',()=>{interacted=true;setDirect(false);aim(0,0)});
    on(canvas,'pointerdown',e=>{
     if(drag||e.button!==0)return;
     interacted=true;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
@@ -216,7 +275,7 @@
    url='';file=null;save.hidden=watch.hidden=true
   }
   function showMovie(show){
-   pause();video.hidden=!show;canvas.hidden=show;$('nav').hidden=show;$('center').hidden=show||!look;
+   pause();if(inspecting)setDirect(false);detailButton.hidden=show||!detail;video.hidden=!show;canvas.hidden=show;$('nav').hidden=show;$('center').hidden=show||!look;
    full.hidden=show||!document.fullscreenEnabled||!player.requestFullscreen;
    $('mode').textContent=show?(review?'비공개 검토용':'완성 영상'):modeText;
    watch.textContent=show?'직접 둘러보기':review?'검토 영상 보기':'완성 영상 보기';

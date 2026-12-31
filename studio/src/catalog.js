@@ -58,7 +58,7 @@ function roomFacts(body){
 function catalogImages(kind,html,link){
  const {u,title}=link,seen=new Set(),rows=[];
  function add(url){
-  if(!url||seen.has(url.href)||rows.length>=7)return;
+  if(!url||seen.has(url.href)||rows.length>=8)return;
   seen.add(url.href);rows.push({url:url.href,caption:title,room:title,credit:u.hostname,roomSource:u.href})
  }
  if(kind==='glad'){
@@ -117,6 +117,8 @@ async function findCatalogRooms(input,kind,fetchAsset,checks){
   const merit=g=>Math.min(4,g.length)+(g.length>1&&/키즈|펫|반려|pet|kids|캐릭터/i.test(g[0].room)?-1.5:0);
   return merit(b)-merit(a)||b.length-a.length
  });
- const rows=groups.slice(0,2).flatMap(g=>g.slice(0,4));
+ // Keep the eight-photo budget, reserving up to three for a second room.
+ const first=8-Math.min(3,groups[1]?.length||0);
+ const rows=groups.slice(0,2).flatMap((g,i)=>g.slice(0,i?8-Math.min(first,groups[0].length):first));
  return {name:b.name,source:rows[0]?.roomSource||b.u.href,catalog:root,rows,groups:groups.length}
 }

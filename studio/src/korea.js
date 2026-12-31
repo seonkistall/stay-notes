@@ -104,7 +104,9 @@ const KoreaProvider=(()=>{
   report.images=sets.map(s=>s.length);
   report.plans=sets.filter(s=>s[0]?.planURL).length;
   const groups=sets.filter(s=>s.length).sort((a,b)=>Math.min(5,b.length)-Math.min(5,a.length)||Number(!!b[0].planURL)-Number(!!a[0].planURL));
-  const rows=groups.slice(0,2).flatMap(g=>g.slice(0,4));
+  // Keep the eight-photo budget, reserving up to three for a second room.
+  const first=8-Math.min(3,groups[1]?.length||0);
+  const rows=groups.slice(0,2).flatMap((g,i)=>g.slice(0,i?8-Math.min(first,groups[0].length):first));
   return {name:branch.title,source:rows[0]?.roomSource||branch.u.href,catalog:root,rows,groups:groups.length}
  }
  return Object.freeze({supports,discover})

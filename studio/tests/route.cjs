@@ -124,3 +124,79 @@ test('local disparity contributes relative relief only where multiple samples ag
  flat.draw(ctx,.82);const before=ctx.frame;
  b.draw(ctx,.82);assert.notDeepEqual(ctx.frame,before)
 });
+function disparity(d=.25){
+ const a=[];
+ for(let i=0;i<7;i++)for(let j=0;j<5;j++){
+  const z=2+((i+j)%3)*1.1,x=.2+.1*i,y=.2+.15*j;
+  a.push([x,y,x-.65*d/z,y])
+ }
+ return a
+}
+test('upright rays recover near, middle and far surfaces and reject corrupted holdouts',()=>{
+ const estimate=tracks=>SNRoute.triangulate(tracks,{a:.625,f:.65},.625);
+ const tracks=disparity(),model=estimate(tracks);
+ assert.equal(model.points.length,35);assert.equal(model.holdout,9);assert.ok(model.residual<.001);
+ const [near,mid,far]=model.points;
+ assert.ok(near.z<.8&&Math.abs(mid.z-1)<.01&&far.z>1.2);
+ assert.equal(estimate(tracks.map((p,i)=>i%4?p:[p[0],p[1],.11,.89])),null);
+ assert.equal(estimate(disparity(0)),null);
+ assert.equal(estimate(tracks.slice(0,12)),null);
+ assert.equal(estimate(match().landmarks),null)
+});
+test('stereo aids do not count as new sectors and are included in photo permissions',()=>{
+ const v=cfg();v.inf.matches[0].landmarks=disparity();
+ v.photos[0].provider='licensed';v.photos[1].provider='official';
+ const r=create(v);
+ assert.equal(r.mode,'stereo');assert.deepEqual(r.ids,[0]);assert.deepEqual(r.depthIds,[1]);
+ assert.equal(r.photos[1],v.photos[1]);assert.ok(r.metrics.stereo[0].points>=20);
+ v.inf.anchor=1;assert.deepEqual(create(v).depthIds,[0]);
+ for(const k of ['room','roomSource','zone','variant']){
+  const photos=[{[k]:'one'},{[k]:'two'}];assert.equal(create({...v,photos}),null)
+ }
+ v.inf.matches[0].duplicate=true;assert.equal(create(v),null)
+});
+test('lateral and forward steps reproject the scene independently of the playback clock',()=>{
+ const r=create(cfg()),t=.5;
+ const start=r.draw(ctx,t),pixels=ctx.frame;
+ const moved=r.draw(ctx,t,{strafe:.12,advance:.13});
+ assert.ok(Math.abs(moved.x-start.x-.12)<1e-8&&Math.abs(moved.z-start.z-.13)<1e-8);
+ assert.notDeepEqual(ctx.frame,pixels);
+ const turn=r.draw(ctx,t,{strafe:.12,advance:.13,yaw:.18});
+ assert.equal(turn.x,moved.x);assert.equal(turn.z,moved.z);assert.ok(turn.yaw>moved.yaw);
+ const bound=r.draw(ctx,t,{strafe:-8,advance:5});
+ assert.ok(Math.hypot(bound.x-start.x,bound.z-start.z)<.34&&bound.tan>0);
+ assert.deepEqual(r.draw(ctx,t),start);assert.deepEqual(ctx.frame,pixels)
+});
+test('the room picker ranks only verified output above a stereo or isolated photo',()=>{
+ const strong={confidence:1},weak={confidence:0};
+ const rank=SNRoute.rank;
+ const stereo={mode:'stereo',ids:[0],depthIds:[1,2,3],span:74};
+ const pair={mode:'pair',ids:[3,4],span:89};
+ assert.ok(rank(stereo,weak)>rank(null,strong));
+ assert.ok(rank(pair,weak)>rank(stereo,strong));
+ assert.ok(rank({mode:'multi',ids:[2,0,1],span:86},weak)>rank(pair,strong))
+});
+test('foreground parallax cannot pull a supported background off the correct lens',()=>{
+ const v=cfg(),m=v.inf.matches[0];
+ m.landmarks.push(...match(.16).landmarks.slice(0,14));
+ const e=solve(m,v.images);
+ assert.equal(e.layer,true);assert.equal(e.count,28);
+ assert.ok(Math.abs(e.R.angle-e.L.angle-.59)<.02);
+ assert.equal(solve({...m,align:.58},v.images),null);
+ assert.equal(create(v).mode,'pair');
+ v.images=[pic(320,200,1),pic(320,200,2)];
+ assert.equal(create(v),null)
+});
+test('a stereo detail stays separate from the panorama and respects room boundaries',()=>{
+ const v=cfg();v.photos.push({room:'Twin'});v.images.push(pic());
+ v.photos.forEach(p=>p.roomSource='https://hotel.example/twin');
+ v.inf.connected.push(2);v.inf.matches.push({...match(),a:0,b:2,landmarks:disparity()});
+ const r=create(v);assert.deepEqual(r.ids,[0,1]);assert.equal(r.mode,'pair');
+ assert.equal(r.detail.id,2);assert.equal(r.detail.photos[0],v.photos[2]);
+ assert.ok(r.detail.metrics.matches>=14);
+ const pose=r.draw(ctx,.62),pixels=ctx.frame,detail=r.detail.draw(ctx,.5);
+ assert.ok(Math.hypot(detail.x,detail.z)<.0001);assert.notDeepEqual(ctx.frame,pixels);
+ assert.deepEqual(r.draw(ctx,.62),pose);assert.deepEqual(ctx.frame,pixels);
+ v.photos[2].room='Other';assert.equal(create(v).detail,null);
+ v.photos[2].room='Twin';v.inf.connected.pop();assert.equal(create(v).detail,null)
+});
